@@ -66,6 +66,24 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;bac
 a{color:inherit}
 :focus-visible{outline:2px solid var(--red-text);outline-offset:3px}
 
+/* 스크롤바: 각진 얇은 막대. 먹 바탕엔 회색, 종이 서류엔 먹색, 잡거나 올리면 붉은 끈색 */
+:root{--sb-thumb:var(--chalk-dim);--sb-track:var(--desk);--sb-line:var(--line)}
+.view-board{--sb-track:var(--ink)}
+.folder{--sb-thumb:var(--ink);--sb-track:var(--paper);--sb-line:var(--ink-soft)}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--sb-track);box-shadow:inset 1px 0 0 var(--sb-line)}
+::-webkit-scrollbar:horizontal{height:12px}
+::-webkit-scrollbar-track:horizontal{box-shadow:inset 0 1px 0 var(--sb-line)}
+::-webkit-scrollbar-thumb{background:var(--sb-thumb);border:3px solid var(--sb-track);min-height:48px}
+::-webkit-scrollbar-thumb:hover{background:var(--red-text)}
+::-webkit-scrollbar-thumb:active{background:var(--red)}
+::-webkit-scrollbar-corner{background:var(--sb-track)}
+::-webkit-scrollbar-button{display:none}
+/* 크롬 계열 전용 꾸밈이 없는 브라우저(파이어폭스)는 표준 속성으로 같은 색만 맞춤 */
+@supports not selector(::-webkit-scrollbar){
+  .view,.ledger,.folder,.lore{scrollbar-width:thin;scrollbar-color:var(--sb-thumb) var(--sb-track)}
+}
+
 /* ── 앱 골격 ── */
 .app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .session{background:var(--desk);border-bottom:1px solid var(--line);font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.06em;color:var(--chalk-dim);
@@ -248,6 +266,34 @@ tr.ghost-row td,tr.ghost-row td.name{color:var(--chalk-dim)}
 .memo p{margin:0;font-family:var(--f-hand);font-size:var(--fs-xl);line-height:1.5}
 .memo p em{font-style:normal;color:var(--red);text-decoration:underline wavy var(--red) 1px;text-underline-offset:4px}
 
+/* 세계관 문서: 왼쪽 목차(먹 바탕) + 오른쪽 종이 문서 */
+.lore{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--sp-6);align-items:start;padding:var(--sp-7)}
+.toc{position:sticky;top:var(--sp-5);display:grid;gap:var(--sp-1)}
+.toc h2{margin:0 0 var(--sp-3);font-family:var(--f-mono);font-size:var(--fs-xs);font-weight:400;letter-spacing:.2em;color:var(--chalk-dim)}
+.toc ol{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+.toc button{appearance:none;width:100%;display:grid;grid-template-columns:28px minmax(0,1fr);gap:var(--sp-2);align-items:baseline;text-align:left;
+  font:inherit;font-size:var(--fs-sm);line-height:1.4;color:var(--chalk-dim);background:none;border:0;border-left:3px solid transparent;padding:var(--sp-2) var(--sp-3);cursor:pointer;min-height:36px}
+.toc button span{font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--chalk-dim)}
+.toc button:hover{color:var(--paper)}
+.toc button[aria-current="true"]{color:var(--paper);border-left-color:var(--red);background:var(--desk-2)}
+.toc button[aria-current="true"] span{color:var(--red-text)}
+.toc-mobile{display:none}
+.sheet{position:relative;background:var(--paper);color:var(--ink);box-shadow:0 0 0 2px var(--ink),8px 10px 0 var(--shadow-flat);padding:var(--sp-7) clamp(var(--sp-5),5vw,72px) var(--sp-7);min-width:0}
+.sheet::before{content:"";position:absolute;inset:0;background-image:var(--speck-dark);opacity:.18;pointer-events:none}
+.sheet > *{position:relative}
+.sheet-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-2) var(--sp-4);border-bottom:2px solid var(--ink);padding-bottom:var(--sp-3);margin-bottom:var(--sp-6);font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.08em;color:var(--ink-soft)}
+.sheet h1{margin:0 0 var(--sp-2);font-family:var(--f-display);font-weight:600;font-size:var(--fs-3xl);line-height:1.15;text-wrap:balance}
+.sheet .en{display:block;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.24em;color:var(--red);margin-bottom:var(--sp-7)}
+.sheet section{scroll-margin-top:var(--sp-5)}
+.sheet section + section{margin-top:var(--sp-7);padding-top:var(--sp-6);border-top:1px dashed var(--ink-soft)}
+.sheet h2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-3);align-items:baseline;margin:0 0 var(--sp-5);font-family:var(--f-display);font-weight:600;font-size:var(--fs-xl);line-height:1.3;text-wrap:balance}
+.sheet h2 .num{font-family:var(--f-mono);font-size:var(--fs-sm);color:var(--red);letter-spacing:.06em}
+.sheet h3{margin:var(--sp-6) 0 var(--sp-3);font-family:var(--f-display);font-weight:600;font-size:var(--fs-lg);line-height:1.35;padding-left:var(--sp-3);border-left:3px solid var(--ink)}
+.sheet h3 small{font-weight:400;color:var(--ink-soft);font-size:var(--fs-base)}
+.sheet p{margin:0 0 var(--sp-4);max-width:68ch;font-size:var(--fs-base);line-height:1.9}
+.sheet .precept-quote{margin:0 0 var(--sp-5);font-family:var(--f-display);font-weight:600;font-size:var(--fs-2xl);line-height:1.3}
+.sheet .end{margin-top:var(--sp-7);padding-top:var(--sp-3);border-top:2px solid var(--ink);display:flex;justify-content:space-between;gap:var(--sp-4);font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.08em;color:var(--ink-soft)}
+
 /* ── 기밀 서류 다이얼로그 ── */
 dialog{border:0;padding:0;background:transparent;color:var(--ink);width:min(820px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:visible}
 dialog::backdrop{background:var(--scrim);backdrop-filter:blur(2px)}
@@ -308,6 +354,17 @@ dialog[open]{animation:slidein .35s cubic-bezier(.2,.8,.2,1)}
   .grade:nth-child(2n){border-right:0}
   .grade.e{grid-column:span 2}
   .rules{grid-template-columns:minmax(0,1fr)}
+  /* 세계관 문서: 목차는 위쪽에 고정된 가로 줄로 */
+  .lore{grid-template-columns:minmax(0,1fr);gap:var(--sp-4);padding:0 var(--sp-4) var(--sp-5)}
+  .toc{top:0;z-index:3;background:var(--desk);padding-block:var(--sp-2);margin-inline:calc(-1 * var(--sp-4));padding-inline:var(--sp-4);border-bottom:1px solid var(--line)}
+  .toc h2{display:none}
+  .toc ol{display:flex;gap:var(--sp-1);overflow-x:auto;scrollbar-width:none}
+  .toc ol::-webkit-scrollbar{display:none}
+  .toc button{grid-template-columns:auto auto;white-space:nowrap;border-left:0;border-bottom:3px solid transparent;width:auto}
+  .toc button[aria-current="true"]{border-bottom-color:var(--red)}
+  .sheet{padding:var(--sp-5) var(--sp-4) var(--sp-6)}
+  .sheet h1{font-size:var(--fs-2xl)}
+  .sheet .en{margin-bottom:var(--sp-6)}
 }
 @media (max-width:620px){
   .masthead .sub{display:none}
@@ -353,6 +410,7 @@ img{max-width:100%}
         <button class="tab" role="tab" id="tab-org" aria-controls="view-org" data-view="org"><b>서명 계통</b><span>SIGNATURES</span></button>
         <button class="tab" role="tab" id="tab-personnel" aria-controls="view-personnel" data-view="personnel"><b>인원 분류</b><span>PERSONNEL</span></button>
         <button class="tab" role="tab" id="tab-precept" aria-controls="view-precept" data-view="precept"><b>창립 준칙</b><span>PRECEPT</span></button>
+        <button class="tab" role="tab" id="tab-lore" aria-controls="view-lore" data-view="lore"><b>세계관 문서</b><span>DOSSIER</span></button>
       </nav>
 
       <div class="panel">
@@ -480,6 +538,112 @@ img{max-width:100%}
                 <p>끈을 붙잡고 있던 건 D-7741이었다. 나는 올라왔다.<br>이관 서류 맨 아래에 <em>내 서명</em>이 있다.<br>다음 관리인에게. 이 이름은 지우지 말 것.</p>
               </aside>
             </div>
+          </div>
+        </section>
+
+        <!-- 세계관 문서 -->
+        <section class="view view-text" id="view-lore" role="tabpanel" aria-labelledby="tab-lore" hidden>
+          <div class="lore">
+            <nav class="toc" aria-label="세계관 문서 목차">
+              <h2>— 목차</h2>
+              <ol id="toc-list"></ol>
+            </nav>
+            <article class="sheet" id="lore-sheet">
+              <div class="sheet-head"><span>래빗홀 재단 · 중앙 기록고 · 세계관 문서</span><span>열람 등급 C · 외부 반출 금지</span></div>
+              <h1>래빗홀</h1>
+              <span class="en">THE RABBIT HOLE FOUNDATION</span>
+
+              <section id="lore-1" data-title="세계와 재단의 존재">
+                <h2><span class="num">01</span>세계와 재단의 존재</h2>
+                <p>영국의 일상은 대체로 사람들이 아는 방식으로 흘러간다. 기차는 연착하고, 오래된 건물에는 보수 공사가 필요하며, 누군가가 죽으면 그가 남긴 재산과 서류를 정리해야 한다. 그러나 어떤 집에는 매매 계약서에 기록되지 않은 관리 의무가 남아 있고, 어떤 기록은 그 내용을 이해하는 사람이 사라진 뒤에도 보존되어야 한다. 대다수의 사람은 그런 사정이 있다는 사실조차 모른다. 자신이 평범하게 살아가는 동안, 누군가는 그 평범함이 유지되는 데 필요한 일을 수행하고 있다.</p>
+                <p>래빗홀 재단은 그러한 책임을 인수하는 조직이다. 외부에는 역사적 건축물과 사유 기록의 보존, 특수 환경 조사, 기증 유산의 관리를 수행하는 오래된 민간 재단으로 알려져 있다. 재단은 공개적으로 연구를 지원하고 직원을 채용하며, 소유한 건물 가운데 일부를 일반에 개방한다. 공개 사업에도 실제 예산과 인력이 배정되어 있다. 사람들이 알고 있는 재단은 분명히 존재한다. 다만 공개된 사업만으로는 그 조직이 유지하는 시설과 기록, 인력을 모두 설명할 수 없다.</p>
+              </section>
+
+              <section id="lore-2" data-title="설립과 역사">
+                <h2><span class="num">02</span>설립과 역사</h2>
+                <p>래빗홀이 정식으로 설립된 해는 1889년이다. 그 이전에도 통상적인 지식으로 설명하기 어려운 현상을 조사하거나 관리하는 사람들은 있었다. 지방의 의사와 성직자, 자연학자와 기록 보관인, 토지 소유주와 관리인들이 각자의 방식으로 문제를 떠안았다. 그러나 담당자가 사망하거나 토지가 매각되면, 오랫동안 지켜온 관리 방식도 함께 사라졌다. 후임자는 자신에게 무엇이 넘어왔는지 모른 채 책임부터 물려받곤 했다.</p>
+                <p>재단의 창립자들이 해결하려 한 것은 그 단절이었다. 관리 대상이 남아 있는 동안에도 관리자는 늙고 죽는다. 개인의 기억과 선의에 의존하는 방식으로는 같은 일을 오래 지속할 수 없었다. 래빗홀은 토지와 기록, 관리 비용과 의무를 하나의 조직에 귀속시켰다. 누가 사망하더라도 소유권은 재단에 남고, 후임자는 자료를 인계받으며, 필요한 비용은 기금에서 지출되었다. 재단의 역사는 그렇게 사람보다 오래 지속되는 책임을 모으는 일에서 시작되었다.</p>
+                <p>초기의 래빗홀은 조사와 기록 보존, 부동산 관리에 많은 인력을 두었다. 두 차례의 세계대전과 이후의 도시 재개발을 거치며 관리 범위가 확대되었고, 국가기관과의 협력도 깊어졌다. 오늘날의 연구소와 회수 조직, 검역 시설은 그 과정에서 갖추어졌다. 오래된 기증 가문과 후원자들은 여전히 영향력을 행사하지만, 혈통만으로 재단의 지휘권을 승계할 수는 없다. 과거의 권리를 중시하는 이들과 전문성과 실적을 앞세우는 이들이 같은 조직 안에서 자리를 나누고 있다.</p>
+              </section>
+
+              <section id="lore-3" data-title="활동 목적과 변칙에 대한 관점">
+                <h2><span class="num">03</span>활동 목적과 변칙에 대한 관점</h2>
+                <p>현재 재단이 수행하는 업무는 변칙적인 현상을 발견하고, 그에 관한 관리 책임을 인수하며, 민간의 생활이 위협받지 않도록 필요한 조건을 유지하는 일이다. 사건에 휘말린 사람이 일상으로 복귀하도록 돕는 일도 여기에 포함된다. 무언가를 확보했다는 사실만으로 임무가 완료되지는 않는다. 재단은 장기적인 보관 비용과 위험, 관련자의 생활, 이전 관리자가 남긴 협약까지 검토해야 한다. 인수 문서에 서명한 순간부터 그 모든 사정은 래빗홀의 업무가 된다.</p>
+                <p>재단은 변칙의 기원을 하나의 이론으로 설명하지 않는다. 사건마다 관측되는 성질과 조건이 다르며, 어떤 현상은 오랜 연구에도 원인이 밝혀지지 않는다. 재단이 우선 확보하려는 것은 관측된 사실과 시행 결과, 그리고 그것을 바탕으로 유지할 수 있는 절차다. 원인을 설명하지 못하더라도 관리 의무는 남는다. 이 때문에 자연과학자와 공학자뿐 아니라 역사학자, 언어학자, 민속학자와 법률가도 재단에서 중요한 역할을 맡는다.</p>
+                <p>오래된 전승과 동화는 그들에게 불완전한 증언에 가깝다. 실제 경험과 오해, 후대의 각색이 한 이야기 안에 섞여 있을 수 있으므로 원문과 전승 과정, 지역의 기록을 함께 살핀다. 이야기 속 표현이 현재의 사건과 닮았다는 이유만으로 결론을 내리지는 않는다. 때로는 지역 주민이나 특정 가문이 재단보다 오래된 지식을 가지고 있으며, 현장 담당자는 표준 절차를 적용하기 전에 그들이 무엇을 알고 있는지부터 확인해야 한다.</p>
+              </section>
+
+              <section id="lore-4" data-title="정부와의 관계 및 운영 기반">
+                <h2><span class="num">04</span>정부와의 관계 및 운영 기반</h2>
+                <p>래빗홀은 영국 정부와 비밀 위탁 협약을 유지한다. 지정된 연락 조직이 경찰과 의료, 교정 및 재난 대응 기관과의 협조를 중개하고, 재단은 일반 기관이 감당하기 어려운 사건에 전문 인력을 제공한다. 재단의 실체를 공유받는 사람은 각 기관의 일부 책임자와 연락관으로 제한된다. 일반 범죄의 수사와 사법 판단은 기존 기관의 영역이며, 재단도 현장 통제와 주민 대피에 필요한 협조를 요청해야 한다. 정부는 재단의 전문성과 축적된 기록에 의존하면서도, 그 조직이 독점하는 정보와 독자적인 판단을 경계한다.</p>
+                <p>재단의 재원은 오래된 기금과 부동산 수익, 공개 사업 수입과 비공개 국가 위탁금으로 구성된다. 자산은 많지만 유지해야 할 시설과 장기 사업도 많다. 새로운 시설의 설립은 다른 시설의 보수 연기로 이어질 수 있고, 위탁금의 축소는 현장의 인력과 장비에 직접 영향을 준다. 활동의 중심은 영국이며, 해외에서는 현지 협력 기관과 자료를 교환하거나 공동 대응을 요청한다. 영국 내부에서도 지역별 연락 체계와 기록을 따로 유지한다. 런던 본부의 판단이 모든 지역의 경험보다 우선하는 것은 아니다.</p>
+              </section>
+
+              <section id="lore-5" data-title="조직 구성">
+                <h2><span class="num">05</span>조직 구성</h2>
+                <h3>수탁이사회와 지휘 체계</h3>
+                <p>최고 의사결정 기구인 수탁이사회는 일곱 명의 이사로 구성된다. 이들은 재단이 무엇을 인수하고, 어디까지 책임지며, 어떤 위험을 감수할 것인지 결정한다. 이사회 아래에는 일상적인 운영을 총괄하는 사무총장이 있고, 각 부문과 시설의 책임자가 이어진다. 이사들의 신원과 담당 범위는 제한적으로 공유되지만, 그들이 내린 결정은 서명과 함께 기록된다. 현장의 직원들은 자신에게 내려온 명령이 누구의 판단에서 비롯되었는지 알고 있다.</p>
+                <h3>실무 부문과 감사실</h3>
+                <p>실무는 여섯 부문이 분담한다. 현장대응국은 초동 조사와 수색, 구조, 확보와 현장 통제를 담당하며, 연구국은 관측과 실험을 통해 대응 방법을 마련한다. 기록·협약국은 원문과 과거 사례를 대조하고, 관리 조건과 오래된 협약의 의미를 검토한다. 그들이 다루는 문서에는 불가해한 현상에 관한 기록뿐 아니라 토지 사용권과 관리비 지급 약정, 지역 공동체와 맺은 합의도 포함된다. 재단이 물려받은 책임에는 일상적인 법률과 재정 문제가 언제나 함께 따라온다.</p>
+                <p>시설관리국은 보관 환경과 운송, 설비와 경비를 유지한다. 의무·복귀국은 검역과 치료, 직원 및 보호 대상 민간인의 복귀 심사와 생활 회복을 맡는다. 총무·대외국은 인사와 재정, 법무, 정부 연락과 공개 사업을 운영한다. 별도의 감사실은 사고와 인력 손실, 승인 범위를 벗어난 업무를 조사하여 수탁이사회에 보고한다. 각 부문은 같은 사건을 두고도 서로 다른 우선순위를 갖는다. 현장에는 즉각적인 판단이 필요하고, 연구에는 충분한 자료가 필요하며, 치료에는 시간이 필요하다. 재단의 예산과 인력은 그 모든 요구를 충족하지 못한다.</p>
+              </section>
+
+              <section id="lore-6" data-title="시설과 근무 환경">
+                <h2><span class="num">06</span>시설과 근무 환경</h2>
+                <p>런던 본부는 대외 업무와 재정, 중앙 기록을 관리하며 직접적인 위험을 수반하는 대상을 보관하지 않는다. 주요 연구와 의료, 보관 업무는 잉글랜드 중부의 넓은 옛 사유지에 자리한 중앙관리원에서 이루어진다. 오래된 본관 주변으로 현대적인 연구동과 의료동이 들어서 있고, 그 밖의 지역에는 조사소와 관리 시설, 회복 시설과 기록고가 분산되어 있다. 일부는 역사적인 건물을 사용하지만, 산업단지의 업무동이나 평범한 의료 시설에 가까운 곳도 있다.</p>
+                <p>재단의 생활은 현대적인 직장의 질서에 따라 움직인다. 출입은 전자 카드로 통제되고, 직원들은 교대표와 휴가 일정, 장비의 정비 시간을 조율한다. 오래된 목재 문틀에는 새로운 출입 장치가 설치되어 있고, 비상 절차서에는 여러 세대의 담당자가 남긴 수정 이력이 보존되어 있다. 누군가에게는 익숙한 일과가 다른 사람에게는 설명을 듣는 것만으로도 부담스러운 업무가 된다. 오래 근무한 직원들은 자신의 직업을 연구자나 요원이라고 소개하면서도, 인수인계를 할 때에는 관리인이라는 표현을 사용한다.</p>
+              </section>
+
+              <section id="lore-7" data-title="인원 계급 체계">
+                <h2><span class="num">07</span>인원 계급 체계</h2>
+                <p>래빗홀의 인원은 A계급부터 E계급까지 분류된다. 이는 지휘 체계와 별도로 적용되는 인원관리 기준으로, 재단이 해당 인원을 얼마나 우선하여 보존해야 하는지와 어느 정도의 변칙 노출을 허용하는지를 정한다. 여기서 노출은 물리적인 접촉뿐 아니라 위험한 정보의 열람과 직접적인 상호작용까지 포함한다. A에서 C까지는 조직 내 중요도와 허용되는 노출 수준을, D는 계약상 신분을, E는 노출 이후의 임시 상태를 나타낸다. 서로 다른 시기에 마련된 제도가 하나의 분류 체계에 남아 있는 것이다.</p>
+                <h3>A계급 <small>— 재단의 존속과 의사결정</small></h3>
+                <p>A계급은 재단 전체의 존속과 의사결정에 필수적인 인원이다. 수탁이사와 사무총장, 일부 핵심 기능의 책임자가 여기에 속하며, 직접적인 변칙 접촉은 원칙적으로 금지된다. 이들은 안전성이 검토된 보고서를 통해 판단하고, 위험 여부가 확인되지 않은 원자료에는 접근하지 못할 수도 있다. 재단은 중요한 결정을 내리는 사람이 현장의 영향으로 판단력을 잃는 상황을 경계한다. 그 결과 가장 많은 것을 결정하는 사람들은 자신이 결정한 일이 벌어지는 장소에서 가장 멀리 떨어져 있다.</p>
+                <h3>B계급 <small>— 시설과 사업의 감독</small></h3>
+                <p>B계급은 특정 시설이나 사업의 연속성에 필수적인 인원이다. 시설장과 프로젝트 책임자, 수석 연구원과 주요 부서의 책임자가 해당한다. 이들은 실험과 현장 업무를 감독하되 통제된 환경과 자료를 통해 관여한다. 직접 접촉이 필요한 직무로 옮길 경우에는 인계와 승인을 거쳐 C계급으로 재분류될 수 있다. 계급의 변경 자체가 경력이나 보수의 강등을 뜻하지는 않는다.</p>
+                <h3>C계급 <small>— 현장과 시설의 실무</small></h3>
+                <p>C계급은 재단의 현장과 시설을 실제로 움직이는 직원들이다. 회수 요원과 직접 실험을 수행하는 연구원, 의료진과 시설 직원, 관련 시설의 행정 인력이 폭넓게 포함된다. 이들은 교육받고 승인된 범위 안에서 변칙에 접근한다. 현장에서 오래 살아남은 팀장도, 배치받은 지 얼마 되지 않은 직원도 C계급일 수 있다. 지휘권은 직책에 따라 부여되므로 C계급 현장 책임자가 B계급 연구원의 행동을 제한하는 일도 가능하다. 문서의 열람 권한 역시 별도로 관리되어, 높은 계급이라는 이유만으로 모든 자료를 볼 수는 없다.</p>
+                <h3>D계급 <small>— 특수 계약 인원</small></h3>
+                <p>D계급은 재단의 직원에 포함되지 않는 특수 계약 인원이다. 초기에는 사형 집행을 앞둔 수감자를 대상으로 모집했으며, 사형제가 폐지된 이후에도 그 제도는 장기 수감자와 무기수를 대상으로 한 비밀 인계 사업으로 남았다. 정부 일부 관계자의 묵인 아래 유지되는 이 사업은 공개적인 위탁 업무와 구별되는 불법적 관행이다. 그 실체가 드러나는 것은 재단과 협력자 모두에게 심각한 위협이 된다.</p>
+                <p>D계급에게 제시되는 조건은 삼십 일간 지정된 업무에 성실히 협조하면 석방과 사회 복귀에 필요한 조치를 제공한다는 것이다. 이들은 그 약속을 받아들이고 승인된 실험과 위험 작업에 투입된다. 원격 장비로 수행할 수 있는 업무에는 장비가 사용되고, 전문성이 필요한 업무는 해당 직원이 맡는다. D계급의 투입도 업무상 필요와 승인을 거쳐 이루어지며, 승인되지 않은 손실은 조사 대상이 된다. 모집과 검증에 비용이 드는 제한된 인적 자원이라는 점에서 재단은 이들을 관리한다.</p>
+                <h3>E계급 <small>— 노출 이후의 임시 분류</small></h3>
+                <p>E계급은 변칙에 노출되었거나 그 영향을 받았을 가능성이 있는 직원에게 적용되는 임시 분류다. 해당 직원은 기존 업무와 관련 자료에서 분리되어 검역과 관찰, 필요한 치료를 받는다. 원래의 계급과 직책은 별도로 보존되고, 직원 신분과 급여도 유지된다. 복귀에는 의무 담당자의 진단과 사건의 노출 조건에 대한 검토, 독립적인 심사가 필요하다. 장기 격리는 정기적으로 재심하며, 회복 상태에 따라 재교육이나 직무 전환이 이루어질 수 있다.</p>
+                <p>이 절차는 A계급에게도 적용된다. 수탁이사라 하더라도 노출이 의심되면 직무를 넘기고 심사를 받아야 하며, 자신의 지위로 복귀를 승인할 수 없다. D계급도 노출 시 검사와 검역을 받지만 계약상 신분은 D로 유지된다. 같은 병동에서 같은 검사를 받더라도 직원에게는 복귀할 직무가 있고, 계약자에게는 다음 관리 처분이 기다린다. 일반 직원의 구조와 보상, 유가족 지원에 관한 규정 역시 D계급에게 그대로 적용되지 않는다. 직원 생환율과 계약 인원의 피해는 별도의 통계로 집계된다.</p>
+              </section>
+
+              <section id="lore-8" data-title="D계급 계약의 실상">
+                <h2><span class="num">08</span>D계급 계약의 실상</h2>
+                <h3>석방 약속과 재배치</h3>
+                <p>그러나 재단의 운영계획에는 D계급을 일반 사회로 돌려보내는 절차가 없다. 삼십 일은 최초 배치 기간이며, 그 기간을 이행한 사람은 건강 상태와 수행 능력, 노출 이력에 따라 재평가된다. 양호한 인원은 다른 업무로 옮겨지고, 불확실한 인원은 장기 관찰 상태가 되며, 외부 복귀가 부적절하다고 판정된 인원은 기한 없이 수용된다. 계약 종료라는 기록은 기존 계약의 행정 처리가 완료되었다는 뜻일 뿐, 재단이 신병 관리를 해제했다는 뜻은 아니다. 재단은 처음부터 이 차이를 알고 계약을 제시한다.</p>
+                <p>생존한 D계급을 일률적으로 처분하지는 않는다. 업무에 익숙하고 관찰 내용을 정확하게 설명하며 지시에 침착하게 대응하는 인원은 재단에서 높은 가치를 가진다. 그들이 쌓은 경험은 생존에 도움이 되지만, 재단이 계속 확보하려는 이유이기도 하다. 복무가 완료되었다는 통보를 받은 사람이 새 업무와 숙소를 배정받는 동안, 문서상으로는 계약 종료와 인계가 정상적으로 처리된다.</p>
+                <h3>정보 통제와 내부 균열</h3>
+                <p>수탁이사회와 D계급 사업의 핵심 책임자들은 일반적인 석방 절차가 존재하지 않는다는 사실을 알고 있다. 관리 실무자는 재배치와 수용을 집행하며 제도의 상당 부분을 이해한다. 반면 일반 연구원과 현장 직원은 자신이 담당했던 인원의 이후 행선지를 확인하지 못할 수 있다. 복무 완료와 이관이라는 기록을 보고 다른 절차를 거쳐 석방되었으리라 믿는 사람도 있다. 오래 근무하며 모순을 알아차린 사람 가운데는 질문을 멈춘 이도, 그 기록을 추적하는 이도 있다.</p>
+                <p>기만은 언제나 온전하게 유지되지는 않는다. 계약 기간을 넘겨 남아 있는 사람과 석방을 위해 떠났다던 사람에 관한 소문이 계약자들 사이에 퍼진다. 누군가는 제도 전체가 거짓임을 확신하고, 누군가는 특정 시설이나 담당자의 문제라고 생각한다. 자신에게는 다른 결과가 주어질 것이라 기대하는 사람도 있다. 그 불신은 저항과 사고, 내부 고발의 위험으로 되돌아온다. 재단은 제도를 유지하는 동안 그 위험까지 함께 관리해야 한다.</p>
+                <h3>의료·감사 권한의 한계</h3>
+                <p>의무·복귀국이 D계급에게 내릴 수 있는 판단은 건강 상태와 노출 영향에 관한 범위로 제한된다. 추가 검역이 필요하지 않다는 진단은 석방 명령이 아니며, 다음 배치는 D계급 관리 부서가 결정한다. 감사실은 승인되지 않은 실험과 불필요한 사망, 개인적인 학대와 기록 누락을 조사하지만, 수탁이사회가 승인한 지속적인 수용 자체를 폐기할 권한은 없다. 재단 안에서 보호 규정과 징계 절차는 실제로 작동한다. 승인된 방침 자체를 문제 삼는 일은 그 규정의 바깥에 놓인다.</p>
+              </section>
+
+              <section id="lore-9" data-title="사건 관리와 민간 대응">
+                <h2><span class="num">09</span>사건 관리와 민간 대응</h2>
+                <p>래빗홀은 사건의 관리가 안정되었는지와 관련 인원이 일상으로 복귀했는지를 따로 평가한다. 대상과 현장의 상태가 통제되고 담당 부서와 비용, 후속 절차가 정해지면 관리 업무를 종결할 수 있다. 그러나 치료와 검역, 주거와 생계의 회복이 필요한 사람이 남아 있다면 복귀 업무는 계속된다. 연구국이 종결 처리한 사건을 의무·복귀국이 수년 뒤에도 담당하는 경우가 있다. 재단이 인수한 사건은 부서마다 다른 속도로 진행된다.</p>
+                <p>민간의 목격자와 피해자에게는 필요한 위험 정보를 제공하고, 요구되는 비밀 유지의 범위와 재단이 제공할 지원을 정한다. 모든 사건을 완벽하게 은폐할 수는 없다. 온라인에 남은 기록과 언론의 취재, 지역 공동체의 기억은 재단의 통제 밖에서 이어지기도 한다. 래빗홀은 무엇을 숨겨야 하는지와 무엇을 알려야 사람이 안전하게 살아갈 수 있는지를 두고 지속적으로 판단한다. 그 판단에는 민간의 안전뿐 아니라 재단 자체의 존속도 영향을 미친다.</p>
+              </section>
+
+              <section id="lore-10" data-title="조직문화와 내부 갈등">
+                <h2><span class="num">10</span>조직문화와 내부 갈등</h2>
+                <p>재단에는 오래된 관습이 남아 있다. 출입과 접촉을 허가한 사람은 그 승인에 이름을 남기며, 인수인계 문서에는 누가 무엇을 보장했는지 기록한다. 번호로 관리되는 인원도 본래의 이름과 신원 기록을 별도로 보존한다. 실종된 직원의 자리가 충원되더라도 원래의 기록은 폐기되지 않는다. 현장 복귀 보고에는 돌아온 사람과 돌아오지 못한 사람을 구분하여 적는다. 이름을 남기는 일은 재단이 누구에게 어떤 책임을 지고 있는지 확인하는 방식이다. 그 기록이 모든 사람의 구출을 보장하지는 않는다.</p>
+                <p>직원들은 각자의 이유로 재단에 남는다. 현장 요원은 다음 출동에서 동료를 데리고 돌아오려 하고, 연구원은 추가적인 발견이 장기적인 피해를 줄일 수 있다고 믿는다. 의료진은 아직 회복 중인 사람에게 시간을 주려 하며, 시설 직원은 누구도 주목하지 않는 유지 업무가 중단되었을 때의 결과를 알고 있다. 이사회는 재단 전체를 보존하기 위해 일부 사업과 시설의 철수를 결정한다. 그 결정을 집행하는 사람은 자신이 인수했던 책임을 누구에게 넘길 수 있는지 묻게 된다.</p>
+                <p>이들의 선의와 전문성은 재단이 실제로 사람을 보호할 수 있게 한다. 동시에 그 보호는 조직이 정한 분류와 우선순위에 따라 배분된다. 같은 위험 속에 있었던 사람들에게 같은 권리가 주어지지 않으며, 어떤 사람의 귀환에 필요한 비용은 승인되고 다른 사람의 귀환은 심사 대상조차 되지 않는다. 그 구분을 당연하게 받아들이던 직원도 자신을 구한 계약자의 이름을 알게 된 뒤에는 같은 문서에 쉽게 서명하지 못할 수 있다.</p>
+              </section>
+
+              <section id="lore-11" data-title="창립 준칙 — 돌아올 길을 남겨둘 것">
+                <h2><span class="num">11</span>창립 준칙 — 돌아올 길을 남겨둘 것</h2>
+                <p class="precept-quote">돌아올 길을 남겨둘 것.</p>
+                <p>래빗홀의 창립 준칙은 지금도 직원 교육과 현장 절차에 남아 있다. 많은 사람이 그 문장을 믿고 들어갔으며, 재단이 마련한 절차를 통해 자신의 생활로 돌아왔다. D계급 역시 돌아갈 수 있다는 약속을 믿고 날짜를 센다. 직원과 계약자는 같은 건물에서 같은 문장을 읽지만, 그 문장에 근거하여 요구할 수 있는 것은 서로 다르다. 래빗홀의 서류에는 그 차이가 정확하게 적혀 있다.</p>
+              </section>
+
+              <div class="end"><span>— 문서 끝 —</span><span>세계관 문서 · 11장</span></div>
+            </article>
           </div>
         </section>
       </div>
@@ -743,7 +907,44 @@ img{max-width:100%}
   tbody.appendChild(gr);
 
   /* ── 메뉴(탭) ── */
-  var VIEWS = ['board','records','org','personnel','precept'];
+  var VIEWS = ['board','records','org','personnel','precept','lore'];
+
+  /* ── 세계관 문서 목차: 장 제목에서 자동 생성, 읽는 위치를 따라 강조 ── */
+  var loreView = document.getElementById('view-lore');
+  var tocList = document.getElementById('toc-list');
+  var loreSecs = Array.prototype.slice.call(document.querySelectorAll('#lore-sheet section'));
+  loreSecs.forEach(function(sec, i){
+    var li = document.createElement('li');
+    li.innerHTML = '<button type="button" data-target="'+sec.id+'"><span>'+String(i+1).padStart(2,'0')+'</span>'+sec.dataset.title+'</button>';
+    tocList.appendChild(li);
+  });
+  var tocBtns = Array.prototype.slice.call(tocList.querySelectorAll('button'));
+  function markToc(id){
+    tocBtns.forEach(function(b){
+      var on = b.dataset.target === id;
+      b.setAttribute('aria-current', on ? 'true' : 'false');
+      if (on){ var bar = tocList; var l = b.offsetLeft, r = l + b.offsetWidth;
+        if (bar.scrollWidth > bar.clientWidth){ if (l < bar.scrollLeft) bar.scrollLeft = l - 8; else if (r > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = r - bar.clientWidth + 8; } }
+    });
+  }
+  tocList.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-target]'); if (!b) return;
+    var sec = document.getElementById(b.dataset.target);
+    var top = sec.getBoundingClientRect().top - loreView.getBoundingClientRect().top + loreView.scrollTop;
+    var tocH = window.matchMedia('(max-width:980px)').matches ? document.querySelector('.toc').offsetHeight : 0;
+    loreView.scrollTo({top: Math.max(0, top - tocH - 24), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    markToc(sec.id);
+  });
+  function spy(){
+    var vt = loreView.getBoundingClientRect().top, cur = loreSecs[0].id;
+    var line = vt + loreView.clientHeight * 0.3;
+    loreSecs.forEach(function(sec){ if (sec.getBoundingClientRect().top <= line) cur = sec.id; });
+    if (loreView.scrollTop + loreView.clientHeight >= loreView.scrollHeight - 4) cur = loreSecs[loreSecs.length-1].id;
+    markToc(cur);
+  }
+  var spyRaf = 0;
+  loreView.addEventListener('scroll', function(){ if (!spyRaf) spyRaf = requestAnimationFrame(function(){ spyRaf = 0; spy(); }); });
+  markToc(loreSecs[0].id);
   var current = 'board';
   function show(v, push){
     if (VIEWS.indexOf(v) < 0) v = 'board';
