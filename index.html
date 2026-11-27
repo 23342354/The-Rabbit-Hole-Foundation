@@ -306,6 +306,36 @@ tr.ghost-row td,tr.ghost-row td.name{color:var(--chalk-dim)}
 .sheet .precept-quote{margin:0 0 var(--sp-5);font-family:var(--f-display);font-weight:600;font-size:var(--fs-2xl);line-height:1.3}
 .sheet .end{margin-top:var(--sp-7);padding-top:var(--sp-3);border-top:2px solid var(--ink);display:flex;justify-content:space-between;gap:var(--sp-4);font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.08em;color:var(--ink-soft)}
 
+/* 등장인물: 인사기록부 양식 */
+.au-note{margin:0 0 var(--sp-6);max-width:70ch;font-size:var(--fs-sm);color:var(--chalk-dim);background:var(--desk-2);border-left:3px solid var(--red);padding:var(--sp-3) var(--sp-4)}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:var(--sp-6);align-items:start}
+.hr{position:relative;background:var(--paper);color:var(--ink);box-shadow:0 0 0 2px var(--ink),8px 10px 0 var(--shadow-flat);padding:var(--sp-5);min-width:0}
+.hr::before{content:"";position:absolute;inset:0;background-image:var(--speck-dark);opacity:.18;pointer-events:none}
+.hr > *{position:relative}
+.hr-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-2) var(--sp-4);border-bottom:2px solid var(--ink);padding-bottom:var(--sp-2);margin-bottom:var(--sp-5);font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.08em;color:var(--ink-soft)}
+.hr-top b{color:var(--red)}
+.hr-id{display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--sp-4);align-items:end;margin-bottom:var(--sp-5)}
+.hr-photo{display:block;aspect-ratio:3/4;border:2px solid var(--ink);overflow:hidden;position:relative}
+.hr-photo svg{display:block;width:100%;height:100%}
+.hr-photo::after{content:"";position:absolute;inset:0;background-image:var(--speck-light);opacity:.35}
+.hr-label{display:block;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.16em;color:var(--ink-soft)}
+.hr-name h3{margin:var(--sp-1) 0 0;font-family:var(--f-display);font-weight:600;font-size:var(--fs-2xl);line-height:1.15}
+.hr-en{display:block;font-family:var(--f-mono);font-size:var(--fs-sm);letter-spacing:.06em;color:var(--ink-soft);min-height:1.4em}
+.hr-stamps{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-3)}
+.stamp-s{display:inline-block;font-family:var(--f-display);font-weight:600;font-size:var(--fs-sm);line-height:1.4;color:var(--red);border:3px double var(--red);padding:0 var(--sp-2);transform:rotate(-3deg)}
+.stamp-s.ink{color:var(--ink);border-color:var(--ink);transform:rotate(2deg)}
+.hr-grid,.hr-text{margin:0;border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
+.hr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.hr-text{margin-top:var(--sp-4)}
+.hr-grid > div,.hr-text > div{display:grid;grid-template-columns:96px minmax(0,1fr);border-right:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.hr-grid .wide{grid-column:1 / -1}
+.hr dt{margin:0;padding:var(--sp-2) var(--sp-3);background:var(--log-bg);border-right:1px solid var(--ink);font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.04em;color:var(--ink-soft);line-height:1.5}
+.hr dd{margin:0;padding:var(--sp-2) var(--sp-3);font-size:var(--fs-sm);line-height:1.6}
+.hr-text dd{line-height:1.8}
+.hr-sign{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--sp-2) var(--sp-4);margin-top:var(--sp-5);font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.06em;color:var(--ink-soft)}
+.hr-sign .line{flex:1;min-width:72px;height:24px;border-bottom:1px solid var(--ink)}
+.hr-foot{margin-top:var(--sp-3);font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.06em;color:var(--ink-soft)}
+
 /* ── 기밀 서류 다이얼로그 ── */
 dialog{border:0;padding:0;background:transparent;color:var(--ink);width:min(820px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:visible}
 dialog::backdrop{background:var(--scrim);backdrop-filter:blur(2px)}
@@ -388,6 +418,10 @@ dialog[open]{animation:slidein .35s cubic-bezier(.2,.8,.2,1)}
   .grade{border-right:0}
   .grade.e{grid-column:auto}
   .precept{font-size:var(--fs-2xl)}
+  .hr{padding:var(--sp-4)}
+  .hr-id{grid-template-columns:72px minmax(0,1fr)}
+  .hr-grid{grid-template-columns:minmax(0,1fr)}
+  .hr-grid > div,.hr-text > div{grid-template-columns:84px minmax(0,1fr)}
   .inner{padding:var(--sp-5) var(--sp-4)}
   .session .hide-sm{display:none}
   .session{gap:var(--sp-2) var(--sp-4);flex-wrap:nowrap;white-space:nowrap}
@@ -423,6 +457,7 @@ img{max-width:100%}
         <button class="tab" role="tab" id="tab-personnel" aria-controls="view-personnel" data-view="personnel" style="--z:3"><span class="idx">04</span><b>인원 분류</b><span class="en">PERSONNEL</span></button>
         <button class="tab" role="tab" id="tab-precept" aria-controls="view-precept" data-view="precept" style="--z:2"><span class="idx">05</span><b>창립 준칙</b><span class="en">PRECEPT</span></button>
         <button class="tab" role="tab" id="tab-lore" aria-controls="view-lore" data-view="lore" style="--z:1"><span class="idx">06</span><b>세계관 문서</b><span class="en">DOSSIER</span></button>
+        <button class="tab" role="tab" id="tab-cast" aria-controls="view-cast" data-view="cast" style="--z:0"><span class="idx">07</span><b>등장인물</b><span class="en">PERSONNEL FILES</span></button>
       </nav>
 
       <div class="panel">
@@ -656,6 +691,78 @@ img{max-width:100%}
 
               <div class="end"><span>— 문서 끝 —</span><span>세계관 문서 · 11장</span></div>
             </article>
+          </div>
+        </section>
+
+        <!-- 등장인물 -->
+        <section class="view view-text" id="view-cast" role="tabpanel" aria-labelledby="tab-cast" hidden>
+          <div class="inner">
+            <div class="sec-head">
+              <h2>래빗홀 재단 인사기록부</h2><span class="en">PERSONNEL FILES</span>
+              <p>문서 구분: 직원 기본기록 및 배치 참고자료 · 열람 범위: 인사 담당자 및 소속 부서 책임자</p>
+            </div>
+
+            <div class="files">
+              <article class="hr" aria-labelledby="hr-mag">
+                <div class="hr-top"><span>래빗홀 재단 · 인사기록부 · 직원 기본기록</span><span>No. <b>01</b></span></div>
+                <div class="hr-id">
+                  <span class="hr-photo" aria-hidden="true"><svg viewBox="0 0 60 80"><rect width="60" height="80" fill="#d6d3cb"/><circle cx="30" cy="31" r="12.5" fill="#0d0d0d"/><path d="M6 80 C 9 53, 51 53, 54 80 Z" fill="#0d0d0d"/></svg></span>
+                  <div class="hr-name">
+                    <span class="hr-label">성명</span>
+                    <h3 id="hr-mag">매그 보</h3>
+                    <span class="hr-en"></span>
+                    <div class="hr-stamps"><span class="stamp-s">C계급</span><span class="stamp-s ink">재직</span></div>
+                  </div>
+                </div>
+                <dl class="hr-grid">
+                  <div><dt>성별</dt><dd>남성</dd></div>
+                  <div><dt>연령</dt><dd>25세</dd></div>
+                  <div><dt>인원관리 계급</dt><dd>C계급</dd></div>
+                  <div><dt>고용 구분</dt><dd>정규 직원</dd></div>
+                  <div><dt>소속</dt><dd>현장대응국</dd></div>
+                  <div><dt>직무</dt><dd>회수 요원</dd></div>
+                  <div class="wide"><dt>근무 상태</dt><dd>재직 / 정상 근무</dd></div>
+                </dl>
+                <dl class="hr-text">
+                  <div><dt>주요 업무</dt><dd>현장 수색, 관리 대상 확보 및 운송 지원, 조사 인력의 안전 확보, 민간인 구조. 현장 지휘관의 명령에 따라 진입과 철수를 수행하며, 동행 연구원의 접촉 과정에서 발생하는 위험에 대응한다.</dd></div>
+                  <div><dt>약력</dt><dd>재단의 현장 인력 선발 과정을 통해 입사함. 기초 전술·응급처치·회수 절차 교육을 이수한 후 현장대응국에 배치됨. 현재 연구국과의 합동 조사 및 회수 업무에 참여하고 있음.</dd></div>
+                  <div><dt>업무 평가</dt><dd>위험 상황에서 동요가 적고 우선순위를 빠르게 판단함. 지시의 목적과 현장 조건을 확인한 뒤 행동하며, 납득하기 어려운 명령에는 이의를 제기하는 편. 동행 인원의 안전에 대한 책임감이 강하나, 위험을 본인에게 집중시키는 판단이 반복될 수 있어 주의가 필요함.</dd></div>
+                  <div><dt>특이사항</dt><dd>사적인 감정을 업무에 개입시키는 태도를 경계함. 오즈 누벨 직원의 과도한 관심과 동행 요청에 불만을 표시하면서도, 긴급 상황에서는 해당 직원의 안전을 우선 확인하는 경향이 있음. 개인적 보호 행동과 임무상 우선순위의 충돌 여부를 관찰할 필요가 있음.</dd></div>
+                </dl>
+                <div class="hr-sign"><span>인사 담당 확인</span><span class="line"></span><span>부서 책임자</span><span class="line"></span></div>
+                <p class="hr-foot">열람 범위: 인사 담당자 및 소속 부서 책임자</p>
+              </article>
+
+              <article class="hr" aria-labelledby="hr-oz">
+                <div class="hr-top"><span>래빗홀 재단 · 인사기록부 · 직원 기본기록</span><span>No. <b>02</b></span></div>
+                <div class="hr-id">
+                  <span class="hr-photo" aria-hidden="true"><svg viewBox="0 0 60 80"><rect width="60" height="80" fill="#d6d3cb"/><circle cx="30" cy="30" r="12" fill="#0d0d0d"/><path d="M8 80 C 10 54, 50 54, 52 80 Z" fill="#0d0d0d"/></svg></span>
+                  <div class="hr-name">
+                    <span class="hr-label">성명</span>
+                    <h3 id="hr-oz">오즈 누벨</h3>
+                    <span class="hr-en">Oz Nouvel</span>
+                    <div class="hr-stamps"><span class="stamp-s">C계급</span><span class="stamp-s ink">재직</span></div>
+                  </div>
+                </div>
+                <dl class="hr-grid">
+                  <div><dt>성별</dt><dd>남성</dd></div>
+                  <div><dt>연령</dt><dd>25세</dd></div>
+                  <div><dt>인원관리 계급</dt><dd>C계급</dd></div>
+                  <div><dt>고용 구분</dt><dd>정규 직원</dd></div>
+                  <div><dt>소속</dt><dd>연구국</dd></div>
+                  <div><dt>직무</dt><dd>행동관찰 담당 연구원</dd></div>
+                  <div class="wide"><dt>근무 상태</dt><dd>재직 / 정상 근무</dd></div>
+                </dl>
+                <dl class="hr-text">
+                  <div><dt>주요 업무</dt><dd>변칙 접촉 인원의 실험 전후 면담, 행동 및 정서 반응 기록, 현장 조사 동행. 관찰 자료를 정리하여 프로젝트 책임자에게 보고한다. 독자적인 실험 승인 및 인사 처분 권한은 없다.</dd></div>
+                  <div><dt>약력</dt><dd>연구 보조 인력으로 채용되어 면담 보조와 관찰 자료 정리 업무를 수행함. 접촉 업무 교육을 이수한 후 직접 면담 및 현장 관찰 업무에 배치됨.</dd></div>
+                  <div><dt>업무 평가</dt><dd>말씨가 부드럽고 상대의 반응을 세심하게 살피며, 경계심이 높은 인원과 대화를 이어가는 데 능숙함. 상상력이 풍부하고 상황에 따라 설명 방식을 유연하게 바꾸는 편. 본인의 감정 역시 표정과 태도에 쉽게 드러나며, 개인적으로 가까운 대상에 대해서는 관찰과 정서적 관여의 경계가 흐려질 수 있음.</dd></div>
+                  <div><dt>특이사항</dt><dd>동전과 카드를 이용한 간단한 손재주를 취미로 삼음. 친숙한 직원에게 동행이나 사소한 도움을 자주 요청하며, 혼자 수행할 수 있는 일에도 상대의 참여를 바라는 경향이 있음.</dd></div>
+                </dl>
+                <div class="hr-sign"><span>인사 담당 확인</span><span class="line"></span><span>부서 책임자</span><span class="line"></span></div>
+                <p class="hr-foot">열람 범위: 인사 담당자 및 소속 부서 책임자</p>
+              </article>
+            </div>
           </div>
         </section>
       </div>
@@ -919,7 +1026,7 @@ img{max-width:100%}
   tbody.appendChild(gr);
 
   /* ── 메뉴(탭) ── */
-  var VIEWS = ['board','records','org','personnel','precept','lore'];
+  var VIEWS = ['board','records','org','personnel','precept','lore','cast'];
 
   /* ── 세계관 문서 목차: 장 제목에서 자동 생성, 읽는 위치를 따라 강조 ── */
   var loreView = document.getElementById('view-lore');
