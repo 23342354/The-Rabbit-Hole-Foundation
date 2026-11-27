@@ -312,6 +312,12 @@ tr.ghost-row td,tr.ghost-row td.name{color:var(--chalk-dim)}
 .sheet .end{margin-top:var(--sp-7);padding-top:var(--sp-3);border-top:2px solid var(--ink);display:flex;justify-content:space-between;gap:var(--sp-4);font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.08em;color:var(--ink-soft)}
 
 /* 등장인물: 프로필 시트형 인사기록 (흑백 · 굵은 막대 · 알약 번호 · 세로 라벨) */
+/* 등장인물 탭: 왼쪽에 제목·넘기기 버튼, 오른쪽에 서류 더미 — 넓은 화면에서 오른쪽이 비지 않게 */
+#view-cast .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,664px);grid-template-areas:"head files" "ctl files" ". files";grid-template-rows:auto auto 1fr;column-gap:var(--sp-7);align-items:start}
+#view-cast .sec-head{grid-area:head}
+#view-cast .stack-ctl{grid-area:ctl;flex-direction:column;align-items:flex-start}
+#view-cast .files{grid-area:files}
+@media (max-width:1100px){#view-cast .inner{display:block}#view-cast .stack-ctl{flex-direction:row;align-items:center}}
 /* 겹친 서류 더미: 두 장을 같은 칸에 쌓고, 뒤 장은 오른쪽 아래로 비껴 놓음 */
 .stack-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3) var(--sp-5);margin-bottom:var(--sp-5)}
 .stack-count{font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.12em;color:var(--chalk-dim)}
