@@ -63,7 +63,7 @@
 *{box-sizing:border-box}
 html,body{height:100%}
 html{background:var(--desk)}
-body{margin:0;background:var(--desk);color:var(--chalk);font-family:var(--f-body);font-size:var(--fs-base);line-height:1.7;overflow:hidden}
+body{margin:0;background:var(--desk);color:var(--chalk);font-family:var(--f-body);font-size:var(--fs-base);line-height:1.7;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background-image:var(--noise);opacity:.18;mix-blend-mode:overlay}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--red-text);outline-offset:3px}
@@ -132,7 +132,7 @@ a{color:inherit}
 
 .panel{position:relative;min-height:0;border:2px solid var(--paper);background:var(--speck-light),var(--ink);overflow:hidden}
 .view{position:absolute;inset:0;overflow:auto}
-.view-text{background:var(--desk)}
+.view-text{background:var(--desk);scrollbar-gutter:stable both-edges} /* 스크롤바 폭만큼 왼쪽에도 같은 여백 */
 .inner{position:relative;z-index:1;padding:var(--sp-7)}
 .slash{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .slash line{stroke:var(--red);stroke-width:3}
@@ -278,7 +278,8 @@ tr.ghost-row td,tr.ghost-row td.name{color:var(--chalk-dim)}
 .memo p em{font-style:normal;color:var(--red);text-decoration:underline wavy var(--red) 1px;text-underline-offset:4px}
 
 /* 세계관 문서: 왼쪽 목차(먹 바탕) + 오른쪽 종이 문서 */
-.lore{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--sp-6);align-items:start;padding:var(--sp-7)}
+/* 종이 폭은 읽기 좋은 줄 길이(본문 약 720px)에 고정하고, 목차+종이 한 묶음을 패널 가운데에 둠 */
+.lore{display:grid;grid-template-columns:220px minmax(0,816px);justify-content:center;gap:var(--sp-7);align-items:start;padding:var(--sp-7)}
 .toc{position:sticky;top:var(--sp-5);display:grid;gap:var(--sp-1)}
 .toc h2{margin:0 0 var(--sp-3);font-family:var(--f-mono);font-size:var(--fs-xs);font-weight:400;letter-spacing:.2em;color:var(--chalk-dim)}
 .toc ol{margin:0;padding:0;list-style:none;display:grid;gap:2px}
@@ -288,20 +289,20 @@ tr.ghost-row td,tr.ghost-row td.name{color:var(--chalk-dim)}
 .toc button:hover{color:var(--paper)}
 .toc button[aria-current="true"]{color:var(--paper);border-left-color:var(--red);background:var(--desk-2)}
 .toc button[aria-current="true"] span{color:var(--red-text)}
-.toc-mobile{display:none}
-.sheet{position:relative;background:var(--paper);color:var(--ink);box-shadow:0 0 0 2px var(--ink),8px 10px 0 var(--shadow-flat);padding:var(--sp-7) clamp(var(--sp-5),5vw,72px) var(--sp-7);min-width:0}
+.sheet{position:relative;background:var(--paper);color:var(--ink);box-shadow:0 0 0 2px var(--ink),8px 10px 0 var(--shadow-flat);padding:var(--sp-7);min-width:0}
 .sheet::before{content:"";position:absolute;inset:0;background-image:var(--speck-dark);opacity:.18;pointer-events:none}
 .sheet > *{position:relative}
 .sheet-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-2) var(--sp-4);border-bottom:2px solid var(--ink);padding-bottom:var(--sp-3);margin-bottom:var(--sp-6);font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.08em;color:var(--ink-soft)}
 .sheet h1{margin:0 0 var(--sp-2);font-family:var(--f-display);font-weight:600;font-size:var(--fs-3xl);line-height:1.15;text-wrap:balance}
 .sheet .en{display:block;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.24em;color:var(--red);margin-bottom:var(--sp-7)}
 .sheet section{scroll-margin-top:var(--sp-5)}
-.sheet section + section{margin-top:var(--sp-7);padding-top:var(--sp-6);border-top:1px dashed var(--ink-soft)}
+.sheet section + section{margin-top:var(--sp-7);padding-top:var(--sp-7);border-top:1px dashed var(--ink-soft)}
+.sheet section > p:last-child{margin-bottom:0}
 .sheet h2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-3);align-items:baseline;margin:0 0 var(--sp-5);font-family:var(--f-display);font-weight:600;font-size:var(--fs-xl);line-height:1.3;text-wrap:balance}
 .sheet h2 .num{font-family:var(--f-mono);font-size:var(--fs-sm);color:var(--red);letter-spacing:.06em}
 .sheet h3{margin:var(--sp-6) 0 var(--sp-3);font-family:var(--f-display);font-weight:600;font-size:var(--fs-lg);line-height:1.35;padding-left:var(--sp-3);border-left:3px solid var(--ink)}
 .sheet h3 small{font-weight:400;color:var(--ink-soft);font-size:var(--fs-base)}
-.sheet p{margin:0 0 var(--sp-4);max-width:68ch;font-size:var(--fs-base);line-height:1.9}
+.sheet p{margin:0 0 var(--sp-4);font-size:var(--fs-base);line-height:1.9}
 .sheet .precept-quote{margin:0 0 var(--sp-5);font-family:var(--f-display);font-weight:600;font-size:var(--fs-2xl);line-height:1.3}
 .sheet .end{margin-top:var(--sp-7);padding-top:var(--sp-3);border-top:2px solid var(--ink);display:flex;justify-content:space-between;gap:var(--sp-4);font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.08em;color:var(--ink-soft)}
 
