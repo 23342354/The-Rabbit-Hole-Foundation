@@ -132,10 +132,12 @@ a{color:inherit}
 
 .panel{position:relative;min-height:0;border:2px solid var(--paper);background:var(--speck-light),var(--ink);overflow:hidden}
 .view{position:absolute;inset:0;overflow:auto}
+.view:not([hidden]) > *{animation:viewin .22s cubic-bezier(.2,.7,.2,1)} /* 배경은 그대로, 내용만 살짝 떠오름 */
+@keyframes viewin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .view-text{background:var(--desk);scrollbar-gutter:stable both-edges} /* 스크롤바 폭만큼 왼쪽에도 같은 여백 */
 .inner{position:relative;z-index:1;padding:var(--sp-7)}
 .slash{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.slash line{stroke:var(--red);stroke-width:3}
+.slash line{stroke:var(--red);stroke-width:2;opacity:.6}
 
 /* ── 수사보드 (고정 캔버스를 패널에 맞춰 축소) ── */
 .view-board{overflow:hidden}
@@ -193,10 +195,12 @@ a{color:inherit}
 .tag .nb{white-space:nowrap}
 
 /* ── 텍스트 화면 공통 ── */
-.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2) var(--sp-4);margin-bottom:var(--sp-6)}
-.sec-head h2{margin:0;font-family:var(--f-display);font-weight:600;font-size:clamp(var(--fs-2xl),3.4vw,var(--fs-3xl));color:var(--paper);line-height:1.15}
-.sec-head .en{font-family:var(--f-type);font-size:var(--fs-xs);letter-spacing:.3em;color:var(--red-text)}
-.sec-head p{flex-basis:100%;margin:0;max-width:62ch;color:var(--chalk-dim)}
+/* 섹션 제목부: 영문 눈썹 라벨 → 제목 → 설명, 위에서 아래로 한 줄씩. 아래에 짧은 붉은 끈 */
+.sec-head{display:grid;grid-template-areas:"en" "title" "desc";justify-items:start;gap:var(--sp-2);margin-bottom:var(--sp-6);padding-bottom:var(--sp-5);position:relative}
+.sec-head::after{content:"";position:absolute;left:0;bottom:0;width:var(--sp-7);height:3px;background:var(--red)}
+.sec-head h2{grid-area:title;margin:0;font-family:var(--f-display);font-weight:600;font-size:clamp(var(--fs-2xl),3.4vw,var(--fs-3xl));color:var(--paper);line-height:1.15;letter-spacing:-.01em}
+.sec-head .en{grid-area:en;font-family:var(--f-type);font-size:var(--fs-xs);letter-spacing:.3em;color:var(--red-text)}
+.sec-head p{grid-area:desc;margin:var(--sp-1) 0 0;max-width:62ch;color:var(--chalk-dim)}
 
 /* 인수 기록 */
 .ledger{overflow-x:auto;border:1px solid var(--line);background:var(--desk)}
@@ -221,11 +225,11 @@ tr.ghost-row td,tr.ghost-row td.name{color:var(--chalk-dim)}
 /* 서명 계통 */
 .org{display:grid}
 .org-top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--sp-5);align-items:stretch}
-.node{border:2px solid var(--paper);padding:var(--sp-5);background:var(--desk-2);min-width:0}
+.node{border:1px solid var(--line);border-top:3px solid var(--paper);padding:var(--sp-5);background:var(--desk-2);min-width:0}
 .node .en{display:block;font-family:var(--f-type);font-size:var(--fs-xs);letter-spacing:.24em;color:var(--red-text)}
 .node b{display:block;font-family:var(--f-display);font-weight:600;font-size:var(--fs-xl);color:var(--paper);line-height:1.3;margin-top:2px}
 .node p{margin:var(--sp-1) 0 0;font-size:var(--fs-sm);color:var(--chalk-dim)}
-.node.audit{border-style:dashed;border-color:var(--chalk-dim)}
+.node.audit{border:1px dashed var(--chalk-dim);background:transparent}
 .wire{width:3px;height:var(--sp-6);background:var(--red);margin-left:var(--sp-5)}
 .org-sg{max-width:66.6%}
 .divs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--red)}
