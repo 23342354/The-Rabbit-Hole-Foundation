@@ -326,7 +326,8 @@ tr.ghost-row td,tr.ghost-row td.name{color:var(--chalk-dim)}
 /* 등장인물 탭: 왼쪽에 제목·넘기기 버튼, 오른쪽에 서류 더미 — 넓은 화면에서 오른쪽이 비지 않게 */
 #view-cast .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,664px);column-gap:var(--sp-7);align-items:start}
 /* 왼쪽 칸은 서류를 내려 읽는 동안 따라오도록 고정 */
-.cast-side{position:sticky;top:0;display:flex;flex-direction:column;min-width:0}
+.cast-side{position:sticky;top:var(--sp-7);display:flex;flex-direction:column;min-width:0}
+.cast-side.no-stick{position:static} /* 창이 낮아 다 안 보이면 고정하지 않고 같이 스크롤 */
 #view-cast .stack-ctl{flex-direction:row;align-items:center}
 /* 인사기록 대장: 왼쪽 빈자리를 채우는 목록 — 누르면 해당 서류로 넘어감 */
 .roster{border-top:2px solid var(--chalk);margin-top:var(--sp-2)}
@@ -1387,6 +1388,15 @@ img{max-width:100%}
     var noEl = document.getElementById('stack-no'), nmEl = document.getElementById('stack-name');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     var rows = Array.prototype.slice.call(document.querySelectorAll('.roster-row'));
+    var side = document.querySelector('.cast-side'), castView = document.getElementById('view-cast');
+    function fitSide(){
+      if (!side || castView.hidden) return;
+      side.classList.remove('no-stick');
+      var pad = parseFloat(getComputedStyle(side).top) || 0;
+      side.classList.toggle('no-stick', side.offsetHeight + pad * 2 > castView.clientHeight);
+    }
+    window.addEventListener('resize', fitSide);
+    new MutationObserver(fitSide).observe(castView, {attributes:true, attributeFilter:['hidden']});
     rows.forEach(function(r){ r.addEventListener('click', function(){ if (+r.dataset.i !== front) flip(); }); });
     function applyStack(){
       sheets.forEach(function(el, i){
