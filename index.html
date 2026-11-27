@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>래빗홀 재단</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Noto+Sans+KR:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&family=Nanum+Pen+Script&family=Special+Elite&display=swap">
+<style>
+/* Layout: 런던 본부 기록고의 인수인계 보드. 왼쪽 세로 표제, 오른쪽엔 붉은 끈(돌아올 길)으로 묶인 인수 기록.
+   그 아래 인수 기록 색인 → 조직(서명 계통) → 인원 분류 A–E → 창립 준칙. 단일 다크 룩(흑백 + 붉은 끈).
+   위계: 1순위 보드와 사건 서류 / 2순위 색인·인원 분류 / 3순위 조직도·준칙. 주 행동은 '서류 열람' 하나. */
+:root{
+  color-scheme: dark;
+  --desk:#0b0b0b;
+  --desk-2:#141414;
+  --line:#2c2b29;
+  --chalk:#d2cfc8;
+  --chalk-dim:#8f8b84;
+  --paper:#f3f2ee;
+  --ink:#0d0d0d;
+  --ink-soft:#3e3c39;
+  --red:#b3141a;      /* 끈·도장·종이 위 글자 (종이 대비 6.3:1) */
+  --red-text:#ef5a5e; /* 검은 바탕 위 글자 전용 (먹 대비 5.9:1) */
+
+  /* 글자 크기 단계 — 이 7단계 밖의 크기는 쓰지 않음 (표제만 예외) */
+  --fs-xs:12px; --fs-sm:14px; --fs-base:16px; --fs-lg:20px; --fs-xl:24px; --fs-2xl:30px; --fs-3xl:40px;
+
+  --f-display:"Song Myung","Noto Serif KR",serif;
+  --f-body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"Nanum Gothic Coding","Consolas",monospace;
+  --f-hand:"Nanum Pen Script","Nanum Gothic Coding",cursive;
+  --f-type:"Special Elite","Nanum Gothic Coding",monospace;
+
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --speck-dark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 20 0 0 0 -13.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+  --speck-light:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .94 0 0 0 0 .92 20 0 0 0 -13.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{background:var(--desk)}
+body{background:var(--desk);color:var(--chalk);font-family:var(--f-body);font-size:var(--fs-base);line-height:1.7;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background-image:var(--noise);opacity:.18;mix-blend-mode:overlay}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--desk)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red-text);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* ── 상단 세션 바 ── */
+.session{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--desk);border-bottom:1px solid var(--line);font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.06em;color:var(--chalk-dim)}
+.session .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding-block:9px}
+.session b{color:var(--chalk);font-weight:700}
+.session .rec{display:inline-flex;align-items:center;gap:7px;color:var(--red-text)}
+.session .rec::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red-text);animation:blink 1.6s steps(2) infinite}
+.session .push{margin-left:auto}
+@keyframes blink{50%{opacity:.15}}
+
+/* ── 히어로 / 보드 ── */
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;padding-block:36px 56px}
+.masthead{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.masthead h1{writing-mode:vertical-rl;margin:0;font-family:var(--f-display);font-weight:400;color:var(--red-text);font-size:clamp(64px,8vw,112px);line-height:1;letter-spacing:.06em}
+.masthead h1 span{display:block;font-size:.4em;color:var(--chalk);margin-top:.5em;letter-spacing:.3em}
+.masthead .sub{writing-mode:vertical-rl;font-family:var(--f-type);font-size:var(--fs-xs);letter-spacing:.32em;color:var(--chalk-dim)}
+.masthead .arrows{color:var(--red-text);font-size:var(--fs-sm);letter-spacing:-2px}
+
+.board{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(13,64px);grid-auto-rows:64px;gap:10px;padding:26px;min-width:0;overflow:hidden;background:var(--speck-light),var(--ink);border:2px solid var(--paper)}
+.board::before{content:"";position:absolute;pointer-events:none;left:-4%;top:38%;width:30%;height:34%;transform:rotate(-8deg);background:var(--speck-dark),var(--paper)}
+.board-label{position:absolute;top:0;left:22px;z-index:6;background:var(--paper);color:var(--ink);padding:2px 10px;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.2em}
+.strings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:hidden}
+.strings path{fill:none;stroke:var(--red);stroke-width:3.2;stroke-linecap:butt;transition:opacity .25s,stroke-width .25s}
+.board.focus .strings path{opacity:.2}
+.board.focus .strings path.on{opacity:1;stroke-width:4.2}
+
+.item{position:relative;z-index:4;align-self:start;grid-column:var(--c);grid-row:var(--r);transform:rotate(var(--rot,0deg));transition:transform .25s ease}
+.pin{position:absolute;left:50%;top:16px;width:10px;height:10px;margin-left:-5px;border-radius:50%;z-index:7;background:var(--ink);box-shadow:0 0 0 2px var(--paper)}
+.paper{background:var(--paper);color:var(--ink);box-shadow:0 0 0 2px var(--ink),7px 9px 0 rgba(0,0,0,.55);position:relative}
+.paper::after{content:"";position:absolute;inset:0;background-image:var(--speck-dark);opacity:.45;pointer-events:none}
+.item.deco{z-index:2}
+.scrap{padding:12px 14px 14px}
+.scrap .bars{display:grid;gap:7px;margin:4px 0 10px}
+.scrap .bars i{display:block;height:13px;background:var(--speck-light),var(--ink);border-radius:2px 5px 3px 4px}
+.scrap svg{display:block;width:100%;height:auto}
+.scrap .ink-ph{background:var(--speck-light),var(--ink);margin-top:8px;border:6px solid var(--paper);outline:2px solid var(--ink)}
+
+.case{display:block;width:100%;text-align:left;border:0;cursor:pointer;font:inherit;padding:10px 10px 12px}
+.item:has(.case:hover),.item:has(.case:focus-visible){transform:rotate(0deg) translateY(-4px);z-index:9}
+.case .photo{display:block;aspect-ratio:4/3;background:var(--ink);overflow:hidden;position:relative;filter:grayscale(1) contrast(1.5) brightness(1.35)}
+.case .photo svg{width:100%;height:100%;display:block}
+.case .photo::after{content:"";position:absolute;inset:0;background-image:var(--speck-light);opacity:.45}
+.case .txt{display:block}
+.case .scrib{display:block;height:14px;margin-top:6px}
+.case .scrib svg{height:100%;width:70%;display:block}
+.case .no{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-top:8px;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.08em;color:var(--ink-soft)}
+.case .no{flex-wrap:wrap}
+.case .no b{color:var(--ink);white-space:nowrap}
+.case .ttl{display:block;font-family:var(--f-display);font-size:var(--fs-lg);line-height:1.25;margin-top:2px;text-wrap:balance}
+.case .open-hint{display:block;margin-top:6px;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.14em;color:var(--red)}
+.cls{display:inline-block;font-family:var(--f-mono);font-size:var(--fs-xs);font-weight:700;letter-spacing:.06em;padding:1px 6px;border:1.5px solid currentColor;color:var(--red);line-height:1.5;white-space:nowrap}
+
+.clip{padding:12px 12px 14px;font-size:var(--fs-xs);line-height:1.55}
+.clip .mast{font-family:var(--f-display);font-size:var(--fs-sm);border-bottom:2px solid var(--ink);padding-bottom:3px;margin-bottom:6px;display:flex;justify-content:space-between}
+.clip h3{margin:0 0 6px;font-family:var(--f-body);font-weight:700;font-size:var(--fs-base);line-height:1.3;text-wrap:balance}
+.clip p{margin:0;color:var(--ink-soft)}
+.clip .bar{display:block;height:7px;background:var(--ink);margin:4px 0}
+.sticky{padding:12px 14px;font-family:var(--f-hand);font-size:var(--fs-xl);line-height:1.05;color:var(--ink)}
+.sticky small{display:block;font-size:var(--fs-base);color:var(--ink-soft);margin-top:6px}
+.ticket{padding:10px 12px;font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--ink);border-left:2px dashed var(--ink-soft)}
+.ticket .big{font-family:var(--f-type);font-size:var(--fs-2xl);line-height:1;display:block;margin:2px 0}
+.ticket .bc{height:22px;margin-top:6px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px)}
+.mapbit{padding:6px}
+.mapbit svg{display:block;width:100%;height:auto}
+.mapbit .cap{font-family:var(--f-hand);font-size:var(--fs-lg);color:var(--red);line-height:1;padding:4px 2px 0}
+.tag{font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.12em;padding:6px 10px}
+.tag .nb{white-space:nowrap}
+
+/* ── 섹션 공통 ── */
+section.block{position:relative;overflow:hidden;padding-block:56px;border-top:1px solid var(--line)}
+section.block > .wrap{position:relative;z-index:1}
+.slash{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.slash line{stroke:var(--red);stroke-width:3}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;margin-bottom:26px}
+.sec-head h2{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(var(--fs-2xl),3.4vw,var(--fs-3xl));color:var(--paper);line-height:1.15}
+.sec-head .en{font-family:var(--f-type);font-size:var(--fs-xs);letter-spacing:.3em;color:var(--red-text)}
+.sec-head p{flex-basis:100%;margin:0;max-width:62ch;color:var(--chalk-dim)}
+
+/* 색인표 */
+.ledger{overflow-x:auto;border:1px solid var(--line);background:var(--desk)}
+table{border-collapse:collapse;width:100%;min-width:860px;font-size:var(--fs-sm)}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-family:var(--f-mono);font-size:var(--fs-xs);font-weight:400;letter-spacing:.16em;color:var(--chalk-dim);background:var(--desk-2)}
+td{font-variant-numeric:tabular-nums}
+td.mono{font-family:var(--f-mono);color:var(--chalk)}
+tbody tr{cursor:pointer;transition:background .15s}
+tbody tr:hover,tbody tr:focus-visible{background:#1e1b1a}
+tbody tr:hover td.name,tbody tr:focus-visible td.name{color:var(--red-text)}
+td.name{font-family:var(--f-display);font-size:var(--fs-base);color:var(--paper)}
+.ledger .cls{color:var(--red-text)}
+.status{display:inline-flex;align-items:center;gap:7px}
+.status::before{content:"";width:8px;height:8px;border:1px solid var(--chalk-dim)}
+.status.live::before{background:var(--red-text);border-color:var(--red-text)}
+.status.none{color:var(--chalk-dim)}
+tr.ghost-row td,tr.ghost-row td.name{color:var(--chalk-dim)}
+.ledger-note{margin:12px 0 0;font-size:var(--fs-sm);color:var(--chalk-dim);max-width:70ch}
+.ledger-note b{color:var(--chalk)}
+
+/* 조직 */
+.org{display:grid;gap:0}
+.org-top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.node{border:2px solid var(--paper);padding:16px 18px;background:var(--desk-2);min-width:0}
+.node .en{display:block;font-family:var(--f-type);font-size:var(--fs-xs);letter-spacing:.24em;color:var(--red-text)}
+.node b{display:block;font-family:var(--f-display);font-weight:400;font-size:var(--fs-xl);color:var(--paper);line-height:1.3;margin-top:2px}
+.node p{margin:4px 0 0;font-size:var(--fs-sm);color:var(--chalk-dim)}
+.node.audit{border-style:dashed;border-color:var(--chalk-dim)}
+.wire{width:3px;height:28px;background:var(--red);margin-left:36px}
+.org-sg{max-width:66.6%}
+.divs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--red);margin-top:0}
+.dv{padding:18px 18px 20px;border:1px solid var(--line);border-top:0;min-width:0}
+.dv .en{display:block;font-family:var(--f-type);font-size:var(--fs-xs);letter-spacing:.2em;color:var(--chalk-dim)}
+.dv b{display:block;font-family:var(--f-display);font-weight:400;font-size:var(--fs-lg);color:var(--paper);margin:2px 0 4px}
+.dv p{margin:0;font-size:var(--fs-sm)}
+.sites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}
+.site{padding:16px 18px 18px}
+.site h3{margin:0;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.2em;font-weight:700;color:var(--ink-soft)}
+.site b{display:block;font-family:var(--f-display);font-weight:400;font-size:var(--fs-xl);margin:2px 0 4px}
+.site p{margin:0;font-size:var(--fs-sm);color:var(--ink-soft)}
+
+/* 인원 분류 */
+.grades{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line)}
+.grade{position:relative;padding:22px 18px 24px;border-right:1px solid var(--line);min-width:0;display:flex;flex-direction:column;gap:10px}
+.grade:last-child{border-right:0}
+.grade .letter{font-family:var(--f-display);font-size:var(--fs-3xl);line-height:1;color:var(--paper)}
+.grade .name{font-weight:700;color:var(--paper)}
+.grade p{margin:0;font-size:var(--fs-sm)}
+.grade .who{color:var(--chalk-dim)}
+.meter-label{font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.08em;color:var(--chalk-dim);margin-top:auto}
+.meter{display:flex;gap:3px}
+.meter i{flex:1;height:8px;border:1px solid var(--chalk-dim)}
+.meter i.on{background:var(--red-text);border-color:var(--red-text)}
+.grade.d{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.grade.d::after{content:"";position:absolute;inset:0;background-image:var(--speck-dark);opacity:.35;pointer-events:none}
+.grade.d .letter,.grade.d .name{color:var(--ink)}
+.grade.d .who,.grade.d .meter-label{color:var(--ink-soft)}
+.grade.d .meter i{border-color:var(--ink-soft)}
+.grade.d .meter i.on{background:var(--red);border-color:var(--red)}
+.grade.d .contract{font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.06em;border-top:1px dashed var(--ink-soft);padding-top:8px}
+.grade.e{outline:2px dashed var(--chalk-dim);outline-offset:-8px}
+.grades-note{margin:14px 0 0;font-size:var(--fs-sm);color:var(--chalk-dim);max-width:70ch}
+
+/* 창립 준칙 */
+.precept{margin:0 0 36px;font-family:var(--f-display);font-weight:400;font-size:var(--fs-3xl);line-height:1.2;color:var(--paper)}
+.precept small{display:block;font-family:var(--f-type);font-size:var(--fs-xs);letter-spacing:.3em;color:var(--red-text);margin-top:10px}
+.rules{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:start}
+.rules h3{margin:0 0 14px;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.2em;color:var(--chalk-dim);font-weight:400}
+.rules ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.rules li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:baseline;max-width:60ch}
+.rules li::before{content:"";height:3px;background:var(--red);transform:translateY(-4px)}
+.rules li strong{color:var(--paper);font-weight:700}
+.memo{background:var(--paper);color:var(--ink);padding:22px 22px 26px;transform:rotate(1.4deg);position:relative;box-shadow:0 0 0 2px var(--ink),8px 10px 0 rgba(0,0,0,.6)}
+.memo::after{content:"";position:absolute;inset:0;background-image:var(--speck-dark);opacity:.55;pointer-events:none}
+.memo .tape{position:absolute;top:-12px;left:50%;width:90px;height:24px;margin-left:-45px;background:rgba(220,216,205,.65);transform:rotate(-3deg)}
+.memo h3{margin:0 0 8px;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.2em;color:var(--ink-soft);font-weight:400}
+.memo p{margin:0;font-family:var(--f-hand);font-size:var(--fs-xl);line-height:1.2}
+.memo p em{font-style:normal;color:var(--red);text-decoration:underline wavy var(--red) 1px;text-underline-offset:4px}
+
+footer{border-top:1px solid var(--line);padding-block:28px 40px;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.1em;color:var(--chalk-dim)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between}
+footer .red{color:var(--red-text)}
+
+/* ── 기밀 서류 다이얼로그 ── */
+dialog{border:0;padding:0;background:transparent;color:var(--ink);width:min(820px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:visible}
+dialog::backdrop{background:rgba(5,5,5,.82);backdrop-filter:blur(2px)}
+dialog[open]{animation:slidein .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes slidein{from{transform:translateY(24px) rotate(-1deg);opacity:0}to{transform:none;opacity:1}}
+.folder{position:relative;background:var(--paper);max-height:calc(100dvh - 24px);overflow-y:auto;box-shadow:0 30px 70px rgba(0,0,0,.7)}
+.doc{position:relative;padding:34px clamp(18px,5vw,56px) 44px;background:var(--paper)}
+.doc::before{content:"";position:absolute;inset:0;background-image:var(--speck-dark);opacity:.22;pointer-events:none}
+.doc .ink-band{height:10px;margin:-34px calc(-1 * clamp(18px,5vw,56px)) 24px;background:var(--speck-light),var(--ink)}
+.doc-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:10px;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.08em;color:var(--ink-soft)}
+.doc-top b{color:var(--ink)}
+.doc-close{position:sticky;top:0;float:right;margin:10px 10px 0 0;z-index:3;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.12em;background:var(--ink);color:var(--paper);border:0;padding:9px 14px;cursor:pointer;min-height:40px}
+.doc-close:hover{background:var(--red)}
+.doc h2{margin:22px 0 6px;font-family:var(--f-display);font-weight:400;font-size:clamp(var(--fs-2xl),5vw,var(--fs-3xl));line-height:1.1;text-wrap:balance;max-width:14em}
+.doc .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--ink-soft)}
+.doc .meta b{color:var(--ink)}
+.doc .big-stamp{position:absolute;right:clamp(14px,5vw,48px);top:74px;transform:rotate(-11deg);font-family:var(--f-display);font-size:clamp(var(--fs-xl),4vw,var(--fs-2xl));color:var(--red);border:4px double var(--red);padding:4px 16px 0;opacity:.88;mix-blend-mode:multiply;pointer-events:none;white-space:nowrap}
+.doc h3{margin:28px 0 8px;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.2em;font-weight:700;display:flex;align-items:center;gap:10px}
+.doc h3::after{content:"";flex:1;height:1px;background:var(--ink-soft);opacity:.5}
+.doc p{margin:0 0 10px;max-width:64ch;font-size:var(--fs-base);line-height:1.85}
+.doc .log{font-family:var(--f-mono);font-size:var(--fs-sm);line-height:1.8;background:rgba(0,0,0,.05);border-left:3px solid var(--ink);padding:12px 16px;margin:6px 0 10px}
+.doc .log p{font-size:var(--fs-sm);line-height:1.8;margin-bottom:6px}
+.doc .hand{font-family:var(--f-hand);font-size:var(--fs-2xl);line-height:1.15;color:var(--red);transform:rotate(-1.5deg);margin:22px 0 0 auto;max-width:30ch;padding:4px 0 0 14px;border-left:2px solid var(--red)}
+.doc .sign{margin-top:26px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:flex-end;font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--ink-soft)}
+.doc .sign .line{display:inline-block;min-width:160px;border-bottom:1px solid var(--ink);font-family:var(--f-hand);font-size:var(--fs-xl);color:var(--ink);line-height:1;padding:0 4px}
+.rd{background:var(--speck-light),var(--ink);color:transparent;padding:0 .15em;cursor:pointer;border-radius:2px 5px 3px 4px;transition:background .3s,color .3s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rd:hover{background:#2c2c2c}
+.rd.open{background:transparent;color:var(--red);text-decoration:underline var(--red) 1.5px;text-underline-offset:3px}
+.rd.lock{cursor:not-allowed;color:transparent;position:relative}
+.rd.lock.denied::after{content:"열람 권한 없음";position:absolute;left:0;top:-1.8em;white-space:nowrap;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.1em;background:var(--red);color:var(--paper);padding:1px 6px}
+.doc .foot{margin-top:30px;padding-top:10px;border-top:1px dashed var(--ink-soft);font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.08em;color:var(--ink-soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+/* ── 반응형 ── */
+@media (max-width:980px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .masthead{flex-direction:row;align-items:flex-end;flex-wrap:wrap}
+  .masthead h1{writing-mode:horizontal-tb;font-size:clamp(54px,14vw,84px)}
+  .masthead h1 span{display:block;margin:.35em 0 0;letter-spacing:.12em;white-space:nowrap}
+  .masthead .sub{writing-mode:horizontal-tb;letter-spacing:.2em}
+  .board{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto;padding:22px 16px;gap:22px 14px}
+  .item{grid-column:span 3;grid-row:auto}
+  .item.wide-sm{grid-column:span 6}
+  .item.small-sm{grid-column:span 2}
+  .item.deco{display:none}
+  .board::before{top:20%;height:20%;width:50%}
+  .divs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .org-top{grid-template-columns:minmax(0,1fr)}
+  .org-sg{max-width:none}
+  .grades{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grade{border-bottom:1px solid var(--line)}
+  .grade:nth-child(2n){border-right:0}
+  .grade.e{grid-column:span 2}
+  .rules{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .item.small-sm{grid-column:span 3}
+  .case .ttl{font-size:var(--fs-base)}
+  .divs,.sites,.grades{grid-template-columns:minmax(0,1fr)}
+  .grade{border-right:0}
+  .grade.e{grid-column:auto}
+  .precept{font-size:var(--fs-2xl)}
+  .session .hide-sm{display:none}
+  .session .wrap{gap:6px 16px;flex-wrap:nowrap;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="session" role="banner">
+  <div class="wrap">
+    <span class="rec">인수인계 열람 중</span>
+    <span>세션 <b id="sid">#0000</b></span>
+    <span>현지 시각 <b id="clock">--:--:--</b></span>
+    <span class="hide-sm">열람자 <b>C계급</b></span>
+    <span class="push hide-sm">런던 본부 중앙 기록고 · 외부 반출 금지</span>
+  </div>
+</div>
+
+<main>
+  <div class="wrap hero">
+    <header class="masthead">
+      <h1>래빗홀<span>재단 · 1889</span></h1>
+      <div class="sub">THE RABBIT HOLE FOUNDATION — LEAVE A WAY BACK</div>
+      <div class="arrows" aria-hidden="true">▶▶▶▶▶</div>
+    </header>
+    <div class="board" id="board" aria-label="인수인계 보드">
+      <span class="board-label">중앙 기록고 · BOARD 07 · 갱신 2026.11.27</span>
+      <svg class="strings" id="strings" aria-hidden="true"></svg>
+    </div>
+  </div>
+
+  <section class="block" id="index">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>인수 기록 색인</h2><span class="en">ACQUIRED RESPONSIBILITIES</span>
+        <p>재단이 관리 책임을 넘겨받은 기록입니다. 행을 누르면 인수 서류가 열립니다. 검게 지워진 부분은 눌러서 열람 권한을 확인하세요.</p>
+      </div>
+      <div class="ledger">
+        <table>
+          <thead><tr><th>문서번호</th><th>명칭</th><th>인수</th><th>담당 부문</th><th>관리 상태</th><th>복귀 상태</th></tr></thead>
+          <tbody id="ledger"></tbody>
+        </table>
+      </div>
+      <p class="ledger-note">관리와 복귀는 따로 평가합니다. 대상이 통제되면 <b>관리</b> 업무는 끝낼 수 있지만, 치료와 주거와 생계를 되찾아야 할 사람이 남아 있으면 <b>복귀</b> 업무는 계속됩니다.</p>
+    </div>
+  </section>
+
+  <section class="block" id="org">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>서명 계통</h2><span class="en">WHO SIGNS FOR WHAT</span>
+        <p>결정은 서명과 함께 기록됩니다. 현장의 직원은 자신에게 내려온 명령이 누구의 판단에서 비롯됐는지 압니다.</p>
+      </div>
+      <div class="org">
+        <div class="org-top">
+          <div class="node"><span class="en">BOARD OF TRUSTEES</span><b>수탁이사회 · 이사 7인</b><p>무엇을 인수하고, 어디까지 책임지며, 어떤 위험을 감수할지 정합니다.</p></div>
+          <div class="node audit"><span class="en">AUDIT OFFICE</span><b>감사실</b><p>사고와 인력 손실, 승인 범위를 벗어난 업무를 조사해 이사회에 직접 보고합니다.</p></div>
+        </div>
+        <div class="wire" aria-hidden="true"></div>
+        <div class="node org-sg"><span class="en">SECRETARY-GENERAL</span><b>사무총장</b><p>일상 운영을 총괄합니다. 그 아래로 여섯 부문과 각 시설 책임자가 이어집니다.</p></div>
+        <div class="wire" aria-hidden="true"></div>
+        <div class="divs">
+          <div class="dv"><span class="en">FIELD RESPONSE</span><b>현장대응국</b><p>초동 조사, 수색과 구조, 확보와 현장 통제.</p></div>
+          <div class="dv"><span class="en">RESEARCH</span><b>연구국</b><p>관측과 실험으로 대응 방법을 마련합니다.</p></div>
+          <div class="dv"><span class="en">RECORDS &amp; COVENANTS</span><b>기록·협약국</b><p>원문과 과거 사례를 대조하고, 오래된 협약과 토지 사용권, 관리비 약정을 검토합니다.</p></div>
+          <div class="dv"><span class="en">FACILITIES</span><b>시설관리국</b><p>보관 환경, 운송, 설비, 경비.</p></div>
+          <div class="dv"><span class="en">MEDICAL &amp; RETURN</span><b>의무·복귀국</b><p>검역과 치료, 복귀 심사, 생활 회복.</p></div>
+          <div class="dv"><span class="en">ADMIN &amp; EXTERNAL</span><b>총무·대외국</b><p>인사, 재정, 법무, 정부 연락, 공개 사업.</p></div>
+        </div>
+        <div class="sites">
+          <div class="paper site"><h3>LONDON</h3><b>런던 본부</b><p>대외 업무와 재정, 중앙 기록. 직접적인 위험을 수반하는 대상은 보관하지 않습니다.</p></div>
+          <div class="paper site"><h3>THE MIDLANDS</h3><b>중앙관리원</b><p>잉글랜드 중부의 옛 사유지. 오래된 본관 주변에 연구동과 의료동이 있고, 주요 연구·의료·보관 업무가 이곳에서 이뤄집니다.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="grades">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>인원 분류</h2><span class="en">PERSONNEL CLASS A–E</span>
+        <p>지휘 체계와는 별개인 인원관리 기준입니다. 재단이 그 사람을 얼마나 우선해 보존하는지, 변칙 노출을 어디까지 허용하는지를 정합니다.</p>
+      </div>
+      <div class="grades">
+        <div class="grade">
+          <span class="letter">A</span><span class="name">존속 필수 인원</span>
+          <p class="who">수탁이사, 사무총장, 핵심 기능 책임자</p>
+          <p>직접 접촉은 원칙적으로 금지됩니다. 안전성이 검토된 보고서로만 판단합니다.</p>
+          <span class="meter-label">허용 노출</span><span class="meter" aria-label="허용 노출 0/5"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="grade">
+          <span class="letter">B</span><span class="name">연속성 필수 인원</span>
+          <p class="who">시설장, 프로젝트 책임자, 수석 연구원</p>
+          <p>실험과 현장을 감독하되 통제된 환경과 자료를 통해 관여합니다.</p>
+          <span class="meter-label">허용 노출</span><span class="meter" aria-label="허용 노출 1/5"><i class="on"></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="grade">
+          <span class="letter">C</span><span class="name">현장·시설 직원</span>
+          <p class="who">회수 요원, 실험 연구원, 의료진, 시설 직원</p>
+          <p>교육받고 승인된 범위 안에서 접근합니다. 지휘권은 직책을 따르므로 C계급 현장 책임자가 B계급 연구원을 제지할 수 있습니다.</p>
+          <span class="meter-label">허용 노출</span><span class="meter" aria-label="허용 노출 3/5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>
+        </div>
+        <div class="grade d">
+          <span class="letter">D</span><span class="name">특수 계약 인원</span>
+          <p class="who">재단 직원이 아닙니다</p>
+          <p>삼십 일간 지정된 업무에 성실히 협조하면 석방과 사회 복귀에 필요한 조치를 제공합니다.</p>
+          <p class="contract">계약 종료 = <span class="rd" role="button" tabindex="0">행정 처리 완료. 신병 관리 해제가 아님</span></p>
+          <span class="meter-label">허용 노출</span><span class="meter" aria-label="허용 노출 5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+        </div>
+        <div class="grade e">
+          <span class="letter">E</span><span class="name">노출 후 임시 분류</span>
+          <p class="who">노출이 의심되는 직원 · 수탁이사도 예외 없음</p>
+          <p>기존 업무와 자료에서 분리되어 검역, 관찰, 치료를 받습니다. 원래 계급과 직책, 급여는 보존됩니다.</p>
+          <span class="meter-label">허용 노출</span><span class="meter" aria-label="허용 노출 없음, 격리"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+      </div>
+      <p class="grades-note">문서 열람 권한은 계급과 따로 관리합니다. 높은 계급이라는 이유만으로 모든 자료를 볼 수는 없습니다. 같은 병동에서 같은 검사를 받아도, 직원에게는 돌아갈 직무가 있고 계약자에게는 다음 관리 처분이 기다립니다.</p>
+    </div>
+  </section>
+
+  <section class="block" id="precepts">
+    <div class="wrap">
+      <p class="precept">돌아올 길을 남겨둘 것.<small>FOUNDING PRECEPT · 1889</small></p>
+      <div class="rules">
+        <div>
+          <h3>— 재단에 남아 있는 관습</h3>
+          <ul>
+            <li><span><strong>출입과 접촉을 허가한 사람은 승인에 이름을 남깁니다.</strong> 첫 조사대의 끈을 잡았던 사람의 이름부터 기록되어 왔습니다.</span></li>
+            <li><span><strong>인수인계 문서에는 누가 무엇을 보장했는지 적습니다.</strong> 서명이 없는 보장은 보장이 아닙니다.</span></li>
+            <li><span><strong>번호로 관리되는 인원도 본래 이름을 따로 보존합니다.</strong></span></li>
+            <li><span><strong>실종된 직원의 자리가 채워져도 원래 기록은 폐기하지 않습니다.</strong></span></li>
+            <li><span><strong>귀환 보고에는 돌아온 사람과 돌아오지 못한 사람을 나누어 적습니다.</strong> 그 기록이 모두의 구출을 보장하지는 않습니다.</span></li>
+          </ul>
+        </div>
+        <aside class="memo" aria-label="인수인계 메모">
+          <span class="tape" aria-hidden="true"></span>
+          <h3>— 전임 관리인의 인수인계 메모</h3>
+          <p>끈을 붙잡고 있던 건 D-7741이었다. 나는 올라왔다.<br>이관 서류 맨 아래에 <em>내 서명</em>이 있다.<br>다음 관리인에게. 이 이름은 지우지 말 것.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>래빗홀 재단 · 런던 본부 · 중앙관리원 · 본 페이지의 모든 기록은 창작물입니다</span>
+    <span class="red" id="footcount">보드에 묶인 끈 —</span>
+  </div>
+</footer>
+
+<dialog id="dossier" aria-labelledby="doc-title">
+  <div class="folder">
+    <button class="doc-close" id="doc-close" type="button">서류 닫기 ✕</button>
+    <article class="doc" id="doc"></article>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  /* ── 사진(흑백 일러스트) ── */
+  var PH = {
+    rh0047:'<svg viewBox="0 0 160 120"><rect width="160" height="120" fill="#202020"/><rect y="72" width="160" height="48" fill="#3c3c3a"/><g fill="#e2dfd8"><ellipse cx="44" cy="62" rx="9" ry="6"/><ellipse cx="66" cy="58" rx="8" ry="5"/><ellipse cx="96" cy="60" rx="9" ry="6"/><ellipse cx="118" cy="56" rx="7" ry="5"/><ellipse cx="80" cy="66" rx="10" ry="7"/></g><g fill="#0d0d0d"><circle cx="36" cy="60" r="3"/><circle cx="59" cy="56" r="3"/><circle cx="104" cy="58" r="3"/><circle cx="125" cy="54" r="2.5"/><circle cx="80" cy="64" r="3.4"/><circle cx="77.5" cy="63" r=".9" fill="#e2dfd8"/><circle cx="82.5" cy="63" r=".9" fill="#e2dfd8"/></g><g fill="#d9d6ce"><rect x="22" y="56" width="6" height="52"/><rect x="132" y="56" width="6" height="52"/><rect x="28" y="66" width="104" height="4"/><rect x="28" y="78" width="104" height="4"/><rect x="28" y="90" width="104" height="4"/><path d="M28 94 L132 66 L132 70 L28 98 Z"/></g></svg>',
+    rh0213:'<svg viewBox="0 0 160 120"><rect width="160" height="120" fill="#161616"/><rect y="84" width="160" height="36" fill="#3c3c3a"/><rect y="84" width="160" height="3" fill="#e2dfd8"/><rect x="0" y="34" width="70" height="46" fill="#2c2c2b"/><g fill="#d9d6ce" fill-opacity=".85"><rect x="6" y="42" width="16" height="16"/><rect x="27" y="42" width="16" height="16"/><rect x="48" y="42" width="16" height="16"/></g><circle cx="116" cy="34" r="17" fill="#e2dfd8"/><g stroke="#0d0d0d" stroke-width="2.4" stroke-linecap="round"><line x1="116" y1="34" x2="116" y2="20"/><line x1="116" y1="34" x2="111" y2="45"/></g><rect x="114" y="51" width="4" height="33" fill="#8f8d87"/><rect x="92" y="62" width="48" height="12" fill="#e2dfd8"/><text x="116" y="71" text-anchor="middle" font-family="serif" font-size="8" fill="#111">18:52</text></svg>',
+    rh0389:'<svg viewBox="0 0 160 120"><rect width="160" height="120" fill="#1b1b1a"/><g fill="#3c3c3a"><rect x="10" y="10" width="40" height="104"/><rect x="110" y="10" width="40" height="104"/></g><g fill="#d9d6ce">'+(function(){var s='';for(var r=0;r<5;r++){for(var c=0;c<3;c++){s+='<rect x="'+(13+c*12)+'" y="'+(14+r*20)+'" width="9" height="15"/><rect x="'+(113+c*12)+'" y="'+(14+r*20)+'" width="9" height="15"/>';}}return s;})()+'</g><rect x="58" y="10" width="44" height="104" fill="#0a0a0a"/><text x="80" y="66" text-anchor="middle" font-family="serif" font-size="26" fill="#e2dfd8">C</text></svg>',
+    rh0001:'<svg viewBox="0 0 160 120"><rect width="160" height="120" fill="#2a2a29"/><g fill="#3e3e3c"><ellipse cx="30" cy="20" rx="20" ry="8"/><ellipse cx="140" cy="100" rx="24" ry="9"/></g><ellipse cx="82" cy="76" rx="40" ry="20" fill="#e2dfd8" opacity=".2"/><ellipse cx="82" cy="76" rx="34" ry="16" fill="#050505"/><path d="M10 6 C 40 30, 60 40, 70 60 S 80 80, 82 92" fill="none" stroke="#e2dfd8" stroke-width="3"/><circle cx="10" cy="6" r="4" fill="#e2dfd8"/></svg>',
+    rh0688:'<svg viewBox="0 0 160 120"><rect width="160" height="120" fill="#1a1a1a"/><path d="M14 26 L78 20 L78 104 L14 108 Z" fill="#e2dfd8"/><path d="M82 20 L146 26 L146 108 L82 104 Z" fill="#d4d1ca"/><g fill="#555"><rect x="22" y="34" width="46" height="3"/><rect x="22" y="42" width="40" height="3"/><rect x="22" y="50" width="46" height="3"/><rect x="22" y="58" width="34" height="3"/><rect x="22" y="66" width="44" height="3"/><rect x="22" y="74" width="38" height="3"/></g><rect x="88" y="62" width="52" height="34" fill="#9a978f"/><path d="M104 96 L104 76 Q114 64 124 76 L124 96 Z" fill="#0d0d0d"/><circle cx="120" cy="86" r="1.6" fill="#e2dfd8"/><text x="114" y="44" text-anchor="middle" font-family="serif" font-size="9" fill="#222">VII</text></svg>',
+    d7741:'<svg viewBox="0 0 160 120"><rect width="160" height="120" fill="#d9d6ce"/><g stroke="#8f8d87" stroke-width="1">'+(function(){var s='';for(var y=12;y<120;y+=12){s+='<line x1="0" y1="'+y+'" x2="160" y2="'+y+'"/>';}return s;})()+'</g><ellipse cx="80" cy="46" rx="18" ry="22" fill="#0d0d0d"/><path d="M40 120 C 44 80, 116 80, 120 120 Z" fill="#0d0d0d"/><rect x="54" y="86" width="52" height="22" fill="#e2dfd8" stroke="#0d0d0d" stroke-width="2"/><text x="80" y="101" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#0d0d0d">D-7741</text></svg>'
+  };
+
+  /* ── 낙서 / 실루엣 생성기 (시드 고정) ── */
+  function rng(seed){ return function(){ seed = (seed*16807) % 2147483647; return (seed-1)/2147483646; }; }
+  function scribble(seed, w, h, rows, sw){
+    var r = rng(seed), d = '';
+    for (var l=0; l<rows; l++){
+      var y = h*(l+0.65)/rows, x = 3, end = w - 4 - r()*w*0.3;
+      d += 'M'+x.toFixed(1)+' '+y.toFixed(1);
+      while (x < end){
+        var s = 5 + r()*9, up = 3 + r()*(h/rows)*0.7;
+        d += ' q'+(s*0.25).toFixed(1)+' '+(-up).toFixed(1)+' '+(s*0.5).toFixed(1)+' 0 t'+(s*0.5).toFixed(1)+' 0';
+        if (r() < 0.18){ d += ' c3 -'+(up*1.6).toFixed(1)+' -5 -'+(up*1.6).toFixed(1)+' -1 0'; }
+        x += s;
+      }
+    }
+    return '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true"><path d="'+d+'" fill="none" stroke="#0d0d0d" stroke-width="'+(sw||1.4)+'" stroke-linecap="round"/></svg>';
+  }
+  function blob(seed, cx, cy, rad, pts){
+    var r = rng(seed), p = [], n = pts||9;
+    for (var i=0;i<n;i++){ var a = i/n*Math.PI*2, k = rad*(0.62+r()*0.55); p.push([cx+Math.cos(a)*k, cy+Math.sin(a)*k]); }
+    var d = 'M'+((p[0][0]+p[n-1][0])/2).toFixed(1)+' '+((p[0][1]+p[n-1][1])/2).toFixed(1);
+    for (var j=0;j<n;j++){ var a1 = p[j], a2 = p[(j+1)%n]; d += ' Q'+a1[0].toFixed(1)+' '+a1[1].toFixed(1)+' '+((a1[0]+a2[0])/2).toFixed(1)+' '+((a1[1]+a2[1])/2).toFixed(1); }
+    return d+'Z';
+  }
+  function seedOf(s){ var n=0; for(var i=0;i<s.length;i++) n = (n*31 + s.charCodeAt(i)) % 100000; return n+7; }
+
+  /* ── 인수 기록 ── */
+  var R = function(t){return '<span class="rd" role="button" tabindex="0">'+t+'</span>';};
+  var L = function(n){return '<span class="rd lock" role="button" tabindex="0" aria-label="삭제된 내용">'+'█'.repeat(n||6)+'</span>';};
+
+  var CASES = [
+    {id:'rh-0047',key:'rh0047',no:'RH-0047',title:'북쪽 문',year:'2012',dept:'기록·협약국',manage:'협약 유지',ret:'진행 중 · 3명',live:true,signer:'수탁이사 '+'■■',
+     c:'1 / 4',r:'1 / 4',rot:'-2.5deg',
+     body:[
+      ['인수 경위','<p>노스요크셔 '+R('■■ 계곡')+'의 농가는 2011년에 매각되었다. 매매 계약서에는 아무 조건도 없었다. 그러나 1923년 전 소유 가문과 교구 사이에 맺어진 구두 합의가 있었다. 매년 9월 29일 밤, 북쪽 목초지의 문을 열어 둔다는 것이었다.</p><p>새 소유주는 2012년 가을에 그 문을 잠갔다. 기록·협약국이 교구 회의록에서 합의 원문을 찾아낸 뒤, 재단이 토지와 의무를 함께 인수했다.</p>'],
+      ['관리 조건','<p>매년 9월 29일 일몰부터 일출까지 북쪽 문을 연다. 문 앞 구역에는 들어가지 않는다. 개방은 직원 두 명이 맡고, 일출 뒤 서로의 이름을 불러 귀환을 확인한다. 관리비는 기금에서 지출한다.</p>'],
+      ['관측 기록','<div class="log"><p>문을 잠근 다음 날부터 양 떼가 하루에 한 마리씩 늘었다.</p><p>늘어난 양에는 귀표가 없었다. 밤이 되면 모두 농가 쪽을 보고 서 있었다.</p><p>열나흘째 아침, 소유주의 막내가 사라졌다.</p><p>문을 다시 열자 양의 수는 원래대로 돌아왔다. 막내는 이듬해 9월 29일 밤에 열린 문으로 걸어 들어왔다. 아이는 그 일 년을 하룻밤으로 기억한다.</p></div>'],
+      ['복귀 현황','<p>관리 업무는 2013년에 종결되었다. 전 소유주 가족 세 명은 아직 의무·복귀국이 지원하고 있다. 이주, 아이의 학교 복귀, 닫힌 문 앞에서 잠들지 못하는 증상에 대한 치료가 진행 중이다.</p>'],
+     ],
+     hand:'마을 노인들은 처음부터 알고 있었다.<br>우리가 늦게 물었을 뿐이다.'},
+
+    {id:'rh-0213',key:'rh0213',no:'RH-0213',title:'18시 52분 열차',year:'1996',dept:'의무·복귀국',manage:'관리 종결',ret:'진행 중 · 4명',live:true,signer:'사무총장 '+'■■',
+     c:'9 / 12',r:'1 / 4',rot:'2deg',
+     body:[
+      ['인수 경위','<p>1987년 11월 3일 18시 52분에 출발한 미들랜즈 지역선 열차가 폐쇄된 '+R('■■ 역')+'에 정차했다. 승객 열한 명은 41분 연착으로 기억한다. 그들이 집에 돌아온 것은 1996년이었다. 정부 연락 조직을 거쳐 사건이 재단으로 넘어왔다.</p>'],
+      ['관측 기록','<p>객차 안 시계는 41분이 지나 있었다. 승객들의 손톱과 머리카락도 41분만큼 자라 있었다. 가족들은 이미 사망 신고를 마쳤고, 유산도 정리된 뒤였다.</p><div class="log"><p>“차장이 잠시 정차한다고 했어요. 창밖이 너무 조용해서 다들 신문만 봤죠.”</p><p>“내려서 보니 역 시계는 맞았어요. 날짜만 틀렸고요.”</p></div>'],
+      ['관리 조건','<p>해당 구간 철로는 영구 폐쇄한다. 매일 18시 52분에 그 구간 신호기를 적색으로 고정한다. 시설관리국 소관이다.</p>'],
+      ['복귀 현황','<p>연구국은 1999년에 관리 업무를 종결했다. 의무·복귀국은 지금도 이 사건을 담당한다. 열한 명 가운데 일곱 명은 생활을 되찾았고, 두 명은 자연사했으며, 두 명은 '+L(9)+'. 총무·대외국 법무팀은 사망 신고 취소와 상속재산 반환 협상을 아직 진행하고 있다.</p>'],
+     ],
+     hand:'두 명의 기록은 감사실로 넘어갔다.<br>나는 그들이 아직 잠시 정차 중이라고 믿는다.'},
+
+    {id:'rh-0001',key:'rh0001',no:'RH-0001',title:'돌아올 길',year:'1889',dept:'수탁이사회',manage:'창립 이래 관리',ret:'미귀환 14명',live:true,signer:'창립 이사 7인',
+     c:'5 / 9',r:'4 / 8',rot:'-1deg',hub:true,
+     body:[
+      ['인수 경위','<p>재단이 세워진 이유다. 잉글랜드 중부 한 사유지의 정원에 굴이 있었다. 깊이는 잴 때마다 다르게 나왔다. 1889년 첫 조사대 아홉 명이 내려갔고, 세 명이 돌아왔다. 돌아온 세 사람은 모두 허리에 붉은 끈을 묶고 있었다.</p><p>그 사유지가 지금의 중앙관리원이다. 창립 준칙 “돌아올 길을 남겨둘 것”은 이날의 귀환 보고에서 나왔다.</p>'],
+      ['관리 조건','<p>굴에 들어가는 모든 인원은 붉은 끈을 맨다. 끈의 반대쪽은 출입을 승인한 사람이 직접 잡는다. 승인자가 이름을 남기는 관습은 여기서 시작되었다. 끈은 어떤 경우에도 자르지 않는다.</p><p>재단은 사건 기록을 같은 타래에서 잘라 낸 끈으로 묶어 보관한다. 지금 보고 있는 보드의 끈도 그렇다. 묶인 기록은 서로를 놓치지 않는다.</p>'],
+      ['복귀 현황','<div class="log"><p>1889년 이후 미귀환 14명. 이름은 모두 보존되어 있다.</p><p>미귀환자 가운데 끈이 끊어진 채 회수된 사례 '+L(4)+'건.</p></div><p>현재 보드에 묶인 끈: <strong id="live-count">—</strong>가닥. 마지막 승인 기록상의 끈: <strong id="approved-count">—</strong>가닥.</p>'],
+     ],
+     hand:'끈이 한 가닥 늘었다.<br>아무도 묶지 않았다.'},
+
+    {id:'rh-0389',key:'rh0389',no:'RH-0389',title:'기증 서고 C열',year:'2004',dept:'기록·협약국',manage:'열람 제한',ret:'E계급 2명',live:true,signer:'기록·협약국장 '+'■■',
+     c:'1 / 4',r:'6 / 10',rot:'1.5deg',
+     body:[
+      ['인수 경위','<p>2004년에 세상을 떠난 서머싯의 교구 목사 '+R('■■')+'는 1840년부터 1910년까지의 교구 기록을 유언으로 재단에 기증했다. 그 기록을 어떻게 읽어야 하는지는 남기지 않았다.</p>'],
+      ['관측 기록','<p>색인 카드는 C열 1번부터 40번 선반까지를 가리킨다. 기록고에는 C열이 없다.</p><p>1871년 매장 기록부를 소리 내어 읽은 연구원 두 명의 이름이, 다음 날 기록부의 빈칸에 각자의 필체로 적혀 있었다. 두 사람은 E계급으로 재분류되었다.</p><div class="log"><p>목사의 일기, 1998년 3월: “C열은 내가 정리하지 않은 것들이다. 정리하지 않는 것도 관리다.”</p></div>'],
+      ['관리 조건','<p>열람은 묵독으로만 한다. 기록부의 사본을 만들지 않는다. 사본에도 이름이 생긴다. 언어학자와 민속학자가 함께 검토한다.</p>'],
+      ['복귀 현황','<p>E계급 두 명 중 한 명은 복귀 심사를 통과해 재교육을 받고 있다. 다른 한 명은 장기 격리 중이며 정기적으로 재심한다. 두 사람의 원래 계급과 급여는 보존되어 있다.</p>'],
+     ],
+     hand:'기록부의 빈칸이 줄고 있다.<br>누가 읽고 있나?'},
+
+    {id:'rh-0688',key:'rh0688',no:'RH-0688',title:'동화집 제7판',year:'2023',dept:'현장대응국',manage:'회수 진행',ret:'심사 중 · 2명',live:true,signer:'현장대응국장 '+'■■',
+     c:'10 / 13',r:'7 / 10',rot:'-2deg',
+     body:[
+      ['인수 경위','<p>1931년 런던에서 출간된 동화집이다. 1판부터 6판, 8판 이후에는 없는 이야기 「정원 담장의 낮은 문」이 7판에만 실려 있다. 2023년 콘월의 한 초등학교 도서관 기증본에서 처음 확인되었다.</p>'],
+      ['관측 기록','<p>이 이야기를 읽은 아이들은 집 정원 담장에서 작은 문을 보았다고 말한다. 어른의 눈에는 보이지 않는다.</p><p>콘월 '+R('■■ 마을')+'의 한 가문은 이 이야기를 책보다 먼저 알고 있었다. 그 집 할머니가 알려 준 규칙은 이렇다. 문을 보면 등을 돌리고, 자기 이름을 세 번 말할 것. 현장 담당자는 표준 절차보다 이 규칙을 먼저 적용했다.</p><div class="log"><p>재단은 전승을 불완전한 증언으로 다룬다. 이야기와 닮았다는 이유만으로 결론을 내리지 않는다. 다만 이 규칙은 지금까지 효과가 있었다.</p></div>'],
+      ['관리 조건','<p>남아 있는 7판을 회수한다. 확인된 312부 가운데 287부를 회수했다.</p>'],
+      ['복귀 현황','<p>아동 두 명이 복귀 심사를 받고 있다. 한 명은 문을 지나갔다가 돌아왔다. 아이는 “저쪽에서는 아무것도 먹지 않았다”고만 말한다.</p>'],
+     ],
+     hand:'회수율 92%.<br>나머지 25부는 아직 누군가의 책장에 있다.'},
+
+    {id:'d-7741',key:'d7741',no:'D-7741',title:'복무 완료',year:'2019',dept:'D계급 관리 부서',manage:'계약 종료',ret:'해당 규정 없음',live:false,signer:'D계급 사업 책임자 '+'■■',ghost:true,
+     c:'6 / 9',r:'10 / 14',rot:'2.5deg',
+     body:[
+      ['열람 범위','<p>이 문서는 일반 색인에 없다. 계약 관리 부서와 수탁이사회가 지정한 인원만 열람할 수 있다. 열람한 사람의 세션은 아래 서명란에 남는다.</p>'],
+      ['계약 개요','<p>2019년, '+R('HMP ■■')+'에 수감 중이던 무기수를 비밀 인계 사업으로 인수했다. 제시된 조건은 삼십 일간 지정 업무에 성실히 협조하면 석방과 사회 복귀에 필요한 조치를 제공한다는 것이었다. 본인은 이를 받아들였다.</p>'],
+      ['복무 기록','<div class="log"><p>22일째. RH-0001 하강 작업 보조.</p><p>C계급 요원 '+R('■■■')+'의 끈이 바위에 걸려 엉킴. D-7741이 지시를 기다리지 않고 끈을 붙잡아 요원을 끌어올림.</p><p>30일째. 최초 배치 기간 이행 완료.</p></div>'],
+      ['처리','<p>건강 양호. 관찰 내용을 정확히 진술하며 지시에 침착하게 대응함. 재평가 결과 “양호”. 다른 업무로 재배치.</p><p>문서상 처리: 복무 완료, 계약 종료, 인계 정상 처리. '+R('운영계획에는 D계급을 일반 사회로 돌려보내는 절차가 없다.')+'</p><div class="log"><p>[질의] 요원: D-7741은 석방되었습니까.</p><p>[의무·복귀국] 추가 검역이 필요하지 않다는 판정이 나왔습니다. 이후 배치는 D계급 관리 부서 소관입니다.</p><p>[질의] 요원: 그러면 지금 어디 있습니까.</p><p>(응답 기록 없음)</p></div>'],
+      ['신원 기록 · 별도 보존','<p>번호로 관리되는 인원도 본래 이름은 폐기하지 않는다. 이름: '+R('대니얼 오코너')+'</p>'],
+      ['열람 서명','<div class="log" id="k0-trail"></div>'],
+     ],
+     hand:'나를 끌어올린 사람의 이름을 이제 안다.<br>이관 서류에 서명하지 못하겠다.'}
+  ];
+
+  var SCRAPS = [
+    {id:'clip',c:'4 / 7',r:'1 / 3',rot:'1.5deg',sm:'wide-sm',html:'<div class="paper clip"><div class="mast"><span>미들랜즈 쿠리어</span><span>1996.11.04</span></div><h3>9년 전 사라진 열차 승객들 귀가 “41분 늦었을 뿐”</h3><p>철도 당국은 해당 구간이 1979년부터 폐쇄 상태였다고 밝혔다.</p><span class="bar"></span><span class="bar" style="width:70%"></span></div>'},
+    {id:'note',c:'11 / 13',r:'5 / 7',rot:'4deg',sm:'small-sm',html:'<div class="paper sticky">끈 자르지 말 것!!<small>— 돌아올 길을 남겨둘 것</small></div>'},
+    {id:'ticket',c:'4 / 6',r:'10 / 12',rot:'-5deg',sm:'small-sm',html:'<div class="paper ticket">SINGLE · 2등석<span class="big">18:52</span>1987.11.03<br>■■ 경유<div class="bc"></div></div>'},
+    {id:'map',c:'10 / 13',r:'11 / 13',rot:'-1.5deg',sm:'',html:'<div class="paper mapbit"><svg viewBox="0 0 200 110"><rect width="200" height="110" fill="#e6e4de"/><g stroke="#6d6a63" stroke-width="1" fill="none"><path d="M0 30 H200 M0 74 H200 M40 0 V110 M118 0 V110 M170 0 V110"/><path d="M0 100 C 60 80, 120 110, 200 90" stroke-width="3" stroke="#9a978f"/></g><g fill="#a9a59c"><rect x="48" y="38" width="62" height="28"/><rect x="126" y="38" width="36" height="28"/></g><text x="58" y="56" font-family="monospace" font-size="8" fill="#222">본관</text><g fill="none" stroke="#b3141a" stroke-width="2"><circle cx="144" cy="16" r="11"/><path d="M144 28 L 144 38" stroke-dasharray="3 3"/></g><circle cx="144" cy="16" r="4" fill="#0d0d0d"/></svg><div class="cap">북쪽 정원. 굴은 여기</div></div>'},
+    {id:'tag',c:'4 / 6',r:'13 / 14',rot:'0deg',sm:'small-sm',html:'<div class="paper tag"><span class="nb">HANDOVER ·</span> <span class="nb">FILE 1889</span></div>'},
+    {id:'redact',c:'3 / 6',r:'3 / 7',rot:'-6deg',sm:'deco',html:'<div class="paper scrap"><div class="bars"><i></i><i style="width:84%"></i><i style="width:93%"></i></div>'+scribble(11,200,40,3)+'<div class="ink-ph"><svg viewBox="0 0 200 120"><path d="'+blob(5,120,70,48)+'" fill="#f3f2ee"/><path d="'+blob(8,70,40,22,7)+'" fill="#f3f2ee"/><path d="'+blob(3,118,74,26,7)+'" fill="#0d0d0d"/></svg></div></div>'},
+    {id:'sig',c:'7 / 10',r:'1 / 4',rot:'5deg',sm:'deco',html:'<div class="paper scrap" style="padding-top:28px">'+scribble(21,220,26,1,2.2)+'<svg viewBox="0 0 220 90" style="margin-top:6px"><ellipse cx="96" cy="44" rx="70" ry="34" fill="none" stroke="#0d0d0d" stroke-width="2" transform="rotate(-6 96 44)"/></svg><div style="margin-top:-86px">'+scribble(33,220,80,4)+'</div></div>'},
+    {id:'blob',c:'1 / 4',r:'10 / 14',rot:'-3deg',sm:'deco',html:'<div class="paper scrap" style="padding:10px 10px 26px"><div class="ink-ph" style="margin:0;border:0;outline:0"><svg viewBox="0 0 200 150"><path d="'+blob(14,70,60,46)+'" fill="#f3f2ee"/><path d="'+blob(19,150,110,40)+'" fill="#f3f2ee"/><path d="'+blob(27,75,66,20,6)+'" fill="#0d0d0d"/><path d="M110 150 C 112 108, 168 108, 170 150 Z" fill="#0d0d0d"/><circle cx="140" cy="100" r="14" fill="#0d0d0d"/></svg></div></div>'},
+    {id:'memo2',c:'11 / 13',r:'3 / 5',rot:'-4deg',sm:'deco',html:'<div class="paper scrap">'+scribble(41,160,22,1,2)+'<div style="height:6px"></div>'+scribble(47,160,60,5,1.1)+'</div>'}
+  ];
+
+  /* 세 번째 값: 1 = 앞쪽 끝을 보드 밖까지, 2 = 뒤쪽 끝을, 3 = 양쪽 모두 연장 */
+  var LINKS = [
+    ['rh-0047','rh-0001',3],['rh-0213','rh-0001',3],['rh-0389','rh-0001',3],['rh-0688','rh-0001',3],['d-7741','rh-0001',1],
+    ['rh-0213','clip'],['rh-0213','ticket',2],['rh-0047','rh-0389',1],['rh-0213','rh-0688',1],['map','rh-0001',1],['map','rh-0213'],
+    ['note','rh-0001',1],['d-7741','rh-0213',2],['d-7741','rh-0389'],['ticket','rh-0001'],
+    ['redact','rh-0001',3],['sig','rh-0213'],['blob','rh-0389',1],['blob','ticket',2],['memo2','rh-0001',1]
+  ];
+  var APPROVED = LINKS.length - 1; // 승인 기록은 언제나 하나 적다
+
+  /* ── 세션 ── */
+  var sid = '#'+String(Math.floor(1000+Math.random()*8999));
+  var trail = [];
+  document.getElementById('sid').textContent = sid;
+  var clockEl = document.getElementById('clock');
+  function pad(n){return String(n).padStart(2,'0');}
+  function now(){var d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());}
+  function tick(){clockEl.textContent = now();}
+  tick(); setInterval(tick,1000);
+
+  /* ── 보드 ── */
+  var board = document.getElementById('board');
+  var svg = document.getElementById('strings');
+  var byId = {};
+  function addItem(id, c, r, rot, inner, smClass){
+    var el = document.createElement('div');
+    el.className = 'item' + (smClass ? ' '+smClass : '');
+    el.dataset.id = id;
+    el.style.setProperty('--c', c); el.style.setProperty('--r', r); el.style.setProperty('--rot', rot);
+    el.innerHTML = '<span class="pin" aria-hidden="true"></span>' + inner;
+    board.appendChild(el); byId[id] = el; return el;
+  }
+  CASES.forEach(function(k){
+    var inner = '<button class="paper case" type="button" data-open="'+k.id+'">'+
+      '<span class="photo" aria-hidden="true">'+PH[k.key]+'</span>'+
+      '<span class="txt"><span class="no"><b>'+k.no+'</b><span class="cls">'+k.manage+'</span></span>'+
+      '<span class="ttl">'+k.title+'</span>'+
+      '<span class="scrib" aria-hidden="true">'+scribble(seedOf(k.no),160,14,1,1.3)+'</span>'+
+      '<span class="open-hint">'+(k.ghost?'색인 없음 · 열람 권한 외':'인수 서류 열람 →')+'</span></span></button>';
+    addItem(k.id, k.c, k.r, k.rot, inner, k.hub ? 'wide-sm' : '');
+  });
+  SCRAPS.forEach(function(s){ addItem(s.id, s.c, s.r, s.rot, s.html, s.sm); });
+
+  /* ── 붉은 끈 ── */
+  var NS = 'http://www.w3.org/2000/svg';
+  function pinPoint(id){
+    var el = byId[id]; if(!el || el.offsetParent === null) return null;
+    var p = el.querySelector('.pin').getBoundingClientRect(), b = board.getBoundingClientRect();
+    return {x:p.left - b.left + p.width/2, y:p.top - b.top + p.height/2};
+  }
+  function draw(){
+    var W = board.clientWidth, H = board.clientHeight, bb = board.getBoundingClientRect();
+    var narrow = window.matchMedia('(max-width:980px)').matches;
+    /* 글자 영역은 마스크로 비워서, 끈이 종이 글씨 '뒤'로 지나가는 것처럼 보이게 함 */
+    var holes = '';
+    board.querySelectorAll('.case .txt, .clip .mast, .clip h3, .clip p, .ticket, .sticky, .mapbit .cap, .tag').forEach(function(el){
+      if (el.offsetParent === null) return;
+      var r = el.getBoundingClientRect();
+      holes += '<rect x="'+(r.left-bb.left-3).toFixed(1)+'" y="'+(r.top-bb.top-3).toFixed(1)+'" width="'+(r.width+6).toFixed(1)+'" height="'+(r.height+6).toFixed(1)+'" fill="#000"/>';
+    });
+    svg.innerHTML = '<defs><mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="'+W+'" height="'+H+'"><rect width="'+W+'" height="'+H+'" fill="#fff"/>'+holes+'</mask></defs><g id="lines" mask="url(#cut)"></g>';
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    var g = svg.querySelector('#lines');
+    LINKS.forEach(function(pair){
+      var a = pinPoint(pair[0]), z = pinPoint(pair[1]);
+      if(!a||!z) return;
+      var x1 = a.x, y1 = a.y, x2 = z.x, y2 = z.y;
+      var dx = x2-x1, dy = y2-y1, len = Math.sqrt(dx*dx+dy*dy) || 1;
+      var far = W + H, ux = dx/len, uy = dy/len;
+      var ext = narrow ? 0 : (pair[2]||0); // 폰에서는 보드 밖 연장선을 그리지 않음
+      if (ext & 1){ x1 -= ux*far; y1 -= uy*far; }
+      if (ext & 2){ x2 += ux*far; y2 += uy*far; }
+      var p = document.createElementNS(NS,'path');
+      p.setAttribute('d','M'+x1.toFixed(1)+' '+y1.toFixed(1)+' L'+x2.toFixed(1)+' '+y2.toFixed(1));
+      p.dataset.a = pair[0]; p.dataset.b = pair[1];
+      g.appendChild(p);
+    });
+  }
+  draw();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  if (window.ResizeObserver) new ResizeObserver(function(){ requestAnimationFrame(draw); }).observe(board);
+  else window.addEventListener('resize', draw);
+
+  function highlight(id){
+    board.classList.add('focus');
+    svg.querySelectorAll('path').forEach(function(p){ p.classList.toggle('on', p.dataset.a===id || p.dataset.b===id); });
+  }
+  function unhighlight(){ board.classList.remove('focus'); }
+  Object.keys(byId).forEach(function(id){
+    var el = byId[id];
+    el.addEventListener('mouseenter', function(){highlight(id);});
+    el.addEventListener('mouseleave', unhighlight);
+    el.addEventListener('focusin', function(){highlight(id);});
+    el.addEventListener('focusout', unhighlight);
+  });
+  document.getElementById('footcount').textContent = '보드에 묶인 끈 '+LINKS.length+'가닥 · 승인 '+APPROVED+'가닥';
+
+  /* ── 색인표 ── */
+  var tbody = document.getElementById('ledger');
+  CASES.filter(function(k){return !k.ghost;}).forEach(function(k){
+    var tr = document.createElement('tr');
+    tr.tabIndex = 0; tr.dataset.open = k.id;
+    tr.innerHTML = '<td class="mono">'+k.no+'</td><td class="name">'+k.title+'</td><td class="mono">'+k.year+'</td><td>'+k.dept+'</td>'+
+      '<td><span class="cls">'+k.manage+'</span></td><td><span class="status'+(k.live?' live':' none')+'">'+k.ret+'</span></td>';
+    tbody.appendChild(tr);
+  });
+  var gr = document.createElement('tr');
+  gr.className = 'ghost-row'; gr.tabIndex = 0; gr.dataset.open = 'd-7741';
+  gr.innerHTML = '<td class="mono">D-████</td><td class="name">██████</td><td class="mono">—</td><td>—</td><td>—</td><td><span class="status none">일반 색인에 없는 기록</span></td>';
+  tbody.appendChild(gr);
+
+  /* ── 서류 ── */
+  var dlg = document.getElementById('dossier');
+  var doc = document.getElementById('doc');
+  var byCase = {}; CASES.forEach(function(k){byCase[k.id]=k;});
+  var lastFocus = null;
+
+  function render(k){
+    var h = '<div class="ink-band" aria-hidden="true"></div><div class="doc-top"><span>래빗홀 재단 · 인수 서류 · <b>'+k.no+'</b></span><span>열람 세션 <b>'+sid+'</b> · '+now()+'</span></div>';
+    h += '<span class="big-stamp" aria-hidden="true">'+k.manage+'</span>';
+    h += '<h2 id="doc-title">'+k.title+'</h2>';
+    h += '<div class="meta"><span>인수 <b>'+k.year+'</b></span><span>담당 <b>'+k.dept+'</b></span><span>관리 <b>'+k.manage+'</b></span><span>복귀 <b>'+k.ret+'</b></span></div>';
+    k.body.forEach(function(s){ h += '<h3>'+s[0]+'</h3>'+s[1]; });
+    h += '<p class="hand">'+k.hand+'</p>';
+    h += '<div class="sign"><span>인수 승인</span><span class="line">'+k.signer+'</span><span>인계 확인</span><span class="line">&nbsp;</span></div>';
+    h += '<div class="foot"><span>본 서류는 중앙 기록고 밖으로 반출할 수 없습니다</span><span>'+k.no+' · 1/1</span></div>';
+    doc.innerHTML = h;
+    if(k.key==='rh0001'){
+      doc.querySelector('#live-count').textContent = LINKS.length;
+      doc.querySelector('#approved-count').textContent = APPROVED;
+    }
+    if(k.key==='d7741'){
+      var path = trail.filter(function(t){return t!=='D-7741';});
+      doc.querySelector('#k0-trail').innerHTML =
+        '<p>열람 세션 '+sid+' · '+now()+'</p>'+
+        (path.length ? '<p>이 열람자는 '+path.join(' → ')+' 를 거쳐 이 문서에 왔다.</p>' : '<p>이 열람자는 다른 서류를 열지 않고 곧장 이 문서로 왔다.</p>')+
+        '<p>서명란은 비어 있다. 열람 기록은 남는다.</p>';
+    }
+  }
+  function openCase(id, fromHash){
+    var k = byCase[id]; if(!k) return;
+    trail.push(k.no); render(k);
+    lastFocus = document.activeElement;
+    if(!dlg.open) dlg.showModal();
+    dlg.querySelector('.folder').scrollTop = 0;
+    if(!fromHash && location.hash !== '#'+id){ try{ history.replaceState(null,'','#'+id); }catch(e){} }
+  }
+  function closeCase(){ if(dlg.open) dlg.close(); }
+  dlg.addEventListener('close', function(){
+    try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  });
+  document.getElementById('doc-close').addEventListener('click', closeCase);
+  dlg.addEventListener('click', function(e){ if(e.target===dlg) closeCase(); });
+  document.addEventListener('click', function(e){ var t = e.target.closest('[data-open]'); if(t) openCase(t.dataset.open); });
+  tbody.addEventListener('keydown', function(e){
+    if((e.key==='Enter'||e.key===' ') && e.target.dataset.open){ e.preventDefault(); openCase(e.target.dataset.open); }
+  });
+
+  /* 지워진 글자 — 서류와 페이지 어디서나 */
+  function reveal(el){
+    if(el.classList.contains('lock')){ el.classList.add('denied'); setTimeout(function(){el.classList.remove('denied');}, 1400); }
+    else el.classList.toggle('open');
+  }
+  document.addEventListener('click', function(e){ var r=e.target.closest('.rd'); if(r) reveal(r); });
+  document.addEventListener('keydown', function(e){
+    var r=e.target.closest && e.target.closest('.rd'); if(r && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); reveal(r); }
+  });
+
+  /* 섹션을 가로지르는 붉은 직선 */
+  var SL = {index:[[78,0,100,62]], org:[[0,100,30,0]], grades:[[60,100,100,20]], precepts:[[46,0,100,100]]};
+  Object.keys(SL).forEach(function(id){
+    var sec = document.getElementById(id); if(!sec) return;
+    var s = '<svg class="slash" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">';
+    SL[id].forEach(function(l){ s += '<line x1="'+l[0]+'" y1="'+l[1]+'" x2="'+l[2]+'" y2="'+l[3]+'" vector-effect="non-scaling-stroke"/>'; });
+    sec.insertAdjacentHTML('afterbegin', s+'</svg>');
+  });
+
+  function fromHash(){ var h=location.hash.slice(1); if(byCase[h]) openCase(h,true); }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
+
+</body>
+</html>
