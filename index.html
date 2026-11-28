@@ -148,8 +148,8 @@ b,strong{font-weight:600} /* 굵기는 400·600 두 가지만 */
 /* ── 수사보드 (고정 캔버스를 패널에 맞춰 축소) ── */
 .view-board{overflow:hidden}
 .stage{position:relative;width:100%}
-.board{position:absolute;left:0;top:0;width:1200px;height:1004px;transform-origin:0 0;
-  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(13,64px);gap:10px;padding:26px}
+.board{position:absolute;left:0;top:0;width:1490px;height:1004px;transform-origin:0 0;
+  display:grid;grid-template-columns:repeat(15,minmax(0,1fr));grid-template-rows:repeat(13,64px);gap:10px;padding:26px}
 .board::before{content:"";position:absolute;pointer-events:none;left:-4%;top:38%;width:30%;height:34%;transform:rotate(-8deg);background:var(--speck-dark),var(--paper)}
 .board-label{position:absolute;top:0;left:22px;z-index:6;background:var(--paper);color:var(--ink);padding:2px 10px;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.2em}
 .count{position:absolute;right:0;bottom:0;z-index:6;background:var(--paper);color:var(--ink);padding:3px 12px;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.1em}
@@ -197,6 +197,32 @@ b,strong{font-weight:600} /* 굵기는 400·600 두 가지만 */
 .ticket{padding:10px 12px;font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--ink);border-left:2px dashed var(--ink-soft)}
 .ticket .big{font-family:var(--f-type);font-size:var(--fs-2xl);line-height:1;display:block;margin:2px 0}
 .ticket .bc{height:22px;margin-top:6px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px)}
+.poster{padding:12px 12px 0;text-align:center;font-size:var(--fs-xs);color:var(--ink)}
+.poster .pk{display:inline-block;font-family:var(--f-mono);letter-spacing:.2em;border:1.5px solid var(--ink);padding:1px 6px}
+.poster h3{margin:8px 0 6px;font-family:var(--f-display);font-weight:600;font-size:var(--fs-lg);line-height:1.25;text-wrap:balance}
+.poster p{margin:0;color:var(--ink-soft);line-height:1.5;font-family:var(--f-mono)}
+.poster .tabs{display:flex;margin:10px -12px 0;border-top:1px dashed var(--ink-soft)}
+.poster .tabs i{flex:1;height:28px;border-left:1px dashed var(--ink-soft)}
+.poster .tabs i:first-child{border-left:0}
+.doc .intrude{font-family:var(--f-hand);font-size:1.2em;line-height:1.5;color:var(--ink)}
+.doc .traits{margin:0 0 var(--sp-3);padding-left:2.4ch}
+.doc .traits li{margin-bottom:var(--sp-2)}
+.doc .brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:var(--sp-5);align-items:start;margin:var(--sp-2) 0 var(--sp-3)}
+.doc .brief dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-1) var(--sp-4);font-family:var(--f-mono);font-size:var(--fs-sm);line-height:1.6;background:var(--log-bg);border-left:3px solid var(--ink);padding:var(--sp-3) var(--sp-4)}
+.doc .brief dt{color:var(--ink-soft)}
+.doc .brief dd{margin:0}
+.doc .brief .fine-print{margin:0;line-height:1.7}
+.doc .tl{margin:var(--sp-2) 0 var(--sp-3);border-top:2px solid var(--ink);font-size:var(--fs-sm)}
+.doc .tl > div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:var(--sp-4);padding:var(--sp-2) 0;border-bottom:1px solid var(--line-paper,rgba(0,0,0,.18))}
+.doc .tl b{font-family:var(--f-mono);font-weight:600}
+.doc .tl .skip{padding:var(--sp-1) 0;line-height:.9;color:var(--ink-soft)}
+.doc .tl .skip b{font-weight:400;padding-left:var(--sp-5)}
+.doc .log.script p{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:var(--sp-3);margin-bottom:var(--sp-1)}
+.doc .log.script b{font-weight:600;white-space:nowrap}
+@media (max-width:640px){.doc .brief{grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}.doc .tl > div{grid-template-columns:minmax(0,1fr);gap:0}.doc .log.script p{grid-template-columns:minmax(0,1fr);gap:0}}
+.doc .rec-id{margin:var(--sp-5) 0 0;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.14em;color:var(--ink-soft)}
+.doc .fine-print{font-size:var(--fs-sm);color:var(--ink-soft)}
+.doc .log s{opacity:.6}
 .mapbit{padding:6px}
 .mapbit svg{display:block;width:100%;height:auto}
 .mapbit .cap{font-family:var(--f-hand);font-size:var(--fs-lg);color:var(--red);line-height:1;padding:4px 2px 0}
@@ -503,10 +529,10 @@ dialog[open]{animation:slidein .35s cubic-bezier(.2,.8,.2,1)}
 .doc h2{margin:var(--sp-5) 0 var(--sp-2);font-family:var(--f-display);font-weight:600;font-size:clamp(var(--fs-2xl),5vw,var(--fs-3xl));line-height:1.1;text-wrap:balance;max-width:14em}
 .doc .meta{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--ink-soft)}
 .doc .meta b{color:var(--ink)}
-.doc .big-stamp{position:absolute;right:clamp(var(--sp-4),5vw,var(--sp-7));top:calc(var(--sp-7) + var(--sp-5));transform:rotate(-11deg);font-family:var(--f-display);font-weight:600;font-size:clamp(var(--fs-xl),4vw,var(--fs-2xl));color:var(--red);border:4px double var(--red);padding:4px 16px 0;opacity:.88;mix-blend-mode:multiply;pointer-events:none;white-space:nowrap}
+.doc .big-stamp{position:absolute;right:clamp(var(--sp-4),5vw,var(--sp-7));top:calc(var(--sp-7) + var(--sp-2));transform:rotate(-11deg);font-family:var(--f-display);font-weight:600;font-size:clamp(var(--fs-xl),4vw,var(--fs-2xl));color:var(--red);border:4px double var(--red);padding:4px 16px 0;opacity:.88;mix-blend-mode:multiply;pointer-events:none;white-space:nowrap}
 .doc h3{margin:var(--sp-6) 0 var(--sp-2);font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.2em;font-weight:600;display:flex;align-items:center;gap:var(--sp-3)}
 .doc h3::after{content:"";flex:1;height:1px;background:var(--ink-soft);opacity:.5}
-.doc p{margin:0 0 var(--sp-3);max-width:64ch;font-size:var(--fs-base);line-height:1.85}
+.doc p{margin:0 0 var(--sp-3);font-size:var(--fs-base);line-height:1.85} /* 한글은 글자 폭이 넓어 서류 폭(한 줄 약 44자)을 그대로 씀 */
 .doc .log{font-family:var(--f-mono);font-size:var(--fs-sm);line-height:1.8;background:var(--log-bg);border-left:3px solid var(--ink);padding:var(--sp-3) var(--sp-4);margin:var(--sp-2) 0 var(--sp-3)}
 .doc .log p{font-size:var(--fs-sm);line-height:1.8;margin-bottom:var(--sp-2)}
 .doc .hand{float:right;width:min(42%,260px);margin:var(--sp-1) 0 var(--sp-4) var(--sp-5);padding:var(--sp-1) 0 var(--sp-1) var(--sp-3);border-left:2px solid var(--red);font-family:var(--f-hand);font-size:var(--fs-xl);line-height:1.4;color:var(--red);transform:rotate(-1.5deg)}
@@ -604,6 +630,7 @@ dialog[open]{animation:slidein .35s cubic-bezier(.2,.8,.2,1)}
 .sheet .en{font-size:var(--fs-lg);letter-spacing:.06em}
 .pf-bar{font-size:var(--fs-base);letter-spacing:.12em}
 .doc .big-stamp{letter-spacing:.04em}
+.doc .big-stamp.long{font-size:var(--fs-lg);top:calc(var(--sp-7) - var(--sp-1));right:calc(clamp(var(--sp-4),5vw,var(--sp-7)) + var(--sp-7))} /* 긴 상태명은 작게, 메타 줄을 덮지 않게 */
 
 /* ── 입장 인트로: 붉은 실 한 줄 → 제목 → 실을 따라 화면이 갈라짐 (약 4초, 세션당 한 번) ── */
 .intro{position:fixed;inset:0;z-index:9999;pointer-events:auto;animation:intro-out .3s linear 4.1s forwards}
@@ -681,7 +708,7 @@ img{max-width:100%}
     <div class="desk">
       <nav class="tabs" role="tablist" aria-label="기록고 메뉴">
         <button class="tab" role="tab" id="tab-board" aria-controls="view-board" data-view="board" style="--z:6"><span class="idx">01</span><b>수사보드</b></button>
-        <button class="tab" role="tab" id="tab-records" aria-controls="view-records" data-view="records" style="--z:5"><span class="idx">02</span><b>인수 기록 <span class="n">5</span></b></button>
+        <button class="tab" role="tab" id="tab-records" aria-controls="view-records" data-view="records" style="--z:5"><span class="idx">02</span><b>인수 기록 <span class="n">6</span></b></button>
         <button class="tab" role="tab" id="tab-org" aria-controls="view-org" data-view="org" style="--z:4"><span class="idx">03</span><b>서명 계통</b></button>
         <button class="tab" role="tab" id="tab-personnel" aria-controls="view-personnel" data-view="personnel" style="--z:3"><span class="idx">04</span><b>인원 분류</b></button>
         <button class="tab" role="tab" id="tab-precept" aria-controls="view-precept" data-view="precept" style="--z:2"><span class="idx">05</span><b>창립 준칙</b></button>
@@ -1091,6 +1118,7 @@ img{max-width:100%}
 (function(){
   /* ── 사진(흑백 일러스트) ── */
   var PH = {
+    rh4330:'<svg viewBox="0 0 160 120"><rect width="160" height="120" fill="#1c1c1c"/><g fill="#3a3a38"><path d="M8 70 L22 50 L36 70 Z"/><path d="M30 70 L46 44 L62 70 Z"/><path d="M58 70 L70 54 L82 70 Z"/><path d="M84 70 L102 42 L120 70 Z"/><path d="M116 70 L132 52 L148 70 Z"/></g><g fill="#e2dfd8"><rect x="44" y="58" width="4" height="5"/><rect x="100" y="56" width="4" height="5"/><rect x="130" y="62" width="3" height="4"/></g><rect y="68" width="160" height="32" fill="#d9d6ce"/><g fill="#9a978f"><rect y="76" width="160" height="2"/><rect y="86" width="160" height="2"/><rect x="20" y="68" width="2" height="32"/><rect x="128" y="68" width="2" height="32"/></g><path d="M64 100 L64 82 Q78 66 92 82 L92 100 Z" fill="#0d0d0d"/><rect y="100" width="160" height="20" fill="#2a2a28"/><rect x="113" y="86" width="3" height="28" fill="#e2dfd8"/><rect x="100" y="80" width="30" height="12" fill="#e2dfd8"/><text x="115" y="89" text-anchor="middle" font-family="monospace" font-size="7" fill="#111">OPEN</text></svg>',
     rh0047:'<svg viewBox="0 0 160 120"><rect width="160" height="120" fill="#202020"/><rect y="72" width="160" height="48" fill="#3c3c3a"/><g fill="#e2dfd8"><ellipse cx="44" cy="62" rx="9" ry="6"/><ellipse cx="66" cy="58" rx="8" ry="5"/><ellipse cx="96" cy="60" rx="9" ry="6"/><ellipse cx="118" cy="56" rx="7" ry="5"/><ellipse cx="80" cy="66" rx="10" ry="7"/></g><g fill="#0d0d0d"><circle cx="36" cy="60" r="3"/><circle cx="59" cy="56" r="3"/><circle cx="104" cy="58" r="3"/><circle cx="125" cy="54" r="2.5"/><circle cx="80" cy="64" r="3.4"/><circle cx="77.5" cy="63" r=".9" fill="#e2dfd8"/><circle cx="82.5" cy="63" r=".9" fill="#e2dfd8"/></g><g fill="#d9d6ce"><rect x="22" y="56" width="6" height="52"/><rect x="132" y="56" width="6" height="52"/><rect x="28" y="66" width="104" height="4"/><rect x="28" y="78" width="104" height="4"/><rect x="28" y="90" width="104" height="4"/><path d="M28 94 L132 66 L132 70 L28 98 Z"/></g></svg>',
     rh0213:'<svg viewBox="0 0 160 120"><rect width="160" height="120" fill="#161616"/><rect y="84" width="160" height="36" fill="#3c3c3a"/><rect y="84" width="160" height="3" fill="#e2dfd8"/><rect x="0" y="34" width="70" height="46" fill="#2c2c2b"/><g fill="#d9d6ce" fill-opacity=".85"><rect x="6" y="42" width="16" height="16"/><rect x="27" y="42" width="16" height="16"/><rect x="48" y="42" width="16" height="16"/></g><circle cx="116" cy="34" r="17" fill="#e2dfd8"/><g stroke="#0d0d0d" stroke-width="2.4" stroke-linecap="round"><line x1="116" y1="34" x2="116" y2="20"/><line x1="116" y1="34" x2="111" y2="45"/></g><rect x="114" y="51" width="4" height="33" fill="#8f8d87"/><rect x="92" y="62" width="48" height="12" fill="#e2dfd8"/><text x="116" y="71" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#111">18:52</text></svg>',
     rh0389:'<svg viewBox="0 0 160 120"><rect width="160" height="120" fill="#1b1b1a"/><g fill="#3c3c3a"><rect x="10" y="10" width="40" height="104"/><rect x="110" y="10" width="40" height="104"/></g><g fill="#d9d6ce">'+(function(){var s='';for(var r=0;r<5;r++){for(var c=0;c<3;c++){s+='<rect x="'+(13+c*12)+'" y="'+(14+r*20)+'" width="9" height="15"/><rect x="'+(113+c*12)+'" y="'+(14+r*20)+'" width="9" height="15"/>';}}return s;})()+'</g><rect x="58" y="10" width="44" height="104" fill="#0a0a0a"/><text x="80" y="66" text-anchor="middle" font-family="sans-serif" font-size="26" fill="#e2dfd8">C</text></svg>',
@@ -1178,6 +1206,18 @@ img{max-width:100%}
      ],
      hand:'회수율 92%.<br>나머지 25부는 아직 누군가의 책장에 있다.'},
 
+    {id:'rh-4330',key:'rh4330',no:'RH-4330',title:'모리쉬 다운타운',year:'—',dept:'현장대응국',manage:'INVESTIGATION ONGOING',ret:'E계급 1명 · 회복 중',live:true,signer:'장기 탐사팀 탐사장 '+'매그 보',
+     c:'13 / 16',r:'1 / 4',rot:'1.5deg',
+     body:[
+      ["보고 개요","<div class=\"brief\"><dl><dt>문서</dt><dd>래빗홀 재단 탐사 보고서</dd><dt>대상</dt><dd>[#4330. 모리쉬 다운타운]</dd><dt>차수</dt><dd>24차</dd><dt>담당</dt><dd>매그 보(총 1인)</dd></dl><p class=\"fine-print\">*본 보고서는 래빗홀 재단 직원들의 원활한 탐사를 위해 작성되었으며, 외부로의 반출을 금함. 민간인을 위한 변칙 대처 안내서는 추후 제작될 예정이니 내용 누설을 삼가며, 이를 지키지 않아 생기는 모든 문제는 본 재단에서 책임지지 않음.</p></div>"],
+      ["변칙 개요","<p>잉글랜드 코츠월드에서 최초로 발견된 변칙 현상. 코츠월드 북쪽 언덕에 오로지 영국인을 위한 타운이 생김. 코츠월드 특성상 사람이 자주 오가지 않아 발견이 늦어진 것으로 추정. 최초 변칙 현상 진입자는 래빗홀 재단 코츠월드 조사소 탐사장으로, 모리쉬 다운타운 개방 시간에 맞춰 식사를 하러 들어갔다가 이상함을 깨닫고 조사소에 연락, 탐사장 슬하의 탐사팀이 진입하여 해당 다운타운이 변칙 현상임을 확인하였음. 이후 래빗홀 재단 코츠월드 조사소에서 본격적으로 변칙 현상을 담당해 조사를 시작함. 모리쉬 다운타운 내부는 도시라고 불러도 될 정도로 넓어 온전한 정보 취득까지는 다소 시간이 소요될 것으로 예상. 장기 탐사팀과 결탁해 연구 중에 있음.</p><div class=\"log\"><p>타 변칙 현상과 달리 현상에 진입하는 것이 아닌, 다운타운 자체가 변칙 현상이라는 이변이 존재. 따라서 이를 #4330. 모리쉬 다운타운으로 명명할 것을 요청, 이가 수리되었음.</p></div><p>* 아직 확인되지 않은 이변이 많기에 해당 보고서에는 수차례의 교차 검증 끝에 확실히 확인된 정보만 기재하였음. 기타 추가 사실에 관해서는 임의로 작성하지 않고, 반드시 장기 탐사팀 탐사장 매그 보에게 허가받은 뒤 등록할 것.</p><div class=\"log\"><p>※ 등록 예정 정보</p><p>― 주방장이 가장 좋아하는 식재료는 갓 도축한 오리고기</p><p><s>― 수석 요리사와 직원 M 사이 유착 관계 형성 의심</s> (삭제 예정)</p><p>― A구역 창고에 민간인을 보관</p></div><p>#4330. 모리쉬 다운타운(이하 #4330)의 변칙적 특성은 다음과 같음.</p><ol class=\"traits\"><li>본 문서에서는 다룰 수 없는 재료를 바탕으로 요리를 판매함.</li><li>해마다 할당된 재료를 소진하지 못할 경우 모리쉬 나눔의 날을 개최함.<br>모리쉬 나눔의 날은 모리쉬 다운타운에 남은 식재료를 바탕으로 대량의 요리를 만들어 코츠월드에 거주하는 마을 사람들과 교류하는 행사로, 언뜻 평화로워 보이지만 실상은 대규모 피해를 낳을 수 있는 엄연한 변칙 현상의 일환임.</li></ol><p>따라서 본 조사소는 민간인이 모리쉬 나눔의 날에 민간인 피해를 최대한 줄이기 위해서 주기적으로 #4330에 탐사팀을 파견, 재료를 소진하도록 조치할 예정.</p><p>이를 위해 탐사팀의 적극적인 협조를 바라며, 관리 완료 시 소정의 사례금을 제공하기로 결정하였음.</p><p>모리쉬 나눔의 날에 관한 자세한 정보는 하단 참고.</p><p>#4330은 세간에서 흔히 보이는 특정 국적인 타운 형태와 유사하며, 코츠월드 북쪽 언덕을 시작으로 서쪽에 걸쳐 거대한 담으로 구성되어 있음. 입구는 북쪽 언덕 오솔길 좌측에 팻말로 표시, 평소에는 잠겨있음. #4330 개방은 평일 오전 10시부터 오후 4시까지 이루어지며 해당 시간에만 #4330 이용이 가능함. 오후 4시 이후부터는 오로지 출구 이용만 할 수 있음. 출구는 #4330 담벼락 서쪽 끝에 있으니 참고 바람.</p><p>#4330의 주민들은 민간인의 적대감을 낮추기 위해 사람의 모습을 하고 있을 뿐 실제 사람은 아님을 유념. 변칙 현상 존재와의 승인되지 않은 사적 관계 형성은 래빗홀 재단 공통 수칙 제34조 위반 사항임.</p>"],
+      ["모리쉬 나눔의 날","<p>1년 동안 모인 식재료를 처분하기 위해 #4330에서 개최하는 연례행사. 총 열흘간 진행하며 행사 중에는 개방 시간과 관계없이 상시로 #4330에 진입 가능. 따라서 모리쉬 나눔의 날이 시작될 경우 곧장 근처 구역을 폐쇄하고 접근을 통제해야 함. 이와 관련된 매뉴얼은 장기 탐사팀에게 전달한 바 있으니 타 팀에서 관리하게 될 경우 반드시 인계받을 것.</p><p>모리쉬 나눔의 날에는 모든 가게가 문을 닫고 행사를 준비함. 영업을 유지하는 가게는 각 부지마다 위치한 모리쉬 기념품 가게뿐이며, 이외 오픈 팻말이 달린 가게는 #4330에 입점 허가를 받지 않은 불법 노점상이므로 출입하지 않는 것을 권고함. 대부분의 불법 노점상은 오픈 팻말만 붙은 임대 직전 건물이므로 탐사에 유의미하지 않음을 사전에 고지함. 단, 모리쉬 나눔의 날에서 구조한 민간인에 한해 불법 노점상 이용을 허가함. 불법 노점상 다락을 통해 출구와 이어지는 지하 통로로 탈출할 수 있게끔 인계할 것.</p><p>가게 밖 도로 및 인도에 축제 현장을 꾸며 음식을 판매하며, 이를 섭취할 경우 <span class=\"intrude\">안녕, 반가워요. 주방장님 요리가 마음에 드셨나요? 모리쉬 나눔의 날 이후에도 음식을 맛보고 싶다면 저를 따라와 주세요.</span></p>"],
+      ["모리쉬 나눔의 날 민간인 피해 이력","<div class=\"tl\"><div><b>1차 모리쉬 나눔의 날</b><span>민간인 전원 사망 (합계 계산 불가)</span></div><div><b>2차 모리쉬 나눔의 날</b><span>개최되지 않음</span></div><div class=\"skip\"><b>.<br>.<br>.</b><span></span></div><div><b>23차 모리쉬 나눔의 날</b><span>장기 탐사팀 투입 및 일대 접근 제한 조치</span></div></div>"],
+      ["기타 특이사항","<p>22차 탐사부터 ‘모리쉬 다운타운 입점 공개 구인’ 포스터가 코츠월드 곳곳에서 발견되고 있음. 불법 노점상 자리에 들어올 식당을 구하는 것으로 추정되며, 실제로 일자리를 구하기 위해 #4330에 방문하는 민간인이 증가하는 추세. C계급 현장 인원을 대상으로 코츠월드 전역에 뿌려진 전단지를 대대적으로 수거하는 계획을 실행하였으나 전단지의 수거 속도가 전파 속도를 따라잡지 못해 무산됨. 코츠월드 거주민들을 대상으로 신속한 조치 필요.</p><p>관련하여 장기 탐사팀 측에서 프로젝트 준비 중. #4330 구인에 통과해 불법 노점상에 코츠월드 조사소가 주관할 수 있는 가게를 입점하는 것을 목표로 함. 현재 연구팀과의 협업을 통해 #4330에서 판매되는 음식의 성분을 분석하고, 시중에서 흔히 구할 수 있는 재료로 맛을 재현하는 데 성공함. #4330 내부로 외부 식재료를 조달하는 방안을 강구할 경우 공개 구인에 도전할 예정.</p><p><b>비고)</b> #4330의 음식 탈취는 장기 탐사팀 탐사장 직원 M의 공헌으로, #4330의 음식 외부 반출이 주민들의 시선을 통해 엄격하게 제한되고 있음에도 불구하고 임무를 완료했기에 소정의 사례금을 제안하였으나 이를 거절함. 그를 대신해 보고서 내 #4330의 정보 등록 권한을 부여하였으니 참고 바람.</p><p><b>특이 사례:</b> 15차 탐사에서 민간인을 구조하던 장기 탐사팀 직원 O가 음식을 섭취한 후 실종되었음. 이후 탐사장 M에 의해 발견되었으나 이른바 ‘주방장’과 함께 수석 요리사로서 활동하는 것으로 확인. 변칙 현상에 동화됨에 따라 구출을 포기하였으며 장기 실종 인원으로 등록되었음.</p>"],
+      ["담당 직원 탐사 녹취록","<p>아래는 실제로 탐사를 진행한 담당 직원과 관련 녹취록임. 직원의 이름은 이니셜로 처리하여 기재하였으며, 신원 조회가 필요한 경우 총무·대외국 인사 담당 부서에 문의할 것.</p><p class=\"rec-id\">#음성녹음_589302</p><div class=\"log script\"><p><b>직원 M</b><span>여기는 장기 탐사팀 C조 탐사장 M. 통신이 들린다면 확인 바라지. 방금 막 모리쉬 다운타운에 진입했고, 노점상 근처다.</span></p><p><b>P</b><span>확인했습니다. 잠시만 대기해 주십시오.</span></p><p><b>P</b><span>지금부터 말씀하시는 모든 내용은 녹음기에 기록되며, 실시간으로 모니터링 담당자에게 텍스트 및 음성 형태로 전달됨을 고지합니다. 이는 모니터링 담당자에게 하는 이야기뿐만 아니라 직원 사이 사소한 대화에도 적용되는 항복입니다.</span></p><p><b>P</b><span>탐사 투입 이전, 해당 조항에 동의하신 것을 확인하였으며, 지금부터 코츠월드 조사소 소속 직원 1인의 ‘#4330. 모리쉬 다운타운’ 탐사를 허가합니다. 직원 M, 현재 상황이 어떤지 보고해 주시길 바랍니다.</span></p><p><b>직원 M</b><span>장기 프로젝트 목적으로 이곳에 방문했다. 관련해서 자료가 필요하다면 e-32로 연결해 요청하면 곧장 받을 수 있을 거야. 참고 바라.</span></p><p><b>P</b><span>관련 자료 인계 받았습니다. 불법 노점상 중 하나를 배치 받으셨다고요. 시점 보고 부탁드립니다.</span></p><p><b>직원 M</b><span>공개 구인이 끝난 즉시. 위치는 C구역 13단지.</span></p><p><b>P</b><span>확인했습니다. 이후 계획 공유 바랍니다.</span></p><p><b>직원 M</b><span>인테리어 계획 제출 후 메뉴 개발부터 할 예정. 다운타운 총 관리자가 오늘 중으로 확인하러 온다고 했거든. 레시피가 유출되면 안 되니 방문 전에 만들어야 하는데, 관련 자료 좀 전송해주면 고맙겠어. 재료 양이 헷갈려서 말이야. 실수라도 하면 큰일이지 않나.</span></p><p><b>P</b><span>가지고 계신 태블릿으로 전송했습니다. 이후 내용은 자동으로 녹음되며 위급상황이 아닌 이상 보고하지 않으셔도 됩니다. 무운을 빕니다.</span></p><p><b>직원 M</b><span>여인의 응원이 있는데 어찌 실패하겠어. 감사히 받도록 하지.</span></p></div><p class=\"rec-id\">#음성녹음_589307</p><div class=\"log script\"><p><b>직원 M</b><span>오■ ■■. (음질이 깨져 확인 불가) 질리지도 않고 찾아오는군.</span></p><p><b>???</b><span>매그, 그게 싫어? 하지만 그런데도 내가 부르는 걸 거절하지 않잖아.</span></p><p><b>직원 M</b><span>(긴 침묵) 요리 중이니 꺼져. 지금은 바쁘거든.</span></p><p><b>???</b><span>가게를 낸다고 했지? 축하해. 모리쉬 음식을 궁금해 하길래 요리에 관심 있을 거라 생각했는데, 정말이었을 줄이야. 요리 시작한 지 얼마나 됐어?</span></p><p><b>직원 M</b><span>그런 꿈 따위 꾼 적 없어. 요리사 같은 비루한 직업이 고플 정도로 빈곤한 건 아니거든. 기름 냄새 때문에 속이 다 느끼해질 지경이야.</span></p><p><b>???</b><span>주방장님께서 들으면 속상해 하셨겠다. 네 앞에 있는 게 수석 요리사라서 다행이야. 그렇지? 무슨 요리를 하는지 물어봐도 돼? 답하기 곤란하다면 구경만 하다가 갈게. 주방장님께 레시피 흘릴 생각은 전혀 없으니 걱정하지 마, 매그. 나 믿지?</span></p><p><b>직원 M</b><span>적어도 네 얄랑한 말솜씨는 믿지. 별거 없어. 햄버그 스테이크다.</span></p><p><b>???</b><span>고기가 조금 이상하게 생겼네. 팔딱거리지도 않고, 붉은빛이 선명하지 않은 게 꼭……. 매그! 이거 인간이 아니구나. 다운타운에서 소고기 도축하기 어려운데, 어떻게 구했어?</span></p><p><b>직원 M</b><span>(침묵, 기름 튀는 소리)</span></p><p><b>P</b><span>개입합니다. 직원 M, 변칙 현상 속 존재와 필요 이상의 대화를 자제할 것을 권고합니다. 기기와 연동된 정서 수치가 불안정하게 표시되고 있으며, 이는 현재 대화 중인 존재에게 원인이 있는 것으로 추정됩니다. 다시 말씀 드립니다. 변칙 현상 속 존재와 필요 이상의 대화를 자제할 것을 권고합니다.</span></p><p><b>???</b><span>매그? 안 좋은 꿈이라도 꿨어? 안색이 나쁘네.</span></p><p><b>직원 M</b><span>그래……. 지독하게도 나쁜 꿈을 꿨지. 누구 때문에.</span></p></div><p class=\"rec-id\">#음성녹음_589316</p><div class=\"log script\"><p><b>직원 M</b><span>빌어먹을, 이번에도……. (접시가 깨지는 소리, 거칠게 숨을 들이마심) 여기는 장기 탐사팀 C조 탐사장 M. 통신이 들리나.</span></p><p><b>P</b><span>통신 받았습니다.</span></p><p><b>직원 M</b><span>요리 중 이상이 생겨 복귀 예정이다. C조 집합 후 바로 회의에 들어갈 수 있게 준비시켜둬. 안건은 미리 올릴 테니 나는 회의에서 제외하고.</span></p><p><b>P</b><span>C조와 연결해 인계할 예정입니다.</span></p><p><b>직원 M</b><span>그리고 지금부터는 녹음 기능을 정지하도록.</span></p><p><b>P</b><span>불가합니다.</span></p><p><b>직원 M</b><span>지금부터 하는 모든 일은 녹음할 필요가 없는 행동들이야. 복귀하는 과정을 녹음해야 하는 이유가 무엇이지?</span></p><p><b>P</b><span>모든 직원의 녹음기는 탐사 시작부터 종료까지 상시 전원을 켠 상태로 작동합니다. 이에 예외를 두는 것은 형평성에 어긋납니다. 달리 녹음을 중단하려는 이유가 있으십니까?</span></p><p><b>직원 M</b><span>그건…….</span></p><p><b>???</b><span>매그, 어디를 가자는 거예요?</span></p><p><b>직원 M</b><span>젠장, 닥치고 있어! 그 얼굴로 주방장님 하며 따르는 건 이제 작작 듣고 싶으니까. 녹음 중단이 불가하다면 임의로 끊지. 데이터 받아두도록.</span></p></div><p>― 이후 녹음 내용 전무. 직원 M 측에서 녹음기를 임의로 파괴한 것으로 추정. 24차 탐사에서 직원 M이 실종되었던 직원 O를 구출했으며 현재 회복 시설로 이송되어 안정을 취하는 중. 직원 O는 E계급으로 임시 분류되었으며, 변칙 현상 동화 정도가 심각하여 업무 복귀에 차질이 있을 예정.</p>"]
+     ],
+     hand:'등록 예정 정보 세 번째 줄,<br>누가 적었는지 확인할 것.'},
+
     {id:'d-7741',key:'d7741',no:'D-7741',title:'복무 완료',year:'2019',dept:'D계급 관리 부서',manage:'CONTRACT ENDED',ret:'해당 규정 없음',live:false,signer:'D계급 사업 책임자 '+'■■',ghost:true,
      c:'6 / 9',r:'10 / 14',rot:'2.5deg',
      body:[
@@ -1192,6 +1232,8 @@ img{max-width:100%}
   ];
 
   var SCRAPS = [
+    {id:'poster',c:'13 / 16',r:'6 / 9',rot:'-2.5deg',sm:'',html:'<div class="paper poster"><span class="pk">공개 구인</span><h3>모리쉬 다운타운 입점 공개 구인</h3><p>평일 10:00 – 16:00<br>북쪽 언덕 오솔길 좌측 팻말</p><div class="tabs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>'},
+    {id:'rec',c:'13 / 15',r:'10 / 12',rot:'3deg',sm:'small-sm',html:'<div class="paper ticket">REC · 코츠월드 조사소<span class="big">589316</span>이후 녹음 내용 전무<div class="bc"></div></div>'},
     {id:'clip',c:'4 / 7',r:'1 / 3',rot:'1.5deg',sm:'wide-sm',html:'<div class="paper clip"><div class="mast"><span>미들랜즈 쿠리어</span><span>1996.11.04</span></div><h3>9년 전 사라진 열차 승객들 귀가 “41분 늦었을 뿐”</h3><p>철도 당국은 해당 구간이 1979년부터 폐쇄 상태였다고 밝혔다.</p><span class="bar"></span><span class="bar" style="width:70%"></span></div>'},
     {id:'note',c:'11 / 13',r:'5 / 7',rot:'4deg',sm:'small-sm',html:'<div class="paper sticky">끈 자르지 말 것!!<small>— 돌아올 길을 남겨둘 것</small></div>'},
     {id:'ticket',c:'4 / 6',r:'10 / 12',rot:'-5deg',sm:'small-sm',html:'<div class="paper ticket">SINGLE · 2등석<span class="big">18:52</span>1987.11.03<br>■■ 경유<div class="bc"></div></div>'},
@@ -1211,7 +1253,8 @@ img{max-width:100%}
     ['rh-0213','clip',0,'1996.11.04 보도'],['rh-0213','ticket',2,'회수 승차권'],['rh-0047','rh-0389',1,'교구 기록 대조'],
     ['rh-0213','rh-0688',1,'시간 왜곡'],['map','rh-0001',1,'북쪽 정원'],['map','rh-0213'],
     ['note','rh-0001',1,'절단 금지'],['d-7741','rh-0213',2],['d-7741','rh-0389'],['ticket','rh-0001'],
-    ['redact','rh-0001',3],['sig','rh-0213'],['blob','rh-0389',1],['blob','ticket',2],['memo2','rh-0001',1]
+    ['redact','rh-0001',3],['sig','rh-0213'],['blob','rh-0389',1],['blob','ticket',2],['memo2','rh-0001',1],
+    ['rh-4330','rh-0001',0,'장기 탐사팀 투입'],['rh-4330','poster',0,'공개 구인 전단'],['rh-4330','rec',0,'녹음기 파괴'],['rh-4330','rh-0688',0,'섭취 금지'],['poster','rh-0213',2]
   ];
   var APPROVED = LINKS.length - 1; // 승인 기록은 언제나 하나 적다
 
@@ -1250,8 +1293,8 @@ img{max-width:100%}
   });
   SCRAPS.forEach(function(s){ addItem(s.id, s.c, s.r, s.rot, s.html, s.sm); });
 
-  /* 고정 캔버스(1200×1004)를 패널에 꽉 맞춰 축소. 0.6배 아래로는 줄이지 않고 그때만 세로 스크롤 */
-  var BW = 1200, BH = 1004, zoom = 1;
+  /* 고정 캔버스(1490×1004)를 패널에 꽉 맞춰 축소. 0.6배 아래로는 줄이지 않고 그때만 세로 스크롤 */
+  var BW = 1490, BH = 1004, zoom = 1;
   function fit(){
     if (narrowMQ.matches){ board.style.transform = ''; stage.style.height = ''; stage.style.width = ''; viewBoard.style.overflowY = ''; viewBoard.style.overflowX = ''; return; }
     var P = 24; /* --sp-5 */
@@ -1424,10 +1467,10 @@ img{max-width:100%}
   var byCase = {}; CASES.forEach(function(k){byCase[k.id]=k;});
   var lastFocus = null;
 
-  var HAND_AT = {rh0047:0, rh0389:1, rh0688:2, d7741:4}; // 메모가 붙을 단락 번호 (없으면 마지막 단락)
+  var HAND_AT = {rh0047:0, rh0389:1, rh0688:2, rh4330:1, d7741:4}; // 메모가 붙을 단락 번호 (없으면 마지막 단락)
   function render(k){
     var h = '<div class="ink-band" aria-hidden="true"></div><div class="doc-top"><span>래빗홀 재단 · 인수 서류 · <b>'+k.no+'</b></span><span>열람 세션 <b>'+sid+'</b> · '+now()+'</span></div>';
-    h += '<span class="big-stamp" aria-hidden="true">'+k.manage+'</span>';
+    h += '<span class="big-stamp'+(k.manage.length > 16 ? ' long' : '')+'" aria-hidden="true">'+k.manage+'</span>';
     h += '<h2 id="doc-title">'+k.title+'</h2>';
     h += '<div class="meta"><span>인수 <b>'+k.year+'</b></span><span>담당 <b>'+k.dept+'</b></span><span>관리 <b>'+k.manage+'</b></span><span>복귀 <b>'+k.ret+'</b></span></div>';
     /* 손글씨 메모는 그 메모가 가리키는 단락 옆 여백에 붙임 */
