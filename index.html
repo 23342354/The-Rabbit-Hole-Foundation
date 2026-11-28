@@ -708,7 +708,7 @@ img{max-width:100%}
     <div class="desk">
       <nav class="tabs" role="tablist" aria-label="기록고 메뉴">
         <button class="tab" role="tab" id="tab-board" aria-controls="view-board" data-view="board" style="--z:6"><span class="idx">01</span><b>수사보드</b></button>
-        <button class="tab" role="tab" id="tab-records" aria-controls="view-records" data-view="records" style="--z:5"><span class="idx">02</span><b>인수 기록 <span class="n">6</span></b></button>
+        <button class="tab" role="tab" id="tab-records" aria-controls="view-records" data-view="records" style="--z:5"><span class="idx">02</span><b>인수 기록 <span class="n">7</span></b></button>
         <button class="tab" role="tab" id="tab-org" aria-controls="view-org" data-view="org" style="--z:4"><span class="idx">03</span><b>서명 계통</b></button>
         <button class="tab" role="tab" id="tab-personnel" aria-controls="view-personnel" data-view="personnel" style="--z:3"><span class="idx">04</span><b>인원 분류</b></button>
         <button class="tab" role="tab" id="tab-precept" aria-controls="view-precept" data-view="precept" style="--z:2"><span class="idx">05</span><b>창립 준칙</b></button>
@@ -1218,6 +1218,16 @@ img{max-width:100%}
      ],
      hand:'등록 예정 정보 세 번째 줄,<br>누가 적었는지 확인할 것.'},
 
+    {id:'rh-0316',key:'rh0316',no:'RH-0316',title:'벨웨더 로지',year:'—',dept:'연구국 · 현장대응국',manage:'TRANSFER PENDING',ret:'복귀 완료 · 2명',live:false,signer:'기록·협약국장 '+'■■',
+     noBoard:true,
+     body:[
+      ["합동 인계 작업 현장 관찰 기록 — 초안","<p class=\"fine-print\">대상: RH-0316 · 벨웨더 로지<br>작성: 연구국 C계급 오즈 누벨</p><div class=\"log script\"><p><b>14:12</b><span>진입 2명. 현관 개방 상태로 쐐기 고정 확인.</span></p><p><b>—</b><span>관리인실 진입. 회수 대상 식별. 성명란 전체 공란, 사전 배부 사진과 불일치. 수정하지 않음. 차이 촬영 후 봉인.</span></p><p><b>—</b><span>맞은편 방 식탁에 2인분 식기 확인. 수칙 3항에 따라 회수 중단, 퇴실 준비.</span></p><p><b>—</b><span>현관 이상 발생. 쐐기 이탈, 현관문 닫힘. 개방 시 두 직원의 관측 내용 불일치. 연구원은 외부(차량, 자갈길)를 관측함. 요원이 관측한 내부 공간은 본인 진술로 대체함.</span></p><p><b>—</b><span>지침서 5항 문구 일시 불일치. 사본 2부 촬영 첨부.</span></p><p><b>—</b><span>요원이 출입구를 확보하고 연구원이 경로를 확인하여 함께 퇴실.</span></p><p><b>—</b><span>퇴실 2명. 현관 밖에서 동행자 직접 확인.</span></p></div><p><b>비고:</b> 관측이 불일치하는 공간에서, 1인이 출입구를 확보하고 1인이 경로를 확인하는 방식의 퇴실이 유효했음. 재현 가능성 검증 필요.</p>"],
+      ["회수 후속 기록 · 회수 경과","<p class=\"fine-print\">관리 상태: 보관 중 · 기록·협약국 이관 대기</p><p>퇴실명부 원본 1권을 봉인 상태로 반출함. 사전 배부 사진과의 차이(성명란 전체 공란)를 기록함. 그 밖의 비품은 이동하지 않음.</p>"],
+      ["관측 기록","<p>반출 사흘 뒤, 정기 봉인 점검 중 명부 마지막 기재 줄 아래에서 새로운 줄 하나가 확인됨. 날짜는 합동 인계 작업 당일. 필체는 이전 관리인의 것과 일치함. 성명란은 공란. 퇴실 인원란에 숫자 1이 기재됨. 봉인선은 훼손되지 않음.</p><p>당일 진입 인원은 2명이며, 현관 방문표의 기재도 2로 확인됨.</p>"],
+      ["관리 조건","<p>명부의 기재 내용으로 인원 확인을 대신하지 않는다(출입 및 퇴실 수칙 5항). 당일 퇴실 인원은 동행자 직접 확인 기록을 따른다. 기록상 퇴실 인원은 2명이다.</p><p>명부의 해당 줄은 수정하지 않는다. 빈칸을 채우지 않는다. 숫자를 고치지 않는다.</p>"],
+      ["복귀 현황","<p>참여 직원 2명은 변칙 노출 의심으로 E계급 임시 분류됨. 검역 및 관찰 기간을 거쳐 복귀 심사를 통과했고, 원래의 C계급으로 복귀함. 임시 분류 기간의 급여와 근속은 모두 보존됨.</p>"]
+     ]},
+
     {id:'d-7741',key:'d7741',no:'D-7741',title:'복무 완료',year:'2019',dept:'D계급 관리 부서',manage:'CONTRACT ENDED',ret:'해당 규정 없음',live:false,signer:'D계급 사업 책임자 '+'■■',ghost:true,
      c:'6 / 9',r:'10 / 14',rot:'2.5deg',
      body:[
@@ -1283,6 +1293,7 @@ img{max-width:100%}
     board.appendChild(el); byId[id] = el; return el;
   }
   CASES.forEach(function(k){
+    if (k.noBoard) return;
     var inner = '<button class="paper case" type="button" data-open="'+k.id+'">'+
       '<span class="photo" aria-hidden="true">'+PH[k.key]+'</span>'+
       '<span class="txt"><span class="no"><b>'+k.no+'</b><span class="cls">'+k.manage+'</span></span>'+
@@ -1475,7 +1486,7 @@ img{max-width:100%}
     h += '<div class="meta"><span>인수 <b>'+k.year+'</b></span><span>담당 <b>'+k.dept+'</b></span><span>관리 <b>'+k.manage+'</b></span><span>복귀 <b>'+k.ret+'</b></span></div>';
     /* 손글씨 메모는 그 메모가 가리키는 단락 옆 여백에 붙임 */
     var at = (k.key in HAND_AT) ? HAND_AT[k.key] : k.body.length - 1;
-    k.body.forEach(function(s, i){ h += '<h3>'+s[0]+'</h3>' + (i === at ? '<p class="hand">'+k.hand+'</p>' : '') + s[1]; });
+    k.body.forEach(function(s, i){ h += '<h3>'+s[0]+'</h3>' + (i === at && k.hand ? '<p class="hand">'+k.hand+'</p>' : '') + s[1]; });
     h += '<div class="sign"><span>인수 승인</span><span class="line">'+k.signer+'</span><span>인계 확인</span><span class="line">&nbsp;</span></div>';
     h += '<div class="foot"><span>본 서류는 중앙 기록고 밖으로 반출할 수 없습니다</span><span>'+k.no+' · 1/1</span></div>';
     doc.innerHTML = h;
