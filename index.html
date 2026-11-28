@@ -148,8 +148,8 @@ b,strong{font-weight:600} /* 굵기는 400·600 두 가지만 */
 /* ── 수사보드 (고정 캔버스를 패널에 맞춰 축소) ── */
 .view-board{overflow:hidden}
 .stage{position:relative;width:100%}
-.board{position:absolute;left:0;top:0;width:1490px;height:1004px;transform-origin:0 0;
-  display:grid;grid-template-columns:repeat(15,minmax(0,1fr));grid-template-rows:repeat(13,64px);gap:10px;padding:26px}
+.board{position:absolute;left:0;top:0;width:1780px;height:1004px;transform-origin:0 0;
+  display:grid;grid-template-columns:repeat(18,minmax(0,1fr));grid-template-rows:repeat(13,64px);gap:10px;padding:26px}
 .board::before{content:"";position:absolute;pointer-events:none;left:-4%;top:38%;width:30%;height:34%;transform:rotate(-8deg);background:var(--speck-dark),var(--paper)}
 .board-label{position:absolute;top:0;left:22px;z-index:6;background:var(--paper);color:var(--ink);padding:2px 10px;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.2em}
 .count{position:absolute;right:0;bottom:0;z-index:6;background:var(--paper);color:var(--ink);padding:3px 12px;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.1em}
@@ -162,7 +162,7 @@ b,strong{font-weight:600} /* 굵기는 400·600 두 가지만 */
   fill:var(--paper);stroke:var(--cord);stroke-width:7px;stroke-linejoin:round;paint-order:stroke;opacity:0;transition:opacity .2s}
 .board.focus .strings text.rel.on{opacity:1}
 
-.item{position:relative;z-index:4;align-self:start;grid-column:var(--c);grid-row:var(--r);transform:rotate(var(--rot,0deg));transition:transform .25s ease}
+.item{position:relative;z-index:4;align-self:start;grid-column:var(--c);grid-row:var(--r);transform:translate(var(--dx,0px),var(--dy,0px)) rotate(var(--rot,0deg));transition:transform .25s ease}
 .pin{position:absolute;left:50%;top:16px;width:10px;height:10px;margin-left:-5px;border-radius:50%;z-index:7;background:var(--ink);box-shadow:0 0 0 2px var(--paper)}
 .paper{background:var(--paper);color:var(--ink);box-shadow:0 0 0 2px var(--ink),7px 9px 0 var(--shadow-flat);position:relative}
 .paper::after{content:"";position:absolute;inset:0;background-image:var(--speck-dark);opacity:.45;pointer-events:none}
@@ -223,6 +223,17 @@ b,strong{font-weight:600} /* 굵기는 400·600 두 가지만 */
 .doc .rec-id{margin:var(--sp-5) 0 0;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.14em;color:var(--ink-soft)}
 .doc .fine-print{font-size:var(--fs-sm);color:var(--ink-soft)}
 .doc .log s{opacity:.6}
+.logbook{padding:10px 12px 12px;color:var(--ink);font-size:var(--fs-xs);overflow:hidden;min-width:0}
+.logbook .hd{display:flex;justify-content:space-between;font-family:var(--f-display);font-weight:600;font-size:var(--fs-sm);border-bottom:2px solid var(--ink);padding-bottom:3px;margin-bottom:4px}
+.logbook .hd span:last-child{font-family:var(--f-mono);font-weight:400;font-size:var(--fs-xs);letter-spacing:.12em;border:1.5px solid var(--ink);padding:0 4px}
+.logbook table{width:100%;max-width:100%;min-width:0;font-size:inherit;border-collapse:collapse;font-family:var(--f-mono);table-layout:fixed}
+.logbook th{font-weight:600;text-align:left;border-bottom:1px solid var(--ink);padding:2px 4px}
+.logbook td{border-bottom:1px solid var(--line-paper,rgba(0,0,0,.22));padding:5px 4px;height:22px;vertical-align:middle}
+.logbook .n{width:3.2em;text-align:center}
+.logbook td i{display:block;height:5px;background:var(--ink-soft);opacity:.55;width:80%}
+.logbook td.n i{width:50%;margin:0 auto}
+.logbook tr.new td{font-family:var(--f-hand);font-size:var(--fs-xl);line-height:1;color:var(--ink)}
+.logbook tr.new td i.ink{opacity:.9;background:var(--ink);height:3px;width:70%}
 .mapbit{padding:6px}
 .mapbit svg{display:block;width:100%;height:auto}
 .mapbit .cap{font-family:var(--f-hand);font-size:var(--fs-lg);color:var(--red);line-height:1;padding:4px 2px 0}
@@ -560,7 +571,7 @@ dialog[open]{animation:slidein .35s cubic-bezier(.2,.8,.2,1)}
   .view-board{overflow:auto}
   .stage{height:auto!important}
   .board{position:relative;width:auto;height:auto;transform:none!important;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto;padding:30px 14px 40px;gap:22px 14px;overflow:hidden}
-  .item{grid-column:span 3;grid-row:auto}
+  .item{grid-column:span 3;grid-row:auto;--dx:0px!important;--dy:0px!important}
   .item.wide-sm{grid-column:span 6}
   .item.small-sm{grid-column:span 2}
   .item.deco{display:none}
@@ -1118,6 +1129,7 @@ img{max-width:100%}
 (function(){
   /* ── 사진(흑백 일러스트) ── */
   var PH = {
+    rh0316:'<svg viewBox="0 0 160 120"><rect width="160" height="120" fill="#1a1a1a"/><path d="M14 40 L80 12 L146 40 Z" fill="#3a3a38"/><rect x="22" y="40" width="116" height="58" fill="#d4d1ca"/><g fill="#9a978f"><rect x="32" y="50" width="18" height="16"/><rect x="110" y="50" width="18" height="16"/></g><rect x="64" y="52" width="32" height="46" fill="#0d0d0d"/><path d="M64 52 L82 56 L82 98 L64 98 Z" fill="#6d6a63"/><rect x="82" y="56" width="14" height="42" fill="#e2dfd8" opacity=".85"/><path d="M80 98 L92 98 L80 92 Z" fill="#f3f2ee"/><path d="M58 120 L72 98 L88 98 L102 120 Z" fill="#5a5852"/><g fill="#b8b5ad"><circle cx="70" cy="108" r="1.3"/><circle cx="84" cy="104" r="1.1"/><circle cx="92" cy="114" r="1.4"/><circle cx="78" cy="116" r="1.2"/><circle cx="88" cy="109" r="1"/></g><text x="80" y="34" text-anchor="middle" font-family="monospace" font-size="7" fill="#d4d1ca">BELLWETHER</text></svg>',
     rh4330:'<svg viewBox="0 0 160 120"><rect width="160" height="120" fill="#1c1c1c"/><g fill="#3a3a38"><path d="M8 70 L22 50 L36 70 Z"/><path d="M30 70 L46 44 L62 70 Z"/><path d="M58 70 L70 54 L82 70 Z"/><path d="M84 70 L102 42 L120 70 Z"/><path d="M116 70 L132 52 L148 70 Z"/></g><g fill="#e2dfd8"><rect x="44" y="58" width="4" height="5"/><rect x="100" y="56" width="4" height="5"/><rect x="130" y="62" width="3" height="4"/></g><rect y="68" width="160" height="32" fill="#d9d6ce"/><g fill="#9a978f"><rect y="76" width="160" height="2"/><rect y="86" width="160" height="2"/><rect x="20" y="68" width="2" height="32"/><rect x="128" y="68" width="2" height="32"/></g><path d="M64 100 L64 82 Q78 66 92 82 L92 100 Z" fill="#0d0d0d"/><rect y="100" width="160" height="20" fill="#2a2a28"/><rect x="113" y="86" width="3" height="28" fill="#e2dfd8"/><rect x="100" y="80" width="30" height="12" fill="#e2dfd8"/><text x="115" y="89" text-anchor="middle" font-family="monospace" font-size="7" fill="#111">OPEN</text></svg>',
     rh0047:'<svg viewBox="0 0 160 120"><rect width="160" height="120" fill="#202020"/><rect y="72" width="160" height="48" fill="#3c3c3a"/><g fill="#e2dfd8"><ellipse cx="44" cy="62" rx="9" ry="6"/><ellipse cx="66" cy="58" rx="8" ry="5"/><ellipse cx="96" cy="60" rx="9" ry="6"/><ellipse cx="118" cy="56" rx="7" ry="5"/><ellipse cx="80" cy="66" rx="10" ry="7"/></g><g fill="#0d0d0d"><circle cx="36" cy="60" r="3"/><circle cx="59" cy="56" r="3"/><circle cx="104" cy="58" r="3"/><circle cx="125" cy="54" r="2.5"/><circle cx="80" cy="64" r="3.4"/><circle cx="77.5" cy="63" r=".9" fill="#e2dfd8"/><circle cx="82.5" cy="63" r=".9" fill="#e2dfd8"/></g><g fill="#d9d6ce"><rect x="22" y="56" width="6" height="52"/><rect x="132" y="56" width="6" height="52"/><rect x="28" y="66" width="104" height="4"/><rect x="28" y="78" width="104" height="4"/><rect x="28" y="90" width="104" height="4"/><path d="M28 94 L132 66 L132 70 L28 98 Z"/></g></svg>',
     rh0213:'<svg viewBox="0 0 160 120"><rect width="160" height="120" fill="#161616"/><rect y="84" width="160" height="36" fill="#3c3c3a"/><rect y="84" width="160" height="3" fill="#e2dfd8"/><rect x="0" y="34" width="70" height="46" fill="#2c2c2b"/><g fill="#d9d6ce" fill-opacity=".85"><rect x="6" y="42" width="16" height="16"/><rect x="27" y="42" width="16" height="16"/><rect x="48" y="42" width="16" height="16"/></g><circle cx="116" cy="34" r="17" fill="#e2dfd8"/><g stroke="#0d0d0d" stroke-width="2.4" stroke-linecap="round"><line x1="116" y1="34" x2="116" y2="20"/><line x1="116" y1="34" x2="111" y2="45"/></g><rect x="114" y="51" width="4" height="33" fill="#8f8d87"/><rect x="92" y="62" width="48" height="12" fill="#e2dfd8"/><text x="116" y="71" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#111">18:52</text></svg>',
@@ -1158,7 +1170,7 @@ img{max-width:100%}
 
   var CASES = [
     {id:'rh-0047',key:'rh0047',no:'RH-0047',title:'북쪽 문',year:'2012',dept:'기록·협약국',manage:'COVENANT HELD',ret:'진행 중 · 3명',live:true,signer:'수탁이사 '+'■■',
-     c:'1 / 4',r:'1 / 4',rot:'-2.5deg',
+     c:'1 / 4',r:'1 / 4',rot:'-3deg',
      body:[
       ["인수 경위","<p>노스요크셔 " + R("■■ 계곡") + "의 농가는 2011년에 매각되었다. 매매 계약서에는 별도의 조건이 없었다. 그러나 교구 회의록에는 1923년 전 소유 가문과 교구가 맺은 구두 합의가 남아 있었다. 매년 9월 29일 밤, 북쪽 목초지의 문을 열어 둔다는 내용이었다.</p><p>새 소유주는 2012년 가을에 그 문을 잠갔다. 기록·협약국이 합의를 적어 둔 대목을 확인한 뒤, 재단은 토지와 관리 의무를 함께 인수했다. 소유주의 이름은 바뀌었으나, 문을 열어야 하는 날짜는 그대로 남아 있었다.</p>"],
       ["관리 조건","<p>매년 9월 29일 일몰부터 다음 날 일출까지 북쪽 문을 개방한다. 문 앞 구역에는 진입하지 않는다. 개방 작업은 직원 두 명이 수행하며, 일출 뒤 서로의 이름을 불러 귀환을 확인한다. 관리비는 재단 기금에서 지출한다.</p>"],
@@ -1168,7 +1180,7 @@ img{max-width:100%}
      hand:"마을 노인들은 그 날짜를 기억하고 있었다.<br>우리는 문이 잠긴 뒤에야 물었다."},
 
     {id:'rh-0213',key:'rh0213',no:'RH-0213',title:'18시 52분 열차',year:'1996',dept:'의무·복귀국',manage:'CLOSED',ret:'진행 중 · 4명',live:true,signer:'사무총장 '+'■■',
-     c:'9 / 12',r:'1 / 4',rot:'2deg',
+     c:'4 / 7',r:'2 / 5',rot:'2.5deg',
      body:[
       ["인수 경위","<p>1987년 11월 3일 18시 52분에 출발한 미들랜즈 지역선 열차가 폐쇄된 " + R("■■ 역") + "에 정차했다. 승객 열한 명은 41분의 연착으로 기억한다. 그들이 집에 돌아왔을 때의 연도는 1996년이었다. 정부 연락 조직을 통해 사건이 재단에 인계되었다.</p>"],
       ["관측 기록","<p>객차 안의 시계에는 41분이 지나 있었다. 승객들의 손톱과 머리카락에도 같은 시간만큼의 변화가 남았다. 가족들은 이미 사망 신고와 유산 정리를 마친 뒤였다. 돌아온 사람들의 짧은 지연과, 그들을 기다린 사람들의 아홉 해를 같은 날짜 아래 기록해야 했다.</p><div class=\"log\"><p>“차장이 잠시 정차한다고 했어요. 창밖이 너무 조용해서 다들 신문만 봤죠.”</p><p>“내려서 보니 역 시계는 맞았어요. 날짜만 틀렸고요.”</p></div>"],
@@ -1178,7 +1190,7 @@ img{max-width:100%}
      hand:"두 명의 기록은 감사실로 넘어갔다.<br>나는 그들이 아직 잠시 정차 중이라고 믿는다."},
 
     {id:'rh-0001',key:'rh0001',no:'RH-0001',title:'돌아올 길',year:'1889',dept:'수탁이사회',manage:'HELD SINCE 1889',ret:'미귀환 14명',live:true,signer:'창립 이사 7인',
-     c:'5 / 9',r:'4 / 8',rot:'-1deg',hub:true,
+     c:'8 / 12',r:'5 / 9',rot:'-1deg',hub:true,
      body:[
       ["인수 경위","<p>재단의 설립으로 이어진 최초의 인수 기록이다. 잉글랜드 중부의 한 사유지 정원에서 굴이 확인되었다. 깊이는 측정할 때마다 달랐다. 1889년, 첫 조사대 아홉 명이 하강했고 세 명이 귀환했다. 돌아온 세 사람은 모두 허리에 붉은 끈을 묶고 있었다.</p><p>그 사유지가 현재의 중앙관리원이다. 창립 준칙 “돌아올 길을 남겨둘 것”은 이날의 귀환 보고에서 비롯되었다. 돌아온 세 사람과 돌아오지 못한 여섯 사람의 기록은 같은 문서에 남아 있다.</p>"],
       ["관리 조건","<p>굴에 진입하는 모든 인원은 붉은 끈을 맨다. 끈의 반대편은 출입을 승인한 사람이 직접 잡는다. 승인자의 이름을 남기는 관습은 이 절차에서 시작되었다. 진입자와 연결된 끈은 어떤 경우에도 자르지 않는다.</p><p>재단은 같은 타래에서 잘라 낸 끈으로 사건 기록을 묶어 보관한다. 이 보드에 걸린 끈도 같은 타래에서 나왔다. 묶인 기록은 서로를 놓치지 않는다.</p>"],
@@ -1187,7 +1199,7 @@ img{max-width:100%}
      hand:"끈이 한 가닥 늘었다.<br>그것을 묶은 사람의 서명이 없다."},
 
     {id:'rh-0389',key:'rh0389',no:'RH-0389',title:'기증 서고 C열',year:'2004',dept:'기록·협약국',manage:'RESTRICTED',ret:'E계급 2명',live:true,signer:'기록·협약국장 '+'■■',
-     c:'1 / 4',r:'6 / 10',rot:'1.5deg',
+     c:'1 / 4',r:'6 / 9',rot:'1.5deg',
      body:[
       ["인수 경위","<p>2004년 세상을 떠난 서머싯의 교구 목사 " + R("■■") + "는 1840년부터 1910년까지의 교구 기록을 유언으로 재단에 기증했다. 장서의 소유권과 보관 책임은 명시되어 있었다. 그 기록을 어떻게 읽어야 하는지는 남기지 않았다.</p>"],
       ["관측 기록","<p>색인 카드는 C열 1번부터 40번 선반까지를 가리킨다. 인수한 기록고에는 C열이 존재하지 않는다.</p><p>1871년 매장 기록부를 소리 내어 읽은 연구원 두 명의 이름이 다음 날 기록부의 빈칸에서 발견되었다. 각각 본인의 필체였다. 두 사람은 E계급으로 임시 분류되었다.</p><div class=\"log\"><p>목사의 일기, 1998년 3월: “C열은 내가 정리하지 않은 것들이다. 정리하지 않는 것도 관리다.”</p></div>"],
@@ -1197,7 +1209,7 @@ img{max-width:100%}
      hand:"기록부의 빈칸이 줄어든다.<br>누가 이 명부를 넘기고 있나."},
 
     {id:'rh-0688',key:'rh0688',no:'RH-0688',title:'동화집 제7판',year:'2023',dept:'현장대응국',manage:'RECOVERY ONGOING',ret:'심사 중 · 2명',live:true,signer:'현장대응국장 '+'■■',
-     c:'10 / 13',r:'7 / 10',rot:'-2deg',
+     c:'12 / 15',r:'9 / 12',rot:'-2.5deg',
      body:[
       ["인수 경위","<p>1931년 런던에서 출간된 동화집이다. 제7판에만 「정원 담장의 낮은 문」이라는 이야기가 실려 있다. 제1판부터 제6판, 제8판 이후의 판본에는 해당 이야기가 없다. 2023년 콘월의 한 초등학교 도서관에 기증된 책에서 처음 확인되었다.</p>"],
       ["관측 기록","<p>이 이야기를 읽은 아이들은 집 정원 담장에서 작은 문을 보았다고 진술한다. 같은 자리에서 어른들은 문을 확인하지 못한다.</p><p>콘월 " + R("■■ 마을") + "의 한 가문은 이 책이 나오기 전부터 해당 이야기를 전해 오고 있었다. 그 집 할머니가 알려 준 규칙은 간단했다. 문을 보면 등을 돌리고, 자신의 이름을 세 번 말할 것. 현장 담당자는 표준 절차에 앞서 이 규칙을 적용했다.</p><div class=\"log\"><p>전승은 불완전한 증언으로 취급한다. 이야기와 현상이 닮았다는 이유만으로 원인을 단정하지 않는다. 다만 해당 규칙의 효과는 현재까지 확인되고 있다.</p></div>"],
@@ -1219,7 +1231,7 @@ img{max-width:100%}
      hand:'등록 예정 정보 세 번째 줄,<br>누가 적었는지 확인할 것.'},
 
     {id:'rh-0316',key:'rh0316',no:'RH-0316',title:'벨웨더 로지',year:'—',dept:'연구국 · 현장대응국',manage:'TRANSFER PENDING',ret:'복귀 완료 · 2명',live:false,signer:'기록·협약국장 '+'■■',
-     noBoard:true,
+     c:'16 / 19',r:'2 / 5',rot:'-2deg',
      body:[
       ["합동 인계 작업 현장 관찰 기록 — 초안","<p class=\"fine-print\">대상: RH-0316 · 벨웨더 로지<br>작성: 연구국 C계급 오즈 누벨</p><div class=\"log script\"><p><b>14:12</b><span>진입 2명. 현관 개방 상태로 쐐기 고정 확인.</span></p><p><b>—</b><span>관리인실 진입. 회수 대상 식별. 성명란 전체 공란, 사전 배부 사진과 불일치. 수정하지 않음. 차이 촬영 후 봉인.</span></p><p><b>—</b><span>맞은편 방 식탁에 2인분 식기 확인. 수칙 3항에 따라 회수 중단, 퇴실 준비.</span></p><p><b>—</b><span>현관 이상 발생. 쐐기 이탈, 현관문 닫힘. 개방 시 두 직원의 관측 내용 불일치. 연구원은 외부(차량, 자갈길)를 관측함. 요원이 관측한 내부 공간은 본인 진술로 대체함.</span></p><p><b>—</b><span>지침서 5항 문구 일시 불일치. 사본 2부 촬영 첨부.</span></p><p><b>—</b><span>요원이 출입구를 확보하고 연구원이 경로를 확인하여 함께 퇴실.</span></p><p><b>—</b><span>퇴실 2명. 현관 밖에서 동행자 직접 확인.</span></p></div><p><b>비고:</b> 관측이 불일치하는 공간에서, 1인이 출입구를 확보하고 1인이 경로를 확인하는 방식의 퇴실이 유효했음. 재현 가능성 검증 필요.</p>"],
       ["회수 후속 기록 · 회수 경과","<p class=\"fine-print\">관리 상태: 보관 중 · 기록·협약국 이관 대기</p><p>퇴실명부 원본 1권을 봉인 상태로 반출함. 사전 배부 사진과의 차이(성명란 전체 공란)를 기록함. 그 밖의 비품은 이동하지 않음.</p>"],
@@ -1229,7 +1241,7 @@ img{max-width:100%}
      ]},
 
     {id:'d-7741',key:'d7741',no:'D-7741',title:'복무 완료',year:'2019',dept:'D계급 관리 부서',manage:'CONTRACT ENDED',ret:'해당 규정 없음',live:false,signer:'D계급 사업 책임자 '+'■■',ghost:true,
-     c:'6 / 9',r:'10 / 14',rot:'2.5deg',
+     c:'7 / 10',r:'10 / 14',rot:'3deg',
      body:[
       ["열람 범위","<p>일반 색인에 등재되지 않은 문서다. 계약 관리 부서와 수탁이사회가 지정한 인원에 한해 열람을 허가한다. 열람자의 세션과 접근 경로는 아래 서명란에 남는다.</p>"],
       ["계약 개요","<p>2019년, " + R("HMP ■■") + "에 수감 중이던 무기수를 비밀 인계 사업으로 인수했다. 삼십 일간 지정 업무에 성실히 협조하면 석방과 사회 복귀에 필요한 조치를 제공한다는 조건이 제시되었다. 본인은 해당 조건을 수락했다.</p>"],
@@ -1242,17 +1254,19 @@ img{max-width:100%}
   ];
 
   var SCRAPS = [
-    {id:'poster',c:'13 / 16',r:'6 / 9',rot:'-2.5deg',sm:'',html:'<div class="paper poster"><span class="pk">공개 구인</span><h3>모리쉬 다운타운 입점 공개 구인</h3><p>평일 10:00 – 16:00<br>북쪽 언덕 오솔길 좌측 팻말</p><div class="tabs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>'},
-    {id:'rec',c:'13 / 15',r:'10 / 12',rot:'3deg',sm:'small-sm',html:'<div class="paper ticket">REC · 코츠월드 조사소<span class="big">589316</span>이후 녹음 내용 전무<div class="bc"></div></div>'},
-    {id:'clip',c:'4 / 7',r:'1 / 3',rot:'1.5deg',sm:'wide-sm',html:'<div class="paper clip"><div class="mast"><span>미들랜즈 쿠리어</span><span>1996.11.04</span></div><h3>9년 전 사라진 열차 승객들 귀가 “41분 늦었을 뿐”</h3><p>철도 당국은 해당 구간이 1979년부터 폐쇄 상태였다고 밝혔다.</p><span class="bar"></span><span class="bar" style="width:70%"></span></div>'},
-    {id:'note',c:'11 / 13',r:'5 / 7',rot:'4deg',sm:'small-sm',html:'<div class="paper sticky">끈 자르지 말 것!!<small>— 돌아올 길을 남겨둘 것</small></div>'},
-    {id:'ticket',c:'4 / 6',r:'10 / 12',rot:'-5deg',sm:'small-sm',html:'<div class="paper ticket">SINGLE · 2등석<span class="big">18:52</span>1987.11.03<br>■■ 경유<div class="bc"></div></div>'},
-    {id:'map',c:'10 / 13',r:'11 / 13',rot:'-1.5deg',sm:'',html:'<div class="paper mapbit"><svg viewBox="0 0 200 110"><rect width="200" height="110" fill="#e6e4de"/><g stroke="#6d6a63" stroke-width="1" fill="none"><path d="M0 30 H200 M0 74 H200 M40 0 V110 M118 0 V110 M170 0 V110"/><path d="M0 100 C 60 80, 120 110, 200 90" stroke-width="3" stroke="#9a978f"/></g><g fill="#a9a59c"><rect x="48" y="38" width="62" height="28"/><rect x="126" y="38" width="36" height="28"/></g><text x="58" y="56" font-family="monospace" font-size="8" fill="#222">본관</text><g fill="none" stroke="#b3141a" stroke-width="2"><circle cx="144" cy="16" r="11"/><path d="M144 28 L 144 38" stroke-dasharray="3 3"/></g><circle cx="144" cy="16" r="4" fill="#0d0d0d"/></svg><div class="cap">북쪽 정원. 굴은 여기</div></div>'},
-    {id:'tag',c:'4 / 6',r:'13 / 14',rot:'0deg',sm:'small-sm',html:'<div class="paper tag"><span class="nb">HANDOVER ·</span> <span class="nb">FILE 1889</span></div>'},
-    {id:'redact',c:'3 / 6',r:'3 / 7',rot:'-6deg',sm:'deco',html:'<div class="paper scrap"><div class="bars"><i></i><i style="width:84%"></i><i style="width:93%"></i></div>'+scribble(11,200,40,3)+'<div class="ink-ph"><svg viewBox="0 0 200 120"><path d="'+blob(5,120,70,48)+'" fill="#f3f2ee"/><path d="'+blob(8,70,40,22,7)+'" fill="#f3f2ee"/><path d="'+blob(3,118,74,26,7)+'" fill="#0d0d0d"/></svg></div></div>'},
-    {id:'sig',c:'7 / 10',r:'1 / 4',rot:'5deg',sm:'deco',html:'<div class="paper scrap" style="padding-top:28px">'+scribble(21,220,26,1,2.2)+'<svg viewBox="0 0 220 90" style="margin-top:6px"><ellipse cx="96" cy="44" rx="70" ry="34" fill="none" stroke="#0d0d0d" stroke-width="2" transform="rotate(-6 96 44)"/></svg><div style="margin-top:-86px">'+scribble(33,220,80,4)+'</div></div>'},
-    {id:'blob',c:'1 / 4',r:'10 / 14',rot:'-3deg',sm:'deco',html:'<div class="paper scrap" style="padding:10px 10px 26px"><div class="ink-ph" style="margin:0;border:0;outline:0"><svg viewBox="0 0 200 150"><path d="'+blob(14,70,60,46)+'" fill="#f3f2ee"/><path d="'+blob(19,150,110,40)+'" fill="#f3f2ee"/><path d="'+blob(27,75,66,20,6)+'" fill="#0d0d0d"/><path d="M110 150 C 112 108, 168 108, 170 150 Z" fill="#0d0d0d"/><circle cx="140" cy="100" r="14" fill="#0d0d0d"/></svg></div></div>'},
-    {id:'memo2',c:'11 / 13',r:'3 / 5',rot:'-4deg',sm:'deco',html:'<div class="paper scrap">'+scribble(41,160,22,1,2)+'<div style="height:6px"></div>'+scribble(47,160,60,5,1.1)+'</div>'}
+    {id:'logbook',c:'16 / 19',r:'6 / 9',rot:'3deg',sm:'',html:'<div class="paper logbook"><div class="hd"><span>퇴실명부 · 원본</span><span>봉인</span></div><table><thead><tr><th>날짜</th><th>성명</th><th class="n">퇴실</th></tr></thead><tbody><tr><td><i></i></td><td><i></i></td><td class="n"><i></i></td></tr><tr><td><i></i></td><td><i style="width:60%"></i></td><td class="n"><i></i></td></tr><tr><td><i></i></td><td><i style="width:70%"></i></td><td class="n"><i></i></td></tr><tr class="new"><td><i class="ink"></i></td><td></td><td class="n">1</td></tr></tbody></table></div>'},
+    {id:'visit',c:'17 / 19',r:'11 / 13',rot:'-4deg',sm:'small-sm',html:'<div class="paper ticket">현관 방문표 · RH-0316<span class="big">2</span>진입 인원 · 14:12<div class="bc"></div></div>'},
+    {id:'poster',c:'12 / 15',r:'5 / 8',rot:'-3deg',sm:'',html:'<div class="paper poster"><span class="pk">공개 구인</span><h3>모리쉬 다운타운 입점 공개 구인</h3><p>평일 10:00 – 16:00<br>북쪽 언덕 오솔길 좌측 팻말</p><div class="tabs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>'},
+    {id:'rec',c:'15 / 17',r:'10 / 12',rot:'4deg',sm:'small-sm',html:'<div class="paper ticket">REC · 코츠월드 조사소<span class="big">589316</span>이후 녹음 내용 전무<div class="bc"></div></div>'},
+    {id:'clip',c:'8 / 12',r:'1 / 3',rot:'2deg',sm:'wide-sm',html:'<div class="paper clip"><div class="mast"><span>미들랜즈 쿠리어</span><span>1996.11.04</span></div><h3>9년 전 사라진 열차 승객들 귀가 “41분 늦었을 뿐”</h3><p>철도 당국은 해당 구간이 1979년부터 폐쇄 상태였다고 밝혔다.</p><span class="bar"></span><span class="bar" style="width:70%"></span></div>'},
+    {id:'note',c:'6 / 8',r:'10 / 12',rot:'5deg',sm:'small-sm',html:'<div class="paper sticky">끈 자르지 말 것!!<small>— 돌아올 길을 남겨둘 것</small></div>'},
+    {id:'ticket',c:'5 / 7',r:'7 / 9',rot:'-6deg',sm:'small-sm',html:'<div class="paper ticket">SINGLE · 2등석<span class="big">18:52</span>1987.11.03<br>■■ 경유<div class="bc"></div></div>'},
+    {id:'map',c:'1 / 4',r:'10 / 12',rot:'-2deg',sm:'',html:'<div class="paper mapbit"><svg viewBox="0 0 200 110"><rect width="200" height="110" fill="#e6e4de"/><g stroke="#6d6a63" stroke-width="1" fill="none"><path d="M0 30 H200 M0 74 H200 M40 0 V110 M118 0 V110 M170 0 V110"/><path d="M0 100 C 60 80, 120 110, 200 90" stroke-width="3" stroke="#9a978f"/></g><g fill="#a9a59c"><rect x="48" y="38" width="62" height="28"/><rect x="126" y="38" width="36" height="28"/></g><text x="58" y="56" font-family="monospace" font-size="8" fill="#222">본관</text><g fill="none" stroke="#b3141a" stroke-width="2"><circle cx="144" cy="16" r="11"/><path d="M144 28 L 144 38" stroke-dasharray="3 3"/></g><circle cx="144" cy="16" r="4" fill="#0d0d0d"/></svg><div class="cap">북쪽 정원. 굴은 여기</div></div>'},
+    {id:'tag',c:'4 / 6',r:'13 / 14',rot:'2deg',sm:'small-sm',html:'<div class="paper tag"><span class="nb">HANDOVER ·</span> <span class="nb">FILE 1889</span></div>'},
+    {id:'redact',c:'6 / 9',r:'1 / 4',rot:'-7deg',sm:'deco',html:'<div class="paper scrap"><div class="bars"><i></i><i style="width:84%"></i><i style="width:93%"></i></div>'+scribble(11,200,40,3)+'<div class="ink-ph"><svg viewBox="0 0 200 120"><path d="'+blob(5,120,70,48)+'" fill="#f3f2ee"/><path d="'+blob(8,70,40,22,7)+'" fill="#f3f2ee"/><path d="'+blob(3,118,74,26,7)+'" fill="#0d0d0d"/></svg></div></div>'},
+    {id:'sig',c:'13 / 16',r:'11 / 14',rot:'6deg',sm:'deco',html:'<div class="paper scrap" style="padding-top:28px">'+scribble(21,220,26,1,2.2)+'<svg viewBox="0 0 220 90" style="margin-top:6px"><ellipse cx="96" cy="44" rx="70" ry="34" fill="none" stroke="#0d0d0d" stroke-width="2" transform="rotate(-6 96 44)"/></svg><div style="margin-top:-86px">'+scribble(33,220,80,4)+'</div></div>'},
+    {id:'blob',c:'3 / 6',r:'11 / 14',rot:'-4deg',sm:'deco',html:'<div class="paper scrap" style="padding:10px 10px 26px"><div class="ink-ph" style="margin:0;border:0;outline:0"><svg viewBox="0 0 200 150"><path d="'+blob(14,70,60,46)+'" fill="#f3f2ee"/><path d="'+blob(19,150,110,40)+'" fill="#f3f2ee"/><path d="'+blob(27,75,66,20,6)+'" fill="#0d0d0d"/><path d="M110 150 C 112 108, 168 108, 170 150 Z" fill="#0d0d0d"/><circle cx="140" cy="100" r="14" fill="#0d0d0d"/></svg></div></div>'},
+    {id:'memo2',c:'15 / 17',r:'4 / 6',rot:'-5deg',sm:'deco',html:'<div class="paper scrap">'+scribble(41,160,22,1,2)+'<div style="height:6px"></div>'+scribble(47,160,60,5,1.1)+'</div>'}
   ];
 
   /* 세 번째 값: 1 = 앞쪽 끝을 보드 밖까지, 2 = 뒤쪽 끝을, 3 = 양쪽 모두 연장 */
@@ -1264,7 +1278,8 @@ img{max-width:100%}
     ['rh-0213','rh-0688',1,'시간 왜곡'],['map','rh-0001',1,'북쪽 정원'],['map','rh-0213'],
     ['note','rh-0001',1,'절단 금지'],['d-7741','rh-0213',2],['d-7741','rh-0389'],['ticket','rh-0001'],
     ['redact','rh-0001',3],['sig','rh-0213'],['blob','rh-0389',1],['blob','ticket',2],['memo2','rh-0001',1],
-    ['rh-4330','rh-0001',0,'장기 탐사팀 투입'],['rh-4330','poster',0,'공개 구인 전단'],['rh-4330','rec',0,'녹음기 파괴'],['rh-4330','rh-0688',0,'섭취 금지'],['poster','rh-0213',2]
+    ['rh-4330','rh-0001',0,'장기 탐사팀 투입'],['rh-4330','poster',0,'공개 구인 전단'],['rh-4330','rec',0,'녹음기 파괴'],['rh-4330','rh-0688',0,'섭취 금지'],['poster','rh-0213',2],
+    ['rh-0316','logbook',0,'명부 마지막 줄'],['rh-0316','visit',0,'방문표 2명'],['logbook','rh-0389',0,'빈칸에 생긴 기재'],['rh-0316','rh-0001',0,'동행자 직접 확인'],['visit','rh-4330',2]
   ];
   var APPROVED = LINKS.length - 1; // 승인 기록은 언제나 하나 적다
 
@@ -1303,9 +1318,12 @@ img{max-width:100%}
     addItem(k.id, k.c, k.r, k.rot, inner, k.hub ? 'wide-sm' : '');
   });
   SCRAPS.forEach(function(s){ addItem(s.id, s.c, s.r, s.rot, s.html, s.sm); });
+  /* 칸에서 살짝 비껴 붙인 위치 (px) — 줄 맞춘 느낌을 깨기 위함 */
+  var OFF = {'clip':[-26,6],'redact':[10,-10],'rh-0047':[12,14],'rh-0213':[8,-6],'rh-0389':[-4,26],'ticket':[-18,10],'note':[22,-8],'map':[30,34],'blob':[0,10],'tag':[-10,16],'d-7741':[-6,20],'rh-0688':[-30,12],'rh-4330':[-8,20],'rh-0316':[4,-4],'memo2':[18,14],'poster':[-4,34],'logbook':[0,18],'rec':[20,6],'visit':[4,14],'sig':[10,-4]};
+  Object.keys(OFF).forEach(function(id){ var el = byId[id]; if (!el) return; el.style.setProperty('--dx', OFF[id][0]+'px'); el.style.setProperty('--dy', OFF[id][1]+'px'); });
 
-  /* 고정 캔버스(1490×1004)를 패널에 꽉 맞춰 축소. 0.6배 아래로는 줄이지 않고 그때만 세로 스크롤 */
-  var BW = 1490, BH = 1004, zoom = 1;
+  /* 고정 캔버스(1780×1004)를 패널에 꽉 맞춰 축소. 0.6배 아래로는 줄이지 않고 그때만 세로 스크롤 */
+  var BW = 1780, BH = 1004, zoom = 1;
   function fit(){
     if (narrowMQ.matches){ board.style.transform = ''; stage.style.height = ''; stage.style.width = ''; viewBoard.style.overflowY = ''; viewBoard.style.overflowX = ''; return; }
     var P = 24; /* --sp-5 */
