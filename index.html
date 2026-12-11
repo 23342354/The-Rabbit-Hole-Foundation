@@ -4,6 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>래빗홀 재단</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="description" content="래빗홀 재단 중앙 기록고. 붉은 실로 이어진 인수인계 보드와 사건 기록, 인사 기록을 열람합니다. 모든 기록은 창작물입니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="래빗홀 재단">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="래빗홀 재단 · 중앙 기록고">
+<meta property="og:description" content="래빗홀 재단 중앙 기록고. 붉은 실로 이어진 인수인계 보드와 사건 기록, 인사 기록을 열람합니다. 모든 기록은 창작물입니다.">
+<meta property="og:url" content="https://23342354.github.io/The-Rabbit-Hole-Foundation/">
+<meta property="og:image" content="https://23342354.github.io/The-Rabbit-Hole-Foundation/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="붉은 실로 이어진 래빗홀 재단 인수인계 보드">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="래빗홀 재단 · 중앙 기록고">
+<meta name="twitter:description" content="래빗홀 재단 중앙 기록고. 붉은 실로 이어진 인수인계 보드와 사건 기록, 인사 기록을 열람합니다. 모든 기록은 창작물입니다.">
+<meta name="twitter:image" content="https://23342354.github.io/The-Rabbit-Hole-Foundation/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Coral+Pixels&family=Nanum+Gothic+Coding:wght@400;700&family=Nanum+Pen+Script&display=swap">
@@ -539,6 +558,16 @@ tr.ghost-row td,tr.ghost-row td.name{color:var(--chalk-dim)}
 .pf-head{margin:0 0 var(--sp-3);border:2px solid var(--ink);border-left:12px solid var(--ink);padding:var(--sp-1) var(--sp-3);font-family:var(--f-display);font-weight:400;font-size:var(--fs-sm);line-height:1.6}
 .pf-head b{font-weight:600;font-size:var(--fs-base)}
 .pf-body{margin:0 0 var(--sp-5);padding:0 var(--sp-2);font-size:var(--fs-sm);line-height:1.9;text-indent:1em}
+/* 신체 부속 변칙: 서류에 덧붙인 별지 */
+.pf-anom{margin:0 0 var(--sp-5);border:2px solid var(--ink);background:var(--log-bg)}
+.pf-anom-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--sp-1) var(--sp-3);padding:var(--sp-1) var(--sp-3);background:var(--ink);color:var(--paper);font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.08em}
+.pf-anom-top .no{font-family:"Coral Pixels",var(--f-mono);font-palette:--pix-paper;font-size:var(--fs-base);letter-spacing:.12em}
+.pf-anom dl{margin:0;padding:var(--sp-2) var(--sp-3) var(--sp-3)}
+.pf-anom dl > div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:var(--sp-3);padding:var(--sp-2) 0;border-bottom:1px dashed var(--ink-soft)}
+.pf-anom dl > div:last-child{border-bottom:0}
+.pf-anom dt{margin:0;font-weight:600;font-size:var(--fs-sm)}
+.pf-anom dd{margin:0;font-size:var(--fs-sm);line-height:1.7}
+@media (max-width:640px){.pf-anom dl > div{grid-template-columns:minmax(0,1fr);gap:0}}
 .pf-remark{display:grid;grid-template-columns:20px minmax(0,1fr);gap:var(--sp-2);border:2px solid var(--ink);padding:var(--sp-4)}
 .pf-remark span{font-weight:600}
 .pf-remark p{margin:0;font-size:var(--fs-sm);line-height:1.8}
@@ -1075,9 +1104,23 @@ img{max-width:100%}
 
                 <div class="pf-meta"><span aria-hidden="true">■■</span><span>THE RABBIT HOLE FOUNDATION ■</span></div>
                 <h4 class="pf-head"><b>약력</b> · CAREER</h4>
-                <p class="pf-body">현장 인력 선발 과정을 통해 입사함. 기초 전술·응급처치·회수 절차 교육을 이수한 뒤 현장대응국에 배치됨. 현재 연구국과의 합동 조사 및 회수 업무에 참여하며, 조사 인력의 진입과 철수를 지원함.</p>
+                <p class="pf-body">현장 인력 선발 과정을 통해 입사함. 기초 전술·응급처치·회수 절차 교육을 이수한 뒤 현장대응국에 배치됨. 현재 연구국과의 합동 조사 및 회수 업무에 참여하며, 조사 인력의 진입과 철수를 지원함. 채용 사유란에는 「현장 적합성」 한 줄만 기재되어 있음.</p>
                 <h4 class="pf-head"><b>업무 평가</b> · EVALUATION</h4>
                 <p class="pf-body">압박 상황에서도 언행의 동요가 적고, 위험과 우선순위를 빠르게 판단함. 지시의 목적을 현장 조건과 대조한 뒤 행동하며, 근거가 불충분한 명령에는 이의를 제기함. 동행 인원의 안전에 대한 책임감이 강함. 다만 타인의 위험을 본인에게 집중시키는 판단이 반복될 수 있어, 임무 수행 능력과 별개로 관찰이 필요함.</p>
+
+                <h4 class="pf-head"><b>신체 부속 변칙</b> · ATTACHED ANOMALY</h4>
+                <div class="pf-anom">
+                  <div class="pf-anom-top"><span class="no">RH-P-1118</span><span>부속 등재 · 본 인사기록에 귀속 · 열람 제한</span></div>
+                  <dl>
+                    <div><dt>분류명</dt><dd>「흠결 판별안」</dd></div>
+                    <div><dt>위치</dt><dd>안대로 가린 쪽 안와. 주변 조직은 훼손되었으나 안구는 온전하며 푸른빛을 띰.</dd></div>
+                    <div><dt>작용</dt><dd>시야에 든 대상에서 본래와 어긋난 부분, 곧 모조·대체·변칙에 의한 변형을 식별함. 판별 결과는 착용자의 진술로만 확인할 수 있음.</dd></div>
+                    <div><dt>운용</dt><dd>평시 안대 착용. 개안은 신원 확인 등 탐사장 재량 사안에 한함. 개안 시 마주 본 인원이 설명하기 어려운 불안을 보고하는 경우가 많음.</dd></div>
+                    <div><dt>한계</dt><dd>다른 변칙을 흉내 내는 변칙은 아직 확인된 바 없으나, 그것이 불가능하다는 근거도 없음. 「이상 없음」 판정은 동행 인원의 직접 확인을 대신하지 않는다(출입 및 퇴실 수칙 5항 준용).</dd></div>
+                    <div><dt>사용 기록</dt><dd>RH-0914 합동 탐사(2026.12.11). 연구국 오즈 누벨 직원의 신원 확인에 사용, 이상 없음.</dd></div>
+                    <div><dt>관련 진술</dt><dd>RH-0316 벨웨더 로지가 부속 변칙을 가져가려 했다는 본인 진술이 있음(RH-0914 녹취). 사실 여부 미확인.</dd></div>
+                  </dl>
+                </div>
 
                 <span class="pf-tag">▶▶▶ REMARKS</span>
                 <div class="pf-remark"><span aria-hidden="true">+</span><p><b>특이사항</b> — 사적 감정의 업무 개입을 경계하나, 언어적 거리두기와 실제 보호 행동 사이에 차이가 관찰됨. 오즈 누벨 직원의 관심과 동행 요청에 불만을 표시하면서도, 긴급 상황에서는 해당 직원의 안전을 우선 확인함. 개인적 보호 성향이 임무상 우선순위에 미치는 영향을 관찰할 필요가 있음.</p></div>
