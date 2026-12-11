@@ -148,8 +148,8 @@ b,strong{font-weight:600} /* 굵기는 400·600 두 가지만 */
 /* ── 수사보드 (고정 캔버스를 패널에 맞춰 축소) ── */
 .view-board{overflow:hidden}
 .stage{position:relative;width:100%}
-.board{position:absolute;left:0;top:0;width:1780px;height:1004px;transform-origin:0 0;
-  display:grid;grid-template-columns:repeat(18,minmax(0,1fr));grid-template-rows:repeat(13,64px);gap:10px;padding:26px}
+.board{position:absolute;left:0;top:0;width:1972px;height:1004px;transform-origin:0 0;
+  display:grid;grid-template-columns:repeat(20,minmax(0,1fr));grid-template-rows:repeat(13,64px);gap:10px;padding:26px}
 .board::before{content:"";position:absolute;pointer-events:none;left:-4%;top:38%;width:30%;height:34%;transform:rotate(-8deg);background:var(--speck-dark),var(--paper)}
 .board-label{position:absolute;top:0;left:22px;z-index:6;background:var(--paper);color:var(--ink);padding:2px 10px;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.2em}
 .count{position:absolute;right:0;bottom:0;z-index:6;background:var(--paper);color:var(--ink);padding:3px 12px;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.1em}
@@ -162,6 +162,7 @@ b,strong{font-weight:600} /* 굵기는 400·600 두 가지만 */
   fill:var(--paper);stroke:var(--cord);stroke-width:7px;stroke-linejoin:round;paint-order:stroke;opacity:0;transition:opacity .2s}
 .board.focus .strings text.rel.on{opacity:1}
 
+.item.deco{z-index:3} /* 장식 쪽지는 카드 뒤로 */
 .item{position:relative;z-index:4;align-self:start;grid-column:var(--c);grid-row:var(--r);transform:translate(var(--dx,0px),var(--dy,0px)) rotate(var(--rot,0deg));transition:transform .25s ease}
 .pin{position:absolute;left:50%;top:16px;width:10px;height:10px;margin-left:-5px;border-radius:50%;z-index:7;background:var(--ink);box-shadow:0 0 0 2px var(--paper)}
 .paper{background:var(--paper);color:var(--ink);box-shadow:0 0 0 2px var(--ink),7px 9px 0 var(--shadow-flat);position:relative}
@@ -234,6 +235,16 @@ b,strong{font-weight:600} /* 굵기는 400·600 두 가지만 */
 .logbook td.n i{width:50%;margin:0 auto}
 .logbook tr.new td{font-family:var(--f-hand);font-size:var(--fs-xl);line-height:1;color:var(--ink)}
 .logbook tr.new td i.ink{opacity:.9;background:var(--ink);height:3px;width:70%}
+.badge{padding:10px 12px 12px;color:var(--ink);text-align:center;border-top:10px solid var(--ink)}
+.badge .bh{display:block;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.14em}
+.badge b{display:block;margin:6px 0 4px;font-family:var(--f-hand);font-size:var(--fs-xl);font-weight:400;line-height:1.1}
+.badge .bf{display:block;font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--ink-soft);border-top:1px dashed var(--ink-soft);padding-top:4px}
+.keytag{position:relative;padding:12px 12px 10px 26px;color:var(--ink);font-family:var(--f-mono);font-size:var(--fs-xs);border-radius:0 40px 40px 0}
+.keytag::before{content:"";position:absolute;left:9px;top:50%;width:9px;height:9px;margin-top:-5px;border-radius:50%;border:2px solid var(--ink)}
+.keytag b{display:block;font-family:"Coral Pixels",var(--f-mono);font-palette:--pix-ink;font-size:var(--fs-2xl);font-weight:400;line-height:1}
+.keytag small{display:block;color:var(--ink-soft);margin-top:2px}
+.doc .doc-link{display:inline-block;margin-top:var(--sp-2);padding:var(--sp-2) var(--sp-4);background:var(--ink);color:var(--paper);font-family:var(--f-mono);font-size:var(--fs-sm);text-decoration:none;min-height:44px;line-height:28px}
+.doc .doc-link:hover{background:var(--ink-soft)}
 .mapbit{padding:6px}
 .mapbit svg{display:block;width:100%;height:auto}
 .mapbit .cap{font-family:var(--f-hand);font-size:var(--fs-lg);color:var(--red);line-height:1;padding:4px 2px 0}
@@ -490,6 +501,11 @@ tr.ghost-row td,tr.ghost-row td.name{color:var(--chalk-dim)}
 /* 신원 칸: 사진 윗변(PORTRAIT 줄 아래)에서 시작해 사진 아랫변에서 끝남 — 코드 / 이름 / 항목 / 상태 */
 .pf-id{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding-top:calc(var(--fs-xs) * 1.2 + var(--sp-1))}
 .pf-no{display:inline-block;background:var(--ink);color:var(--paper);font-family:var(--f-mono);font-weight:600;font-size:var(--fs-sm);letter-spacing:.06em;line-height:1.5;padding:var(--sp-1) var(--sp-4);border-radius:999px}
+/* 마카로 그어 지운 이름: 펠트펜으로 몇 번 왕복해 칠한 자국 (겹친 곳이 더 진함) */
+.marker{position:relative;display:inline-block;color:transparent;white-space:nowrap;margin-left:.14em;user-select:none}
+.marker::before{content:"";position:absolute;left:-.12em;right:-.16em;top:-.12em;bottom:-.1em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 36' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23111' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.86'%3E%3Cpath stroke-width='11' d='M5 9 C 35 6, 70 11, 114 7'/%3E%3Cpath stroke-width='12' d='M113 9 C 80 15, 40 12, 6 18'/%3E%3Cpath stroke-width='11' d='M7 19 C 40 22, 78 17, 115 21'/%3E%3Cpath stroke-width='10' d='M114 22 C 82 29, 44 25, 8 29'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;transform:rotate(-1.8deg)}
+.pf-sub .marker::before{top:-.35em;bottom:-.3em}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pf-sub{display:block;margin-top:var(--sp-3);font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.14em;color:var(--ink-soft)}
 .pf-id h3{margin:2px 0 var(--sp-3);font-family:var(--f-display);font-weight:600;font-size:var(--fs-2xl);line-height:1.1;letter-spacing:-.02em}
 .pf-kv{margin:0;display:grid;gap:2px;align-self:stretch;border-top:1px solid var(--ink);padding-top:var(--sp-2)}
@@ -725,7 +741,7 @@ img{max-width:100%}
     <div class="desk">
       <nav class="tabs" role="tablist" aria-label="기록고 메뉴">
         <button class="tab" role="tab" id="tab-board" aria-controls="view-board" data-view="board" style="--z:6"><span class="idx">01</span><b>인수인계 보드</b></button>
-        <button class="tab" role="tab" id="tab-records" aria-controls="view-records" data-view="records" style="--z:5"><span class="idx">02</span><b>인수 기록 <span class="n">7</span></b></button>
+        <button class="tab" role="tab" id="tab-records" aria-controls="view-records" data-view="records" style="--z:5"><span class="idx">02</span><b>인수 기록 <span class="n">8</span></b></button>
         <button class="tab" role="tab" id="tab-org" aria-controls="view-org" data-view="org" style="--z:4"><span class="idx">03</span><b>서명 계통</b></button>
         <button class="tab" role="tab" id="tab-personnel" aria-controls="view-personnel" data-view="personnel" style="--z:3"><span class="idx">04</span><b>인원 분류</b></button>
         <button class="tab" role="tab" id="tab-precept" aria-controls="view-precept" data-view="precept" style="--z:2"><span class="idx">05</span><b>창립 준칙</b></button>
@@ -1000,13 +1016,13 @@ img{max-width:100%}
             </div>
 
             <div class="stack-ctl">
-              <span class="stack-count" aria-live="polite">NO.<b id="stack-no">01</b> / 02 · <span class="nm" id="stack-name">매그 보</span></span>
+              <span class="stack-count" aria-live="polite">NO.<b id="stack-no">01</b> / 02 · <span class="nm" id="stack-name">요원 M</span></span>
               <button class="stack-btn" id="stack-next" type="button"><span class="ic" aria-hidden="true">↻</span>서류 넘기기</button>
             </div>
             <section class="roster" aria-label="인사기록 대장">
               <div class="roster-head"><b>인사기록 대장</b><span>등재 02 · 대기 01</span></div>
               <ol class="roster-list">
-                <li><button class="roster-row" type="button" data-i="0"><span class="no">01</span><span class="nm"><b>매그 보</b><small>RH-P-0418</small></span><span class="dp">현장대응국 · 회수 요원</span><span class="st">C계급</span></button></li>
+                <li><button class="roster-row" type="button" data-i="0"><span class="no">01</span><span class="nm"><b>요원 M</b><small>RH-P-0418</small></span><span class="dp">현장대응국 · 회수 요원</span><span class="st">C계급</span></button></li>
                 <li><button class="roster-row" type="button" data-i="1"><span class="no">02</span><span class="nm"><b>오즈 누벨</b><small>RH-P-0417</small></span><span class="dp">연구국 · 행동관찰 담당 연구원</span><span class="st">C계급</span></button></li>
                 <li class="roster-blank" aria-label="03번 기록 대기 중"><span>03</span><span class="bar" aria-hidden="true"></span><span class="bar short" aria-hidden="true"></span><span>대기</span></li>
               </ol>
@@ -1022,16 +1038,16 @@ img{max-width:100%}
             <a class="cast-log" href="rh-0914.html"><span class="k">합동 탐사 녹취 · RH-0914</span><b>할로웨이 애넥스 플레이 로그</b><span class="m">2026.12.11 · 약 220분 · 두 사람의 귀환</span><span class="go" aria-hidden="true">열람 →</span></a>
             </div>
             <div class="files" id="stack">
-              <article class="pf is-front" aria-labelledby="pf-mag" data-no="01" data-name="매그 보">
+              <article class="pf is-front" aria-labelledby="pf-mag" data-no="01" data-name="요원 M">
                 <header class="pf-top">
                   <div class="pf-portrait">
                     <span class="pf-tag">▶▶▶ PORTRAIT</span>
-                    <span class="pf-photo"><span class="pf-photo-empty" aria-hidden="true">사진 미부착</span><img class="base" src="images/mag.webp" alt="매그 보 증명사진" width="640" height="640" decoding="async" onerror="this.remove()"><img class="alt" src="images/mag-alt.webp" alt="" aria-hidden="true" width="640" height="640" decoding="async" loading="lazy" onerror="this.remove()"></span>
+                    <span class="pf-photo"><span class="pf-photo-empty" aria-hidden="true">사진 미부착</span><img class="base" src="images/mag.webp" alt="요원 M 증명사진" width="640" height="640" decoding="async" onerror="this.remove()"><img class="alt" src="images/mag-alt.webp" alt="" aria-hidden="true" width="640" height="640" decoding="async" loading="lazy" onerror="this.remove()"></span>
                   </div>
                   <div class="pf-id">
                     <span class="pf-no" title="식별 코드">RH-P-0418</span>
-                    <span class="pf-sub">MAG BO</span>
-                    <h3 id="pf-mag">매그 보</h3>
+                    <span class="pf-sub">M<span class="marker" aria-hidden="true">AG BO</span><span class="sr-only">(이름 삭제됨)</span></span>
+                    <h3 id="pf-mag" aria-label="이름 삭제됨"><span class="marker" aria-hidden="true">요원 M</span></h3>
                     <dl class="pf-kv">
                       <div><dt>소속</dt><dd>현장대응국</dd></div>
                       <div><dt>직무</dt><dd>회수 요원</dd></div>
@@ -1136,6 +1152,7 @@ img{max-width:100%}
 (function(){
   /* ── 사진(흑백 일러스트) ── */
   var PH = {
+    rh0914:'<svg viewBox="0 0 160 120"><rect width="160" height="120" fill="#3a3936"/><path d="M0 0 L160 0 L104 44 L56 44 Z" fill="#5a5852"/><path d="M0 120 L160 120 L104 76 L56 76 Z" fill="#2a2927"/><path d="M0 0 L56 44 L56 76 L0 120 Z" fill="#b8b5ad"/><path d="M160 0 L104 44 L104 76 L160 120 Z" fill="#a7a49c"/><rect x="56" y="44" width="48" height="32" fill="#d9d6ce"/><rect x="70" y="52" width="20" height="24" fill="#8f8c85"/><g fill="#f3f2ee"><rect x="60" y="8" width="40" height="4"/><rect x="68" y="24" width="24" height="3"/><rect x="74" y="36" width="12" height="2"/></g><g fill="#6d6a63"><path d="M14 18 L14 102 L20 98 L20 22 Z"/><path d="M146 18 L146 102 L140 98 L140 22 Z"/></g><path d="M28 86 L20 94 M20 94 L20 88 M20 94 L26 94" stroke="#0d0d0d" stroke-width="2" fill="none"/></svg>',
     rh0316:'<svg viewBox="0 0 160 120"><rect width="160" height="120" fill="#1a1a1a"/><path d="M14 40 L80 12 L146 40 Z" fill="#3a3a38"/><rect x="22" y="40" width="116" height="58" fill="#d4d1ca"/><g fill="#9a978f"><rect x="32" y="50" width="18" height="16"/><rect x="110" y="50" width="18" height="16"/></g><rect x="64" y="52" width="32" height="46" fill="#0d0d0d"/><path d="M64 52 L82 56 L82 98 L64 98 Z" fill="#6d6a63"/><rect x="82" y="56" width="14" height="42" fill="#e2dfd8" opacity=".85"/><path d="M80 98 L92 98 L80 92 Z" fill="#f3f2ee"/><path d="M58 120 L72 98 L88 98 L102 120 Z" fill="#5a5852"/><g fill="#b8b5ad"><circle cx="70" cy="108" r="1.3"/><circle cx="84" cy="104" r="1.1"/><circle cx="92" cy="114" r="1.4"/><circle cx="78" cy="116" r="1.2"/><circle cx="88" cy="109" r="1"/></g><text x="80" y="34" text-anchor="middle" font-family="monospace" font-size="7" fill="#d4d1ca">BELLWETHER</text></svg>',
     rh4330:'<svg viewBox="0 0 160 120"><rect width="160" height="120" fill="#1c1c1c"/><g fill="#3a3a38"><path d="M8 70 L22 50 L36 70 Z"/><path d="M30 70 L46 44 L62 70 Z"/><path d="M58 70 L70 54 L82 70 Z"/><path d="M84 70 L102 42 L120 70 Z"/><path d="M116 70 L132 52 L148 70 Z"/></g><g fill="#e2dfd8"><rect x="44" y="58" width="4" height="5"/><rect x="100" y="56" width="4" height="5"/><rect x="130" y="62" width="3" height="4"/></g><rect y="68" width="160" height="32" fill="#d9d6ce"/><g fill="#9a978f"><rect y="76" width="160" height="2"/><rect y="86" width="160" height="2"/><rect x="20" y="68" width="2" height="32"/><rect x="128" y="68" width="2" height="32"/></g><path d="M64 100 L64 82 Q78 66 92 82 L92 100 Z" fill="#0d0d0d"/><rect y="100" width="160" height="20" fill="#2a2a28"/><rect x="113" y="86" width="3" height="28" fill="#e2dfd8"/><rect x="100" y="80" width="30" height="12" fill="#e2dfd8"/><text x="115" y="89" text-anchor="middle" font-family="monospace" font-size="7" fill="#111">OPEN</text></svg>',
     rh0047:'<svg viewBox="0 0 160 120"><rect width="160" height="120" fill="#202020"/><rect y="72" width="160" height="48" fill="#3c3c3a"/><g fill="#e2dfd8"><ellipse cx="44" cy="62" rx="9" ry="6"/><ellipse cx="66" cy="58" rx="8" ry="5"/><ellipse cx="96" cy="60" rx="9" ry="6"/><ellipse cx="118" cy="56" rx="7" ry="5"/><ellipse cx="80" cy="66" rx="10" ry="7"/></g><g fill="#0d0d0d"><circle cx="36" cy="60" r="3"/><circle cx="59" cy="56" r="3"/><circle cx="104" cy="58" r="3"/><circle cx="125" cy="54" r="2.5"/><circle cx="80" cy="64" r="3.4"/><circle cx="77.5" cy="63" r=".9" fill="#e2dfd8"/><circle cx="82.5" cy="63" r=".9" fill="#e2dfd8"/></g><g fill="#d9d6ce"><rect x="22" y="56" width="6" height="52"/><rect x="132" y="56" width="6" height="52"/><rect x="28" y="66" width="104" height="4"/><rect x="28" y="78" width="104" height="4"/><rect x="28" y="90" width="104" height="4"/><path d="M28 94 L132 66 L132 70 L28 98 Z"/></g></svg>',
@@ -1187,7 +1204,7 @@ img{max-width:100%}
      hand:"마을 노인들은 그 날짜를 기억하고 있었다.<br>우리는 문이 잠긴 뒤에야 물었다."},
 
     {id:'rh-0213',key:'rh0213',no:'RH-0213',title:'18시 52분 열차',year:'1996',dept:'의무·복귀국',manage:'CLOSED',ret:'진행 중 · 4명',live:true,signer:'사무총장 '+'■■',
-     c:'4 / 7',r:'2 / 5',rot:'2.5deg',
+     c:'5 / 8',r:'2 / 5',rot:'2.5deg',
      body:[
       ["인수 경위","<p>1987년 11월 3일 18시 52분에 출발한 미들랜즈 지역선 열차가 폐쇄된 " + R("■■ 역") + "에 정차했다. 승객 열한 명은 41분의 연착으로 기억한다. 그들이 집에 돌아왔을 때의 연도는 1996년이었다. 정부 연락 조직을 통해 사건이 재단에 인계되었다.</p>"],
       ["관측 기록","<p>객차 안의 시계에는 41분이 지나 있었다. 승객들의 손톱과 머리카락에도 같은 시간만큼의 변화가 남았다. 가족들은 이미 사망 신고와 유산 정리를 마친 뒤였다. 돌아온 사람들의 짧은 지연과, 그들을 기다린 사람들의 아홉 해를 같은 날짜 아래 기록해야 했다.</p><div class=\"log\"><p>“차장이 잠시 정차한다고 했어요. 창밖이 너무 조용해서 다들 신문만 봤죠.”</p><p>“내려서 보니 역 시계는 맞았어요. 날짜만 틀렸고요.”</p></div>"],
@@ -1197,7 +1214,7 @@ img{max-width:100%}
      hand:"두 명의 기록은 감사실로 넘어갔다.<br>나는 그들이 아직 잠시 정차 중이라고 믿는다."},
 
     {id:'rh-0001',key:'rh0001',no:'RH-0001',title:'돌아올 길',year:'1889',dept:'수탁이사회',manage:'HELD SINCE 1889',ret:'미귀환 14명',live:true,signer:'창립 이사 7인',
-     c:'8 / 12',r:'5 / 9',rot:'-1deg',hub:true,
+     c:'9 / 13',r:'5 / 9',rot:'-1deg',hub:true,
      body:[
       ["인수 경위","<p>재단의 설립으로 이어진 최초의 인수 기록이다. 잉글랜드 중부의 한 사유지 정원에서 굴이 확인되었다. 깊이는 측정할 때마다 달랐다. 1889년, 첫 조사대 아홉 명이 하강했고 세 명이 귀환했다. 돌아온 세 사람은 모두 허리에 붉은 끈을 묶고 있었다.</p><p>그 사유지가 현재의 중앙관리원이다. 창립 준칙 “돌아올 길을 남겨둘 것”은 이날의 귀환 보고에서 비롯되었다. 돌아온 세 사람과 돌아오지 못한 여섯 사람의 기록은 같은 문서에 남아 있다.</p>"],
       ["관리 조건","<p>굴에 진입하는 모든 인원은 붉은 끈을 맨다. 끈의 반대편은 출입을 승인한 사람이 직접 잡는다. 승인자의 이름을 남기는 관습은 이 절차에서 시작되었다. 진입자와 연결된 끈은 어떤 경우에도 자르지 않는다.</p><p>재단은 같은 타래에서 잘라 낸 끈으로 사건 기록을 묶어 보관한다. 이 보드에 걸린 끈도 같은 타래에서 나왔다. 묶인 기록은 서로를 놓치지 않는다.</p>"],
@@ -1216,7 +1233,7 @@ img{max-width:100%}
      hand:"기록부의 빈칸이 줄어든다.<br>누가 이 명부를 넘기고 있나."},
 
     {id:'rh-0688',key:'rh0688',no:'RH-0688',title:'동화집 제7판',year:'2023',dept:'현장대응국',manage:'RECOVERY ONGOING',ret:'심사 중 · 2명',live:true,signer:'현장대응국장 '+'■■',
-     c:'12 / 15',r:'9 / 12',rot:'-2.5deg',
+     c:'11 / 14',r:'10 / 14',rot:'-2.5deg',
      body:[
       ["인수 경위","<p>1931년 런던에서 출간된 동화집이다. 제7판에만 「정원 담장의 낮은 문」이라는 이야기가 실려 있다. 제1판부터 제6판, 제8판 이후의 판본에는 해당 이야기가 없다. 2023년 콘월의 한 초등학교 도서관에 기증된 책에서 처음 확인되었다.</p>"],
       ["관측 기록","<p>이 이야기를 읽은 아이들은 집 정원 담장에서 작은 문을 보았다고 진술한다. 같은 자리에서 어른들은 문을 확인하지 못한다.</p><p>콘월 " + R("■■ 마을") + "의 한 가문은 이 책이 나오기 전부터 해당 이야기를 전해 오고 있었다. 그 집 할머니가 알려 준 규칙은 간단했다. 문을 보면 등을 돌리고, 자신의 이름을 세 번 말할 것. 현장 담당자는 표준 절차에 앞서 이 규칙을 적용했다.</p><div class=\"log\"><p>전승은 불완전한 증언으로 취급한다. 이야기와 현상이 닮았다는 이유만으로 원인을 단정하지 않는다. 다만 해당 규칙의 효과는 현재까지 확인되고 있다.</p></div>"],
@@ -1225,11 +1242,11 @@ img{max-width:100%}
      ],
      hand:"회수율 92%.<br>나머지 25부에도 아직 책갈피가 꽂힐 수 있다."},
 
-    {id:'rh-4330',key:'rh4330',no:'RH-4330',title:'모리쉬 다운타운',year:'—',dept:'현장대응국',manage:'INVESTIGATION ONGOING',ret:'E계급 1명 · 회복 중',live:true,signer:'장기 탐사팀 탐사장 '+'매그 보',
+    {id:'rh-4330',key:'rh4330',no:'RH-4330',title:'모리쉬 다운타운',year:'—',dept:'현장대응국',manage:'INVESTIGATION ONGOING',ret:'E계급 1명 · 회복 중',live:true,signer:'장기 탐사팀 탐사장 '+'요원 M',
      c:'13 / 16',r:'1 / 4',rot:'1.5deg',
      body:[
-      ["보고 개요","<div class=\"brief\"><dl><dt>문서</dt><dd>래빗홀 재단 탐사 보고서</dd><dt>대상</dt><dd>[#4330. 모리쉬 다운타운]</dd><dt>차수</dt><dd>24차</dd><dt>담당</dt><dd>매그 보(총 1인)</dd></dl><p class=\"fine-print\">*본 보고서는 래빗홀 재단 직원들의 원활한 탐사를 위해 작성되었으며, 외부로의 반출을 금함. 민간인을 위한 변칙 대처 안내서는 추후 제작될 예정이니 내용 누설을 삼가며, 이를 지키지 않아 생기는 모든 문제는 본 재단에서 책임지지 않음.</p></div>"],
-      ["변칙 개요","<p>잉글랜드 코츠월드에서 최초로 발견된 변칙 현상. 코츠월드 북쪽 언덕에 오로지 영국인을 위한 타운이 생김. 코츠월드 특성상 사람이 자주 오가지 않아 발견이 늦어진 것으로 추정. 최초 변칙 현상 진입자는 래빗홀 재단 코츠월드 조사소 탐사장으로, 모리쉬 다운타운 개방 시간에 맞춰 식사를 하러 들어갔다가 이상함을 깨닫고 조사소에 연락, 탐사장 슬하의 탐사팀이 진입하여 해당 다운타운이 변칙 현상임을 확인하였음. 이후 래빗홀 재단 코츠월드 조사소에서 본격적으로 변칙 현상을 담당해 조사를 시작함. 모리쉬 다운타운 내부는 도시라고 불러도 될 정도로 넓어 온전한 정보 취득까지는 다소 시간이 소요될 것으로 예상. 장기 탐사팀과 결탁해 연구 중에 있음.</p><div class=\"log\"><p>타 변칙 현상과 달리 현상에 진입하는 것이 아닌, 다운타운 자체가 변칙 현상이라는 이변이 존재. 따라서 이를 #4330. 모리쉬 다운타운으로 명명할 것을 요청, 이가 수리되었음.</p></div><p>* 아직 확인되지 않은 이변이 많기에 해당 보고서에는 수차례의 교차 검증 끝에 확실히 확인된 정보만 기재하였음. 기타 추가 사실에 관해서는 임의로 작성하지 않고, 반드시 장기 탐사팀 탐사장 매그 보에게 허가받은 뒤 등록할 것.</p><div class=\"log\"><p>※ 등록 예정 정보</p><p>― 주방장이 가장 좋아하는 식재료는 갓 도축한 오리고기</p><p><s>― 수석 요리사와 직원 M 사이 유착 관계 형성 의심</s> (삭제 예정)</p><p>― A구역 창고에 민간인을 보관</p></div><p>#4330. 모리쉬 다운타운(이하 #4330)의 변칙적 특성은 다음과 같음.</p><ol class=\"traits\"><li>본 문서에서는 다룰 수 없는 재료를 바탕으로 요리를 판매함.</li><li>해마다 할당된 재료를 소진하지 못할 경우 모리쉬 나눔의 날을 개최함.<br>모리쉬 나눔의 날은 모리쉬 다운타운에 남은 식재료를 바탕으로 대량의 요리를 만들어 코츠월드에 거주하는 마을 사람들과 교류하는 행사로, 언뜻 평화로워 보이지만 실상은 대규모 피해를 낳을 수 있는 엄연한 변칙 현상의 일환임.</li></ol><p>따라서 본 조사소는 민간인이 모리쉬 나눔의 날에 민간인 피해를 최대한 줄이기 위해서 주기적으로 #4330에 탐사팀을 파견, 재료를 소진하도록 조치할 예정.</p><p>이를 위해 탐사팀의 적극적인 협조를 바라며, 관리 완료 시 소정의 사례금을 제공하기로 결정하였음.</p><p>모리쉬 나눔의 날에 관한 자세한 정보는 하단 참고.</p><p>#4330은 세간에서 흔히 보이는 특정 국적인 타운 형태와 유사하며, 코츠월드 북쪽 언덕을 시작으로 서쪽에 걸쳐 거대한 담으로 구성되어 있음. 입구는 북쪽 언덕 오솔길 좌측에 팻말로 표시, 평소에는 잠겨있음. #4330 개방은 평일 오전 10시부터 오후 4시까지 이루어지며 해당 시간에만 #4330 이용이 가능함. 오후 4시 이후부터는 오로지 출구 이용만 할 수 있음. 출구는 #4330 담벼락 서쪽 끝에 있으니 참고 바람.</p><p>#4330의 주민들은 민간인의 적대감을 낮추기 위해 사람의 모습을 하고 있을 뿐 실제 사람은 아님을 유념. 변칙 현상 존재와의 승인되지 않은 사적 관계 형성은 래빗홀 재단 공통 수칙 제34조 위반 사항임.</p>"],
+      ["보고 개요","<div class=\"brief\"><dl><dt>문서</dt><dd>래빗홀 재단 탐사 보고서</dd><dt>대상</dt><dd>[#4330. 모리쉬 다운타운]</dd><dt>차수</dt><dd>24차</dd><dt>담당</dt><dd>요원 M(총 1인)</dd></dl><p class=\"fine-print\">*본 보고서는 래빗홀 재단 직원들의 원활한 탐사를 위해 작성되었으며, 외부로의 반출을 금함. 민간인을 위한 변칙 대처 안내서는 추후 제작될 예정이니 내용 누설을 삼가며, 이를 지키지 않아 생기는 모든 문제는 본 재단에서 책임지지 않음.</p></div>"],
+      ["변칙 개요","<p>잉글랜드 코츠월드에서 최초로 발견된 변칙 현상. 코츠월드 북쪽 언덕에 오로지 영국인을 위한 타운이 생김. 코츠월드 특성상 사람이 자주 오가지 않아 발견이 늦어진 것으로 추정. 최초 변칙 현상 진입자는 래빗홀 재단 코츠월드 조사소 탐사장으로, 모리쉬 다운타운 개방 시간에 맞춰 식사를 하러 들어갔다가 이상함을 깨닫고 조사소에 연락, 탐사장 슬하의 탐사팀이 진입하여 해당 다운타운이 변칙 현상임을 확인하였음. 이후 래빗홀 재단 코츠월드 조사소에서 본격적으로 변칙 현상을 담당해 조사를 시작함. 모리쉬 다운타운 내부는 도시라고 불러도 될 정도로 넓어 온전한 정보 취득까지는 다소 시간이 소요될 것으로 예상. 장기 탐사팀과 결탁해 연구 중에 있음.</p><div class=\"log\"><p>타 변칙 현상과 달리 현상에 진입하는 것이 아닌, 다운타운 자체가 변칙 현상이라는 이변이 존재. 따라서 이를 #4330. 모리쉬 다운타운으로 명명할 것을 요청, 이가 수리되었음.</p></div><p>* 아직 확인되지 않은 이변이 많기에 해당 보고서에는 수차례의 교차 검증 끝에 확실히 확인된 정보만 기재하였음. 기타 추가 사실에 관해서는 임의로 작성하지 않고, 반드시 장기 탐사팀 탐사장 요원 M에게 허가받은 뒤 등록할 것.</p><div class=\"log\"><p>※ 등록 예정 정보</p><p>― 주방장이 가장 좋아하는 식재료는 갓 도축한 오리고기</p><p><s>― 수석 요리사와 직원 M 사이 유착 관계 형성 의심</s> (삭제 예정)</p><p>― A구역 창고에 민간인을 보관</p></div><p>#4330. 모리쉬 다운타운(이하 #4330)의 변칙적 특성은 다음과 같음.</p><ol class=\"traits\"><li>본 문서에서는 다룰 수 없는 재료를 바탕으로 요리를 판매함.</li><li>해마다 할당된 재료를 소진하지 못할 경우 모리쉬 나눔의 날을 개최함.<br>모리쉬 나눔의 날은 모리쉬 다운타운에 남은 식재료를 바탕으로 대량의 요리를 만들어 코츠월드에 거주하는 마을 사람들과 교류하는 행사로, 언뜻 평화로워 보이지만 실상은 대규모 피해를 낳을 수 있는 엄연한 변칙 현상의 일환임.</li></ol><p>따라서 본 조사소는 민간인이 모리쉬 나눔의 날에 민간인 피해를 최대한 줄이기 위해서 주기적으로 #4330에 탐사팀을 파견, 재료를 소진하도록 조치할 예정.</p><p>이를 위해 탐사팀의 적극적인 협조를 바라며, 관리 완료 시 소정의 사례금을 제공하기로 결정하였음.</p><p>모리쉬 나눔의 날에 관한 자세한 정보는 하단 참고.</p><p>#4330은 세간에서 흔히 보이는 특정 국적인 타운 형태와 유사하며, 코츠월드 북쪽 언덕을 시작으로 서쪽에 걸쳐 거대한 담으로 구성되어 있음. 입구는 북쪽 언덕 오솔길 좌측에 팻말로 표시, 평소에는 잠겨있음. #4330 개방은 평일 오전 10시부터 오후 4시까지 이루어지며 해당 시간에만 #4330 이용이 가능함. 오후 4시 이후부터는 오로지 출구 이용만 할 수 있음. 출구는 #4330 담벼락 서쪽 끝에 있으니 참고 바람.</p><p>#4330의 주민들은 민간인의 적대감을 낮추기 위해 사람의 모습을 하고 있을 뿐 실제 사람은 아님을 유념. 변칙 현상 존재와의 승인되지 않은 사적 관계 형성은 래빗홀 재단 공통 수칙 제34조 위반 사항임.</p>"],
       ["모리쉬 나눔의 날","<p>1년 동안 모인 식재료를 처분하기 위해 #4330에서 개최하는 연례행사. 총 열흘간 진행하며 행사 중에는 개방 시간과 관계없이 상시로 #4330에 진입 가능. 따라서 모리쉬 나눔의 날이 시작될 경우 곧장 근처 구역을 폐쇄하고 접근을 통제해야 함. 이와 관련된 매뉴얼은 장기 탐사팀에게 전달한 바 있으니 타 팀에서 관리하게 될 경우 반드시 인계받을 것.</p><p>모리쉬 나눔의 날에는 모든 가게가 문을 닫고 행사를 준비함. 영업을 유지하는 가게는 각 부지마다 위치한 모리쉬 기념품 가게뿐이며, 이외 오픈 팻말이 달린 가게는 #4330에 입점 허가를 받지 않은 불법 노점상이므로 출입하지 않는 것을 권고함. 대부분의 불법 노점상은 오픈 팻말만 붙은 임대 직전 건물이므로 탐사에 유의미하지 않음을 사전에 고지함. 단, 모리쉬 나눔의 날에서 구조한 민간인에 한해 불법 노점상 이용을 허가함. 불법 노점상 다락을 통해 출구와 이어지는 지하 통로로 탈출할 수 있게끔 인계할 것.</p><p>가게 밖 도로 및 인도에 축제 현장을 꾸며 음식을 판매하며, 이를 섭취할 경우 <span class=\"intrude\">안녕, 반가워요. 주방장님 요리가 마음에 드셨나요? 모리쉬 나눔의 날 이후에도 음식을 맛보고 싶다면 저를 따라와 주세요.</span></p>"],
       ["모리쉬 나눔의 날 민간인 피해 이력","<div class=\"tl\"><div><b>1차 모리쉬 나눔의 날</b><span>민간인 전원 사망 (합계 계산 불가)</span></div><div><b>2차 모리쉬 나눔의 날</b><span>개최되지 않음</span></div><div class=\"skip\"><b>.<br>.<br>.</b><span></span></div><div><b>23차 모리쉬 나눔의 날</b><span>장기 탐사팀 투입 및 일대 접근 제한 조치</span></div></div>"],
       ["기타 특이사항","<p>22차 탐사부터 ‘모리쉬 다운타운 입점 공개 구인’ 포스터가 코츠월드 곳곳에서 발견되고 있음. 불법 노점상 자리에 들어올 식당을 구하는 것으로 추정되며, 실제로 일자리를 구하기 위해 #4330에 방문하는 민간인이 증가하는 추세. C계급 현장 인원을 대상으로 코츠월드 전역에 뿌려진 전단지를 대대적으로 수거하는 계획을 실행하였으나 전단지의 수거 속도가 전파 속도를 따라잡지 못해 무산됨. 코츠월드 거주민들을 대상으로 신속한 조치 필요.</p><p>관련하여 장기 탐사팀 측에서 프로젝트 준비 중. #4330 구인에 통과해 불법 노점상에 코츠월드 조사소가 주관할 수 있는 가게를 입점하는 것을 목표로 함. 현재 연구팀과의 협업을 통해 #4330에서 판매되는 음식의 성분을 분석하고, 시중에서 흔히 구할 수 있는 재료로 맛을 재현하는 데 성공함. #4330 내부로 외부 식재료를 조달하는 방안을 강구할 경우 공개 구인에 도전할 예정.</p><p><b>비고)</b> #4330의 음식 탈취는 장기 탐사팀 탐사장 직원 M의 공헌으로, #4330의 음식 외부 반출이 주민들의 시선을 통해 엄격하게 제한되고 있음에도 불구하고 임무를 완료했기에 소정의 사례금을 제안하였으나 이를 거절함. 그를 대신해 보고서 내 #4330의 정보 등록 권한을 부여하였으니 참고 바람.</p><p><b>특이 사례:</b> 15차 탐사에서 민간인을 구조하던 장기 탐사팀 직원 O가 음식을 섭취한 후 실종되었음. 이후 탐사장 M에 의해 발견되었으나 이른바 ‘주방장’과 함께 수석 요리사로서 활동하는 것으로 확인. 변칙 현상에 동화됨에 따라 구출을 포기하였으며 장기 실종 인원으로 등록되었음.</p>"],
@@ -1238,7 +1255,7 @@ img{max-width:100%}
      hand:'등록 예정 정보 세 번째 줄,<br>누가 적었는지 확인할 것.'},
 
     {id:'rh-0316',key:'rh0316',no:'RH-0316',title:'벨웨더 로지',year:'—',dept:'연구국 · 현장대응국',manage:'TRANSFER PENDING',ret:'복귀 완료 · 2명',live:false,signer:'기록·협약국장 '+'■■',
-     c:'16 / 19',r:'2 / 5',rot:'-2deg',
+     c:'17 / 20',r:'9 / 12',rot:'2deg',
      body:[
       ["합동 인계 작업 현장 관찰 기록 — 초안","<p class=\"fine-print\">대상: RH-0316 · 벨웨더 로지<br>작성: 연구국 C계급 오즈 누벨</p><div class=\"log script\"><p><b>14:12</b><span>진입 2명. 현관 개방 상태로 쐐기 고정 확인.</span></p><p><b>—</b><span>관리인실 진입. 회수 대상 식별. 성명란 전체 공란, 사전 배부 사진과 불일치. 수정하지 않음. 차이 촬영 후 봉인.</span></p><p><b>—</b><span>맞은편 방 식탁에 2인분 식기 확인. 수칙 3항에 따라 회수 중단, 퇴실 준비.</span></p><p><b>—</b><span>현관 이상 발생. 쐐기 이탈, 현관문 닫힘. 개방 시 두 직원의 관측 내용 불일치. 연구원은 외부(차량, 자갈길)를 관측함. 요원이 관측한 내부 공간은 본인 진술로 대체함.</span></p><p><b>—</b><span>지침서 5항 문구 일시 불일치. 사본 2부 촬영 첨부.</span></p><p><b>—</b><span>요원이 출입구를 확보하고 연구원이 경로를 확인하여 함께 퇴실.</span></p><p><b>—</b><span>퇴실 2명. 현관 밖에서 동행자 직접 확인.</span></p></div><p><b>비고:</b> 관측이 불일치하는 공간에서, 1인이 출입구를 확보하고 1인이 경로를 확인하는 방식의 퇴실이 유효했음. 재현 가능성 검증 필요.</p>"],
       ["회수 후속 기록 · 회수 경과","<p class=\"fine-print\">관리 상태: 보관 중 · 기록·협약국 이관 대기</p><p>퇴실명부 원본 1권을 봉인 상태로 반출함. 사전 배부 사진과의 차이(성명란 전체 공란)를 기록함. 그 밖의 비품은 이동하지 않음.</p>"],
@@ -1247,8 +1264,18 @@ img{max-width:100%}
       ["복귀 현황","<p>참여 직원 2명은 변칙 노출 의심으로 E계급 임시 분류됨. 검역 및 관찰 기간을 거쳐 복귀 심사를 통과했고, 원래의 C계급으로 복귀함. 임시 분류 기간의 급여와 근속은 모두 보존됨.</p>"]
      ]},
 
+    {id:'rh-0914',key:'rh0914',no:'RH-0914',title:'할로웨이 애넥스',year:'2026',dept:'현장대응국 · 연구국',manage:'UNDER OBSERVATION',ret:'귀환 2명 · E계급 관찰',live:true,signer:'&nbsp;',
+     c:'17 / 20',r:'1 / 4',rot:'-2deg',
+     body:[
+      ["개요","<p>재단의 서가에 꽂혀 있는 번호. RH-0914, 「할로웨이 애넥스」. 번호 아래의 칸들은 거의 다 희게 비어 있다.</p><p>어느 저택에 덧대어 지은 별채처럼 보이지만 본채로 돌아가는 문이 없다. 누렇게 바랜 방이 방을 낳고, 층마다 다른 얼굴을 한다. 노란 방, 방과 후의 학교, 파이프 통로, 빈 사무실, 끝없는 호텔, 완전한 어둠, 그리고 물의 방.</p>"],
+      ["합동 탐사 · 2026.12.11","<div class=\"log\"><p>연구국 C계급 오즈 누벨 — 연구국의 긴 복도에서 진입.</p><p>현장대응국 C계급 요원 M — 불가리아 TZUM 백화점에서 진입.</p><p>서로 다른 곳에서 같은 문이 열렸다. 두 사람 모두 표지 없는 문으로 귀환.</p></div>"],
+      ["관측 기록","<p>별채 안에서 무언가를 마시거나, 팔거나, 이름을 적을 때마다 기억이 깎인다. 방문자 명부에는 아직 쓴 적 없는 이름이 그 사람의 필체로 먼저 적혀 있다.</p><p>마지막 방에는 문이 둘 있다. 녹색 「EXIT」 표지는 따뜻하고 쉬워 보인다. 표지 없는 문에는 「지나온 길을 말하라」는 글씨뿐이다.</p>"],
+      ["복귀 현황","<p>귀환 이틀 뒤, 두 사람은 의무·복귀국 E계급 관찰실에 있다. 요원 M의 이름은 지금도 할로웨이 애넥스의 방문자 명부 위에 남아 있고, 인사 기록에는 RH-P-0418이라는 번호만 남았다.</p><p><a class=\"doc-link\" href=\"rh-0914.html\">전체 탐사 녹취 열람 →</a></p>"]
+     ],
+     hand:'승인자 서명란이 하얗다.<br>누가 이 문을 열었나?'},
+
     {id:'d-7741',key:'d7741',no:'D-7741',title:'복무 완료',year:'2019',dept:'D계급 관리 부서',manage:'CONTRACT ENDED',ret:'해당 규정 없음',live:false,signer:'D계급 사업 책임자 '+'■■',ghost:true,
-     c:'7 / 10',r:'10 / 14',rot:'3deg',
+     c:'8 / 11',r:'10 / 14',rot:'3deg',
      body:[
       ["열람 범위","<p>일반 색인에 등재되지 않은 문서다. 계약 관리 부서와 수탁이사회가 지정한 인원에 한해 열람을 허가한다. 열람자의 세션과 접근 경로는 아래 서명란에 남는다.</p>"],
       ["계약 개요","<p>2019년, " + R("HMP ■■") + "에 수감 중이던 무기수를 비밀 인계 사업으로 인수했다. 삼십 일간 지정 업무에 성실히 협조하면 석방과 사회 복귀에 필요한 조치를 제공한다는 조건이 제시되었다. 본인은 해당 조건을 수락했다.</p>"],
@@ -1261,19 +1288,21 @@ img{max-width:100%}
   ];
 
   var SCRAPS = [
-    {id:'logbook',c:'16 / 19',r:'6 / 9',rot:'3deg',sm:'',html:'<div class="paper logbook"><div class="hd"><span>퇴실명부 · 원본</span><span>봉인</span></div><table><thead><tr><th>날짜</th><th>성명</th><th class="n">퇴실</th></tr></thead><tbody><tr><td><i></i></td><td><i></i></td><td class="n"><i></i></td></tr><tr><td><i></i></td><td><i style="width:60%"></i></td><td class="n"><i></i></td></tr><tr><td><i></i></td><td><i style="width:70%"></i></td><td class="n"><i></i></td></tr><tr class="new"><td><i class="ink"></i></td><td></td><td class="n">1</td></tr></tbody></table></div>'},
-    {id:'visit',c:'17 / 19',r:'11 / 13',rot:'-4deg',sm:'small-sm',html:'<div class="paper ticket">현관 방문표 · RH-0316<span class="big">2</span>진입 인원 · 14:12<div class="bc"></div></div>'},
-    {id:'poster',c:'12 / 15',r:'5 / 8',rot:'-3deg',sm:'',html:'<div class="paper poster"><span class="pk">공개 구인</span><h3>모리쉬 다운타운 입점 공개 구인</h3><p>평일 10:00 – 16:00<br>북쪽 언덕 오솔길 좌측 팻말</p><div class="tabs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>'},
-    {id:'rec',c:'15 / 17',r:'10 / 12',rot:'4deg',sm:'small-sm',html:'<div class="paper ticket">REC · 코츠월드 조사소<span class="big">589316</span>이후 녹음 내용 전무<div class="bc"></div></div>'},
-    {id:'clip',c:'8 / 12',r:'1 / 3',rot:'2deg',sm:'wide-sm',html:'<div class="paper clip"><div class="mast"><span>미들랜즈 쿠리어</span><span>1996.11.04</span></div><h3>9년 전 사라진 열차 승객들 귀가 “41분 늦었을 뿐”</h3><p>철도 당국은 해당 구간이 1979년부터 폐쇄 상태였다고 밝혔다.</p><span class="bar"></span><span class="bar" style="width:70%"></span></div>'},
-    {id:'note',c:'6 / 8',r:'10 / 12',rot:'5deg',sm:'small-sm',html:'<div class="paper sticky">끈 자르지 말 것!!<small>— 돌아올 길을 남겨둘 것</small></div>'},
+    {id:'badge',c:'16 / 18',r:'6 / 8',rot:'4deg',sm:'small-sm',html:'<div class="paper badge"><span class="bh">VISITOR · 방문증</span><b>오스카 조로아스터</b><span class="bf">RH-0914 · FLOOR 4</span></div>'},
+    {id:'roomtag',c:'18 / 20',r:'7 / 9',rot:'-6deg',sm:'small-sm',html:'<div class="paper keytag"><span>ROOM</span><b>232</b><small>장기 투숙객 전용</small></div>'},
+    {id:'logbook',c:'14 / 17',r:'11 / 14',rot:'-3deg',sm:'',html:'<div class="paper logbook"><div class="hd"><span>퇴실명부 · 원본</span><span>봉인</span></div><table><thead><tr><th>날짜</th><th>성명</th><th class="n">퇴실</th></tr></thead><tbody><tr><td><i></i></td><td><i></i></td><td class="n"><i></i></td></tr><tr><td><i></i></td><td><i style="width:60%"></i></td><td class="n"><i></i></td></tr><tr><td><i></i></td><td><i style="width:70%"></i></td><td class="n"><i></i></td></tr><tr class="new"><td><i class="ink"></i></td><td></td><td class="n">1</td></tr></tbody></table></div>'},
+    {id:'visit',c:'15 / 17',r:'9 / 11',rot:'-4deg',sm:'small-sm',html:'<div class="paper ticket">현관 방문표 · RH-0316<span class="big">2</span>진입 인원 · 14:12<div class="bc"></div></div>'},
+    {id:'poster',c:'13 / 16',r:'6 / 9',rot:'-3deg',sm:'',html:'<div class="paper poster"><span class="pk">공개 구인</span><h3>모리쉬 다운타운 입점 공개 구인</h3><p>평일 10:00 – 16:00<br>북쪽 언덕 오솔길 좌측 팻말</p><div class="tabs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>'},
+    {id:'rec',c:'13 / 15',r:'9 / 11',rot:'4deg',sm:'small-sm',html:'<div class="paper ticket">REC · 코츠월드 조사소<span class="big">589316</span>이후 녹음 내용 전무<div class="bc"></div></div>'},
+    {id:'clip',c:'9 / 13',r:'1 / 3',rot:'2deg',sm:'wide-sm',html:'<div class="paper clip"><div class="mast"><span>미들랜즈 쿠리어</span><span>1996.11.04</span></div><h3>9년 전 사라진 열차 승객들 귀가 “41분 늦었을 뿐”</h3><p>철도 당국은 해당 구간이 1979년부터 폐쇄 상태였다고 밝혔다.</p><span class="bar"></span><span class="bar" style="width:70%"></span></div>'},
+    {id:'note',c:'6 / 9',r:'10 / 12',rot:'5deg',sm:'small-sm',html:'<div class="paper sticky">끈 자르지 말 것!!<small>— 돌아올 길을 남겨둘 것</small></div>'},
     {id:'ticket',c:'5 / 7',r:'7 / 9',rot:'-6deg',sm:'small-sm',html:'<div class="paper ticket">SINGLE · 2등석<span class="big">18:52</span>1987.11.03<br>■■ 경유<div class="bc"></div></div>'},
     {id:'map',c:'1 / 4',r:'10 / 12',rot:'-2deg',sm:'',html:'<div class="paper mapbit"><svg viewBox="0 0 200 110"><rect width="200" height="110" fill="#e6e4de"/><g stroke="#6d6a63" stroke-width="1" fill="none"><path d="M0 30 H200 M0 74 H200 M40 0 V110 M118 0 V110 M170 0 V110"/><path d="M0 100 C 60 80, 120 110, 200 90" stroke-width="3" stroke="#9a978f"/></g><g fill="#a9a59c"><rect x="48" y="38" width="62" height="28"/><rect x="126" y="38" width="36" height="28"/></g><text x="58" y="56" font-family="monospace" font-size="8" fill="#222">본관</text><g fill="none" stroke="#b3141a" stroke-width="2"><circle cx="144" cy="16" r="11"/><path d="M144 28 L 144 38" stroke-dasharray="3 3"/></g><circle cx="144" cy="16" r="4" fill="#0d0d0d"/></svg><div class="cap">북쪽 정원. 굴은 여기</div></div>'},
     {id:'tag',c:'4 / 6',r:'13 / 14',rot:'2deg',sm:'small-sm',html:'<div class="paper tag"><span class="nb">HANDOVER ·</span> <span class="nb">FILE 1889</span></div>'},
-    {id:'redact',c:'6 / 9',r:'1 / 4',rot:'-7deg',sm:'deco',html:'<div class="paper scrap"><div class="bars"><i></i><i style="width:84%"></i><i style="width:93%"></i></div>'+scribble(11,200,40,3)+'<div class="ink-ph"><svg viewBox="0 0 200 120"><path d="'+blob(5,120,70,48)+'" fill="#f3f2ee"/><path d="'+blob(8,70,40,22,7)+'" fill="#f3f2ee"/><path d="'+blob(3,118,74,26,7)+'" fill="#0d0d0d"/></svg></div></div>'},
-    {id:'sig',c:'13 / 16',r:'11 / 14',rot:'6deg',sm:'deco',html:'<div class="paper scrap" style="padding-top:28px">'+scribble(21,220,26,1,2.2)+'<svg viewBox="0 0 220 90" style="margin-top:6px"><ellipse cx="96" cy="44" rx="70" ry="34" fill="none" stroke="#0d0d0d" stroke-width="2" transform="rotate(-6 96 44)"/></svg><div style="margin-top:-86px">'+scribble(33,220,80,4)+'</div></div>'},
-    {id:'blob',c:'3 / 6',r:'11 / 14',rot:'-4deg',sm:'deco',html:'<div class="paper scrap" style="padding:10px 10px 26px"><div class="ink-ph" style="margin:0;border:0;outline:0"><svg viewBox="0 0 200 150"><path d="'+blob(14,70,60,46)+'" fill="#f3f2ee"/><path d="'+blob(19,150,110,40)+'" fill="#f3f2ee"/><path d="'+blob(27,75,66,20,6)+'" fill="#0d0d0d"/><path d="M110 150 C 112 108, 168 108, 170 150 Z" fill="#0d0d0d"/><circle cx="140" cy="100" r="14" fill="#0d0d0d"/></svg></div></div>'},
-    {id:'memo2',c:'15 / 17',r:'4 / 6',rot:'-5deg',sm:'deco',html:'<div class="paper scrap">'+scribble(41,160,22,1,2)+'<div style="height:6px"></div>'+scribble(47,160,60,5,1.1)+'</div>'}
+    {id:'redact',c:'7 / 10',r:'1 / 4',rot:'-7deg',sm:'deco',html:'<div class="paper scrap"><div class="bars"><i></i><i style="width:84%"></i><i style="width:93%"></i></div>'+scribble(11,200,40,3)+'<div class="ink-ph"><svg viewBox="0 0 200 120"><path d="'+blob(5,120,70,48)+'" fill="#f3f2ee"/><path d="'+blob(8,70,40,22,7)+'" fill="#f3f2ee"/><path d="'+blob(3,118,74,26,7)+'" fill="#0d0d0d"/></svg></div></div>'},
+    {id:'sig',c:'3 / 6',r:'4 / 7',rot:'6deg',sm:'deco',html:'<div class="paper scrap" style="padding-top:28px">'+scribble(21,220,26,1,2.2)+'<svg viewBox="0 0 220 90" style="margin-top:6px"><ellipse cx="96" cy="44" rx="70" ry="34" fill="none" stroke="#0d0d0d" stroke-width="2" transform="rotate(-6 96 44)"/></svg><div style="margin-top:-86px">'+scribble(33,220,80,4)+'</div></div>'},
+    {id:'blob',c:'4 / 7',r:'11 / 14',rot:'-4deg',sm:'deco',html:'<div class="paper scrap" style="padding:10px 10px 26px"><div class="ink-ph" style="margin:0;border:0;outline:0"><svg viewBox="0 0 200 150"><path d="'+blob(14,70,60,46)+'" fill="#f3f2ee"/><path d="'+blob(19,150,110,40)+'" fill="#f3f2ee"/><path d="'+blob(27,75,66,20,6)+'" fill="#0d0d0d"/><path d="M110 150 C 112 108, 168 108, 170 150 Z" fill="#0d0d0d"/><circle cx="140" cy="100" r="14" fill="#0d0d0d"/></svg></div></div>'},
+    {id:'memo2',c:'15 / 18',r:'4 / 6',rot:'-5deg',sm:'deco',html:'<div class="paper scrap">'+scribble(41,160,22,1,2)+'<div style="height:6px"></div>'+scribble(47,160,60,5,1.1)+'</div>'}
   ];
 
   /* 세 번째 값: 1 = 앞쪽 끝을 보드 밖까지, 2 = 뒤쪽 끝을, 3 = 양쪽 모두 연장 */
@@ -1286,7 +1315,8 @@ img{max-width:100%}
     ['note','rh-0001',1,'절단 금지'],['d-7741','rh-0213',2],['d-7741','rh-0389'],['ticket','rh-0001'],
     ['redact','rh-0001',3],['sig','rh-0213'],['blob','rh-0389',1],['blob','ticket',2],['memo2','rh-0001',1],
     ['rh-4330','rh-0001',0,'장기 탐사팀 투입'],['rh-4330','poster',0,'공개 구인 전단'],['rh-4330','rec',0,'녹음기 파괴'],['rh-4330','rh-0688',0,'섭취 금지'],['poster','rh-0213',2],
-    ['rh-0316','logbook',0,'명부 마지막 줄'],['rh-0316','visit',0,'방문표 2명'],['logbook','rh-0389',0,'빈칸에 생긴 기재'],['rh-0316','rh-0001',0,'동행자 직접 확인'],['visit','rh-4330',2]
+    ['rh-0316','logbook',0,'명부 마지막 줄'],['rh-0316','visit',0,'방문표 2명'],['logbook','rh-0389',0,'빈칸에 생긴 기재'],['rh-0316','rh-0001',0,'동행자 직접 확인'],['visit','rh-4330',2],
+    ['rh-0914','rh-0001',0,'서로의 끈'],['rh-0914','badge',0,'가명 방문증'],['rh-0914','roomtag',0,'쉴 수 있는 방'],['badge','rh-0316',0,'이름 칸 공란']
   ];
   var APPROVED = LINKS.length - 1; // 승인 기록은 언제나 하나 적다
 
@@ -1326,11 +1356,11 @@ img{max-width:100%}
   });
   SCRAPS.forEach(function(s){ addItem(s.id, s.c, s.r, s.rot, s.html, s.sm); });
   /* 칸에서 살짝 비껴 붙인 위치 (px) — 줄 맞춘 느낌을 깨기 위함 */
-  var OFF = {'clip':[-26,6],'redact':[10,-10],'rh-0047':[12,14],'rh-0213':[8,-6],'rh-0389':[-4,26],'ticket':[-18,10],'note':[22,-8],'map':[30,34],'blob':[0,10],'tag':[-10,16],'d-7741':[-6,20],'rh-0688':[-30,12],'rh-4330':[-8,20],'rh-0316':[4,-4],'memo2':[18,14],'poster':[-4,34],'logbook':[0,18],'rec':[20,6],'visit':[4,14],'sig':[10,-4]};
+  var OFF = {'clip':[-20,8],'d-7741':[-4,20],'rh-0688':[10,14],'redact':[10,-10],'rh-0047':[14,14],'rh-0213':[-4,-6],'rh-0389':[4,26],'ticket':[-6,10],'note':[10,-8],'map':[30,34],'blob':[-6,10],'tag':[-10,16],'rh-4330':[8,20],'rh-0914':[10,6],'memo2':[0,24],'poster':[14,34],'badge':[36,6],'roomtag':[30,30],'rec':[6,44],'rh-0316':[14,10],'logbook':[-6,20],'visit':[14,30],'sig':[10,30]};
   Object.keys(OFF).forEach(function(id){ var el = byId[id]; if (!el) return; el.style.setProperty('--dx', OFF[id][0]+'px'); el.style.setProperty('--dy', OFF[id][1]+'px'); });
 
-  /* 고정 캔버스(1780×1004)를 패널에 꽉 맞춰 축소. 0.6배 아래로는 줄이지 않고 그때만 세로 스크롤 */
-  var BW = 1780, BH = 1004, zoom = 1;
+  /* 고정 캔버스(1972×1004)를 패널에 꽉 맞춰 축소. 0.6배 아래로는 줄이지 않고 그때만 세로 스크롤 */
+  var BW = 1972, BH = 1004, zoom = 1;
   function fit(){
     if (narrowMQ.matches){ board.style.transform = ''; stage.style.height = ''; stage.style.width = ''; viewBoard.style.overflowY = ''; viewBoard.style.overflowX = ''; return; }
     var P = 24; /* --sp-5 */
@@ -1503,7 +1533,7 @@ img{max-width:100%}
   var byCase = {}; CASES.forEach(function(k){byCase[k.id]=k;});
   var lastFocus = null;
 
-  var HAND_AT = {rh0047:0, rh0389:1, rh0688:2, rh4330:1, d7741:4}; // 메모가 붙을 단락 번호 (없으면 마지막 단락)
+  var HAND_AT = {rh0047:0, rh0389:1, rh0688:2, rh4330:1, rh0914:3, d7741:4}; // 메모가 붙을 단락 번호 (없으면 마지막 단락)
   function render(k){
     var h = '<div class="ink-band" aria-hidden="true"></div><div class="doc-top"><span>래빗홀 재단 · 인수 서류 · <b>'+k.no+'</b></span><span>열람 세션 <b>'+sid+'</b> · '+now()+'</span></div>';
     h += '<span class="big-stamp'+(k.manage.length > 16 ? ' long' : '')+'" aria-hidden="true">'+k.manage+'</span>';
