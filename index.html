@@ -428,6 +428,12 @@ tr.ghost-row td,tr.ghost-row td.name{color:var(--chalk-dim)}
 .roster-blank{display:grid;grid-template-columns:3ch minmax(0,1.1fr) minmax(0,1.4fr) auto;gap:var(--sp-4);align-items:center;min-height:64px;padding:var(--sp-3) var(--sp-4);font-family:var(--f-mono);font-size:var(--fs-sm);color:var(--chalk-dim)}
 .roster-blank .bar{display:block;height:12px;background:var(--line)}
 .roster-blank .bar.short{width:60%}
+.cast-log{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--sp-4);margin:var(--sp-4) 0 0;padding:var(--sp-4) var(--sp-5);background:var(--paper);color:var(--ink);text-decoration:none;box-shadow:0 0 0 2px var(--ink),6px 6px 0 var(--chalk-dim);transition:transform .15s,box-shadow .15s}
+.cast-log:hover{transform:translate(-2px,-2px);box-shadow:0 0 0 2px var(--ink),8px 8px 0 var(--chalk-dim)}
+.cast-log .k{grid-column:1;font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.12em;color:var(--ink-soft)}
+.cast-log b{grid-column:1;font-family:var(--f-display);font-size:var(--fs-lg);line-height:1.3}
+.cast-log .m{grid-column:1;font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--ink-soft)}
+.cast-log .go{grid-column:2;grid-row:1 / 4;align-self:center;font-family:var(--f-mono);font-size:var(--fs-sm);font-weight:600}
 .roster-rules{margin:var(--sp-6) 0 0;padding:var(--sp-4) var(--sp-5);border:1px dashed var(--line);color:var(--chalk-dim);font-size:var(--fs-sm);line-height:1.7}
 .roster-rules h4{margin:0 0 var(--sp-2);font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.12em;font-weight:600;color:var(--chalk)}
 .roster-rules ol{margin:0;padding-left:2.2ch}
@@ -1013,6 +1019,7 @@ img{max-width:100%}
                 <li>기재 사항의 변경은 인사 담당자의 확인과 서명을 거쳐 효력이 발생한다.</li>
               </ol>
             </aside>
+            <a class="cast-log" href="rh-0914.html"><span class="k">합동 탐사 녹취 · RH-0914</span><b>할로웨이 애넥스 플레이 로그</b><span class="m">2026.12.11 · 약 220분 · 두 사람의 귀환</span><span class="go" aria-hidden="true">열람 →</span></a>
             </div>
             <div class="files" id="stack">
               <article class="pf is-front" aria-labelledby="pf-mag" data-no="01" data-name="매그 보">
