@@ -235,7 +235,7 @@ label.f{display:grid;gap:4px;font-size:13px}
 .rsec{scroll-margin-top:16px}
 /* 채팅창 속 도입부 */
 .feed{display:grid;gap:8px;align-self:stretch}
-.nar{max-width:68ch;font-size:15px;line-height:1.8;color:var(--chalk);padding:2px 0}
+.nar{max-width:none;font-size:15px;line-height:1.8;color:var(--chalk);padding:2px 0}
 .nar.chap{display:flex;gap:10px;align-items:baseline;margin-top:14px;padding:8px 0 4px;border-top:1px solid var(--line);font:600 12px var(--mono);letter-spacing:.12em;color:var(--dim)}
 .nar.chap span{color:var(--paper)}
 .nar.h2{font-size:22px;font-weight:600;color:var(--paper)}
@@ -350,6 +350,8 @@ i.stage{font-style:italic;color:#8a8a8a;font-weight:400}
   body.bgm-on:not(.bgm-left) #right{padding-bottom:300px}
   body.bgm-on.bgm-left #side{padding-bottom:300px}
 }
+.logmsgs{display:contents}
+.btn.reclaim{font-size:13px}
 
 /* 폰 */
 .tabs{display:none}
@@ -583,6 +585,19 @@ function join(code) {
 function resetCase() { if (confirm('지금 사건을 덮고 처음부터 새로 시작할까요? 두 사람 화면 모두 새 사건으로 넘어갑니다.')) newCase(); }
 
 async function patchSeat(seat, fn) { const d = Object.assign({}, seatDoc(seat)); const nd = fn(JSON.parse(JSON.stringify(d))); await S.db.doc('rooms/' + S.code + '/seats/' + seat).set(nd); }
+/* 자리 되찾기: 다른 기기·브라우저로 다시 들어왔을 때 자기 인물을 이 기기로 가져온다.
+   보안 규칙은 uid와 at만 바뀌는 경우에만 허락한다. 바꾼 사실은 채팅에 남는다. */
+async function reclaimSeat(s) {
+  const d = seatDoc(s); if (!d) return;
+  if (!confirm(`${NAMES[s]} 자리를 이 기기로 가져올까요?\n\n원래 기기에서는 관전 모드가 돼요. 진행 상황과 기록은 그대로예요.\n자리를 바꿨다는 사실은 채팅에 남아요.`)) return;
+  try {
+    await S.db.doc('rooms/' + S.code + '/seats/' + s).set(Object.assign({}, d, { uid: S.uid, at: now() }));
+    S.view = s; overKey = ''; S.foldKey = '';
+    await say('sys', `${NAMES[s]} 자리가 다른 기기에서 다시 연결됐다.`);
+  } catch (e) {
+    alert('자리를 되찾지 못했어요. Firebase 보안 규칙이 아직 새 버전이 아닐 수 있어요.');
+  }
+}
 async function say(kind, text, extra) {
   const id = now().toString(36) + Math.random().toString(36).slice(2, 6);
   await S.db.doc('rooms/' + S.code + '/msgs/' + id).set(Object.assign({ kind, text, seat: me(), at: now() }, extra || {}));
@@ -659,7 +674,7 @@ function render() {
 }
 function renderWait() {
   $('over').innerHTML = '';
-  const seatCard = s => { const d = S.seats[s]; const mine = d && d.uid === S.uid; return `<div class="seat"><span class="chip ${s}">${s === 'oz' ? '■' : '□'} ${NAMES[s]}</span><span class="rh">${RHID[s]}</span><span>${d ? (mine ? '내 자리' : '상대가 앉았습니다') : '비어 있음'}</span>${!d ? `<button class="btn ghost" data-sit="${s}">이 인물로 앉기</button>` : ''}</div>`; };
+  const seatCard = s => { const d = S.seats[s]; const mine = d && d.uid === S.uid; return `<div class="seat"><span class="chip ${s}">${s === 'oz' ? '■' : '□'} ${NAMES[s]}</span><span class="rh">${RHID[s]}</span><span>${d ? (mine ? '내 자리' : '상대가 앉았습니다') : '비어 있음'}</span>${!d ? `<button class="btn ghost" data-sit="${s}">이 인물로 앉기</button>` : !mine && !mySeats().length ? `<button class="btn ghost reclaim" data-reclaim="${s}">내 자리예요 · 되찾기</button>` : ''}</div>`; };
   const ready = S.seats.oz && S.seats.m; const seated = mySeats().length > 0;
   $('app').innerHTML = `
   <div class="lobby">
@@ -684,6 +699,7 @@ function renderWait() {
       <button class="btn ghost" id="reset">자리 비우고 새 사건으로</button>
     </section>
   </div>`;
+  document.querySelectorAll('[data-reclaim]').forEach(b => b.onclick = () => reclaimSeat(b.dataset.reclaim));
   document.querySelectorAll('[data-sit]').forEach(b => b.onclick = () => S.db.doc('rooms/' + S.code + '/seats/' + b.dataset.sit).set({ uid: S.uid, at: now() }));
   if ($('go')) $('go').onclick = startGame;
   $('reset').onclick = resetCase;
@@ -794,11 +810,20 @@ function renderLog(force) {
   const feed = my ? storyFeed() : [];
   const msgs = S.msgs.map(m => msgHTML(m, my)).join('');
   const pro = `<div class="prologue paper"><span class="evh">관찰실 간 통화 장치 · 연결됨</span>${SC.opening.firstLines.map(scriptLine).join('')}</div>`;
-  log.innerHTML = brief
-    ? msgs + `<div class="feed">${feed.slice(0, n).join('')}</div>`
-    : `<details class="storyfold"><summary>도입부 다시 보기 · ${feed.length}줄</summary><div class="feed">${feed.join('')}</div></details>` + pro + msgs;
+  if (brief) { log.innerHTML = msgs + `<div class="feed">${feed.slice(0, n).join('')}</div>`; S.foldKey = ''; }
+  else {
+    /* 새 대사가 와도 펼쳐 둔 도입부가 접히거나 읽던 자리가 튀지 않게, 도입부 칸은 인물이 바뀔 때만 새로 만든다 */
+    const fk = (my || '-') + ':' + feed.length;
+    if (S.foldKey !== fk || !log.querySelector('#logmsgs')) {
+      const open = !!(log.querySelector('.storyfold') || {}).open;
+      log.innerHTML = `<details class="storyfold"${open ? ' open' : ''}><summary>도입부 다시 보기 · ${feed.length}줄</summary><div class="feed">${feed.join('')}</div></details>` + pro + '<div id="logmsgs" class="logmsgs"></div>';
+      S.foldKey = fk;
+    }
+    log.querySelector('#logmsgs').innerHTML = msgs;
+  }
   if (brief && S.typeNext) { S.typeNext = false; const last = log.querySelector('.feed > .nar:last-child'); if (last && !last.classList.contains('chap')) typeIn(last); }
-  if (brief || stick || S.msgs.length < 3) log.scrollTop = log.scrollHeight;
+  const reading = !brief && (log.querySelector('.storyfold') || {}).open && !stick;
+  if (!reading && (brief || stick || S.msgs.length < 3)) log.scrollTop = log.scrollHeight;
   if (brief) log.onclick = e => { if (!e.target.closest('a, button, summary') && !seatDoc(my).read && storyAt(my) < feed.length) storyAdvance(); }; else log.onclick = null;
 }
 
@@ -814,6 +839,7 @@ function renderSide() {
     <ol class="plist">${pl.map(([p, rr], i) => `<li class="${i === at ? 'on' : i < at ? 'done' : ''}"><span class="mono">${i >= pl.length - 2 ? '··' : String(i + 1).padStart(2, '0')}</span>${rr ? rr + 'R · ' : ''}${PH[p]}</li>`).join('')}</ol>
     <h4>상태</h4>
     <div class="status">${['oz', 'm'].map(x => `<div><span class="chip ${x}">${x === 'oz' ? '■' : '□'} ${NAMES[x]}${x === s ? ' · 나' : ''}</span><span class="mono small">${ph === 'int' && flagDone(x) ? (wantOf(x) === 'final' ? '판정서로' : '더 조사') : flagDone(x) ? '완료' : '진행 중'}</span></div>`).join('')}</div>
+    ${!mySeats().length && (S.seats.oz || S.seats.m) ? `<p class="small muted" style="margin:0 0 8px">다른 기기에서 하던 사람이라면 자기 인물을 이 기기로 가져올 수 있어요.</p><div class="row" style="margin-bottom:18px">${['oz', 'm'].filter(x => S.seats[x]).map(x => `<button class="btn ghost reclaim" data-reclaim="${x}">${NAMES[x]} 자리 되찾기</button>`).join('')}</div>` : ''}
     ${ph === 'inv' && s ? `<button class="btn" id="donebtn" style="width:100%;margin-bottom:18px" ${flagDone(s) ? 'disabled' : ''}>조사 마치기</button>` : ''}
     ${ph === 'int' && s ? `<p class="small muted" style="margin:0 0 8px">심문이 끝나면 고른다. 한 사람이라도 더 조사를 원하면 다음 라운드로 간다.</p><div class="row" style="margin-bottom:18px"><button class="btn ${w === 'more' ? '' : 'ghost'}" data-want="more">한 라운드 더 조사</button><button class="btn ${w === 'final' ? '' : 'ghost'}" data-want="final">판정서로</button></div>` : ''}
     ${sec ? `<div class="paper sheet ${role === 'k' ? 'k' : ''}"><h5>내 기록 · ${NAMES[s]} · ${esc(sec.state)}</h5><p><b>${esc(sec.reveal)}</b></p><p><b>숨긴 것</b> ${esc(sec.secret)}</p><p><b>목표</b> ${esc(sec.goal)}</p></div>` : ''}
@@ -822,6 +848,7 @@ function renderSide() {
   el.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { S.view = b.dataset.view; overKey = ''; S.typeNext = false; renderLog(); render(); });
   if ($('donebtn')) $('donebtn').onclick = () => patchSeat(s, d => { d.invDone = r; return d; });
   el.querySelectorAll('[data-want]').forEach(b => b.onclick = () => patchSeat(s, d => { d.intDone = r; d.want = d.want || {}; d.want[r] = b.dataset.want; return d; }));
+  el.querySelectorAll('[data-reclaim]').forEach(b => b.onclick = () => reclaimSeat(b.dataset.reclaim));
   $('rebrief').onclick = showReport;
   $('reset').onclick = resetCase;
 }

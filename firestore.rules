@@ -19,15 +19,21 @@ service cloud.firestore {
         && request.resource.data.code == resource.data.code;
       allow delete: if false;
 
-      // 좌석: 비어 있으면 누구나 앉고, 앉은 사람만 자기 좌석 기록을 고친다
+      // 좌석: 비어 있으면 누구나 앉고, 앉은 사람만 자기 좌석 기록을 고친다. 자리 되찾기는 주인만 바꾼다
       match /seats/{seat} {
         allow read: if signedIn();
         allow create: if signedIn()
           && seat in ['oz', 'm']
           && request.resource.data.uid == request.auth.uid;
-        allow update: if signedIn()
-          && resource.data.uid == request.auth.uid
-          && request.resource.data.uid == request.auth.uid;
+        allow update: if signedIn() && (
+          // 앉은 사람이 자기 기록을 고친다
+          (resource.data.uid == request.auth.uid
+            && request.resource.data.uid == request.auth.uid)
+          // 자리 되찾기: 다른 기기로 다시 들어온 사람이 자기 인물을 가져온다.
+          // 누가 앉았는지(uid)와 시각(at)만 바꿀 수 있고 기록은 건드리지 못한다.
+          || (request.resource.data.uid == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['uid', 'at']))
+        );
         allow delete: if false;
       }
 
