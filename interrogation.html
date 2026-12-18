@@ -341,6 +341,15 @@ i.stage{font-style:italic;color:#8a8a8a;font-weight:400}
 .bgm .hint{margin:8px 0 0;font-size:12px;color:var(--dim)}
 @media (max-width:640px){.bgm{right:8px;top:56px}}
 @media (min-width:1100px){.bgm{right:auto;top:auto;left:16px;bottom:16px;width:268px}.bgm .frame,.bgm .frame iframe{width:244px;height:200px}}
+/* 플레이어는 보고서·판정서 창(z 40) 아래로, 왼쪽 칸은 플레이어 자리만큼 비워 둔다 */
+.bgm{z-index:30}
+/* 넓은 화면: 기본은 오른쪽 칸 아래, ⇆ 로 왼쪽 칸 아래. 그 칸은 플레이어 높이만큼 비워 끝까지 내리면 다 보인다 */
+@media (min-width:1100px){
+  .bgm{left:auto;right:16px;top:auto;bottom:16px}
+  body.bgm-left .bgm{right:auto;left:16px}
+  body.bgm-on:not(.bgm-left) #right{padding-bottom:300px}
+  body.bgm-on.bgm-left #side{padding-bottom:300px}
+}
 
 /* 폰 */
 .tabs{display:none}
@@ -1046,13 +1055,13 @@ boot();
 /* 배경음악 · Trentemøller「Miss You」(유튜브 공식 채널 영상을 그대로 재생) */
 (() => {
   const VID = 'hE_8C33gm7A', KEY = 'rh-bgm';
-  let pref = { on: false, vol: 35 }; try { Object.assign(pref, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  let pref = { on: false, vol: 35, side: 'right' }; try { Object.assign(pref, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(pref)); } catch (e) {} };
   const head = document.querySelector('header'), pill = document.getElementById('hphase');
   const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'bgm-btn'; btn.textContent = '♪ 배경음악';
   head.insertBefore(btn, pill);
   const box = document.createElement('div'); box.className = 'bgm'; box.hidden = true; box.setAttribute('aria-label', '배경음악');
-  box.innerHTML = `<div class="bh"><b>Trentemøller · Miss You</b><button type="button" id="bgm-x" aria-label="배경음악 끄기">×</button></div>
+  box.innerHTML = `<div class="bh"><b>Trentemøller · Miss You</b><button type="button" id="bgm-side" aria-label="플레이어를 반대쪽으로 옮기기" title="반대쪽으로 옮기기">⇆</button><button type="button" id="bgm-x" aria-label="배경음악 끄기">×</button></div>
     <div class="frame"><div id="bgm-yt"></div></div>
     <label>음량 <input type="range" id="bgm-vol" min="0" max="100" step="5" aria-label="음량"></label>
     <p class="hint" id="bgm-hint" hidden>화면을 한 번 누르면 재생돼요.</p>`;
@@ -1087,9 +1096,12 @@ boot();
     } }, 1200);
   }
   function setOn(on) {
-    pref.on = on; save(); box.hidden = !on; btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    pref.on = on; save(); box.hidden = !on; document.body.classList.toggle('bgm-on', on); btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     if (on) make(true); else if (ready) player.pauseVideo();
   }
+  const applySide = () => document.body.classList.toggle('bgm-left', pref.side === 'left');
+  applySide();
+  box.querySelector('#bgm-side').onclick = () => { pref.side = pref.side === 'left' ? 'right' : 'left'; save(); applySide(); };
   btn.onclick = () => setOn(!pref.on);
   box.querySelector('#bgm-x').onclick = () => setOn(false);
   vol.oninput = () => { pref.vol = +vol.value; save(); if (ready) player.setVolume(pref.vol); };
