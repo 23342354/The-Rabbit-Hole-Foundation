@@ -156,6 +156,167 @@ label.f{display:grid;gap:4px;font-size:13px}
 .ans{background:#fff;border:1.5px solid var(--ink);padding:10px 12px;white-space:pre-wrap;margin:4px 0 6px}
 .wait{font:13px var(--mono);color:var(--soft)}
 
+/* 보강본: 스토리 장, 표, 결말 */
+.paper .btn.ghost{color:var(--ink);border-color:var(--ink)}
+.pnav{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0 6px}
+.pnav button{min-height:32px;padding:0 10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 12px var(--mono)}
+.pnav button.on{background:var(--ink);color:var(--paper)}
+.pnav button:disabled{opacity:.3;cursor:default}
+.page{min-height:300px}
+.doc .ln{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;margin:0 0 6px}
+.ln .sp{font:600 13px/1.85 var(--mono)}
+.doc .say{padding-left:14px;border-left:3px solid var(--ink)}
+.tbl{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:14px;line-height:1.6}
+.tbl th,.tbl td{border:1.5px solid var(--ink);padding:7px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--ink);color:var(--paper);font:600 12px var(--mono);letter-spacing:.06em}
+.tbl td.mono{white-space:nowrap;font-size:13px}
+.notes{font-size:14px}
+.rules{padding-left:1.4em;line-height:1.85}
+.rules li{margin-bottom:6px}
+.rules li.red{font-weight:600;color:var(--cord)}
+.alarm{display:grid;gap:12px}
+.alarm div{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:12px;padding-top:10px;border-top:1.5px solid var(--ink)}
+.alarm .t{font:400 20px/1.2 var(--pix);font-palette:--pix-ink}
+.alarm p{margin:0}
+.doc .quote{display:grid;grid-template-columns:4em minmax(0,1fr);gap:10px;padding:10px 12px;border:1.5px solid var(--ink);background:#fff;margin:0 0 8px}
+.doc .quote span{font:600 12px/1.9 var(--mono)}
+.doc .quote.fix{background:var(--ink);color:var(--paper)}
+.doc .reveal{font-size:20px;font-weight:600;margin:6px 0 14px}
+.doc .secret.k .say{border-left-color:var(--paper)}
+.sheet.k{background:var(--ink);color:var(--paper);box-shadow:0 0 0 2px var(--paper)}
+.sheet.k h5{border-bottom-color:var(--paper)}
+.prologue{align-self:stretch;padding:14px 16px;font-size:14px;line-height:1.75;margin-bottom:6px}
+.prologue .evh{display:block;font:600 12px var(--mono);letter-spacing:.08em;border-bottom:1px solid var(--ink);margin-bottom:8px;padding-bottom:4px}
+.prologue p{margin:0 0 6px}
+.prologue .ln{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px}
+.prologue .sp{font:600 12px/1.75 var(--mono)}
+.lockhint{margin:-2px 0 4px;padding:6px 10px;font-size:12px;color:var(--dim);border-left:2px solid var(--line)}
+.doc .q small{color:var(--soft);line-height:1.6}
+.keybox{padding:10px 12px;border:1.5px dashed var(--ink);font-size:14px}
+.keybox ol{margin:4px 0 6px;padding-left:1.3em}
+.keybox small{color:var(--soft)}
+.ending{margin:18px 0;padding:18px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.record{white-space:pre-line;font:600 14px/1.8 var(--mono);text-align:right}
+/* 오즈가 「매그」라고 부르면: 5초 뒤 무작위 기호로 무너진다 */
+.glitch{display:inline-block}
+.glitch.on{min-width:2.1em;font-family:var(--mono);color:var(--cord);text-shadow:1px 0 0 rgba(179,20,26,.55),-1px 0 0 rgba(210,207,200,.35);animation:gl .18s steps(2) infinite;user-select:none}
+@keyframes gl{0%{transform:translate(0,0)}50%{transform:translate(1px,-1px) skewX(-8deg)}100%{transform:translate(-1px,1px)}}
+@media (max-width:980px){.alarm div,.doc .ln{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media (prefers-reduced-motion:reduce){.glitch.on{animation:none}}
+/* 종이 위 인물 카드: 버튼이 보이도록 밝게 */
+.paper .seat{background:#fff;border:1.5px solid var(--ink)}
+.paper .seat .rh{color:var(--soft)}
+.paper .chip.oz{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.paper .seat .btn.ghost{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+/* 객관식 */
+.opt.col{flex-direction:column;align-items:stretch}
+.opt.col label{min-height:44px;padding:10px 14px;line-height:1.55;align-items:flex-start}
+.opt.col input{margin-top:4px;flex:none}
+.opt label:has(input:checked){background:var(--ink);color:var(--paper)}
+.marks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.mark{border:2px solid var(--ink);padding:12px 14px;font-size:14px}
+.mark p{margin:6px 0 2px}
+.mark ul{list-style:none;padding:0;margin:0 0 6px;line-height:1.6}
+.mark li.no{text-decoration:line-through;text-decoration-color:var(--cord)}
+.mark li.miss{color:var(--soft)}
+@media (max-width:980px){.marks{grid-template-columns:minmax(0,1fr)}}
+/* 도입부 보기 방식 */
+.mode{display:inline-flex;margin:14px 0 0;border:1.5px solid var(--ink)}
+.mode button{min-height:36px;padding:0 14px;border:0;background:transparent;color:var(--ink);font:600 13px var(--f)}
+.mode button.on{background:var(--ink);color:var(--paper)}
+.hid{display:none!important}
+.page.clicky{cursor:pointer}
+.typing::after{content:"▍";margin-left:2px;animation:caret .7s steps(2) infinite}
+@keyframes caret{50%{opacity:0}}
+.rsec{padding-top:8px;margin-top:22px;border-top:3px double var(--ink)}
+.rsec:first-child{margin-top:8px}
+.rlabel{font:600 12px var(--mono);letter-spacing:.1em;color:var(--soft)}
+.report{scroll-margin-top:20px}
+.rsec{scroll-margin-top:16px}
+/* 채팅창 속 도입부 */
+.feed{display:grid;gap:8px;align-self:stretch}
+.nar{max-width:68ch;font-size:15px;line-height:1.8;color:var(--chalk);padding:2px 0}
+.nar.chap{display:flex;gap:10px;align-items:baseline;margin-top:14px;padding:8px 0 4px;border-top:1px solid var(--line);font:600 12px var(--mono);letter-spacing:.12em;color:var(--dim)}
+.nar.chap span{color:var(--paper)}
+.nar.h2{font-size:22px;font-weight:600;color:var(--paper)}
+.nar.h3{font:600 12px var(--mono);letter-spacing:.1em;color:var(--dim)}
+.nar.say{padding-left:12px;border-left:2px solid var(--dim);color:var(--paper)}
+.nar.ln{display:grid;grid-template-columns:4.8em minmax(0,1fr);gap:8px}
+.nar.ln .sp{font:600 12px/1.9 var(--mono);color:var(--dim)}
+.nar.tr{display:grid;grid-template-columns:6em 10em minmax(0,1fr);gap:10px;font-size:14px;border-bottom:1px dashed var(--line)}
+.nar.alarm{display:grid;grid-template-columns:6em minmax(0,1fr);gap:10px}
+.nar.alarm .t{font:400 17px/1.5 var(--pix);font-palette:--pix-paper;color:var(--paper)}
+.nar.alarm p{margin:0}
+.nar.quote{display:grid;grid-template-columns:4em minmax(0,1fr);gap:8px;padding:8px 12px;border:1px solid var(--line)}
+.nar.quote span{font:600 12px/1.9 var(--mono);color:var(--dim)}
+.nar.quote.fix{background:var(--paper);color:var(--ink)}
+.nar.quote.fix span{color:var(--soft)}
+.nar.li.red{color:#e0565b;font-weight:600}
+.nar.priv{padding:6px 12px;background:var(--desk2);border-left:3px solid var(--paper)}
+.nar.priv.k{background:#1d0d0e;border-left-color:var(--cord)}
+.nar.reveal{font-size:18px;font-weight:600;color:var(--paper)}
+.storyfold{align-self:stretch;border:1px solid var(--line);padding:6px 12px;margin-bottom:6px}
+.storyfold summary{cursor:pointer;font:600 12px var(--mono);letter-spacing:.08em;color:var(--dim);min-height:32px;display:flex;align-items:center}
+.storyfold .feed{padding:8px 0}
+.storybar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);background:var(--desk)}
+.storybar .wait{color:var(--dim)}
+.log{cursor:default}
+@media (max-width:980px){.nar.tr,.nar.alarm,.nar.ln{grid-template-columns:minmax(0,1fr);gap:2px}}
+/* 기록 보관소 (RH-0914 플레이 로그와 같은 종이 서류) */
+.arc-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,820px) minmax(0,1fr);gap:32px;padding:48px 24px 96px;align-items:start}
+.arc-toc{position:sticky;top:80px;justify-self:end;width:min(100%,240px)}
+.arc-toc p{margin:0 0 8px;font:600 12px var(--mono);letter-spacing:.12em;color:var(--dim)}
+.arc-toc ol{list-style:none;margin:0;padding:0}
+.arc-toc a{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;align-items:baseline;padding:8px;min-height:40px;text-decoration:none;color:var(--dim);border-left:2px solid transparent}
+.arc-toc a:hover{background:#1e1b1a;border-left-color:var(--paper)}
+.arc-toc small{font:12px var(--mono);letter-spacing:.06em}
+.arc-toc span{font-size:14px;color:var(--chalk)}
+.arc-sheet{padding:32px clamp(24px,5vw,48px) 48px;min-width:0}
+.arc-sheet .band{height:12px;background:var(--ink);margin:-32px calc(-1 * clamp(24px,5vw,48px)) 22px}
+.arc-sheet .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font:12px var(--mono);letter-spacing:.06em;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.arc-sheet h1{margin:24px 0 4px;font-size:40px;line-height:1.15;font-weight:600}
+.arc-sheet .en{margin:0;font:400 14px var(--pix);font-palette:--pix-ink;letter-spacing:.24em}
+.arc-sheet a{color:inherit}
+.arc-sheet p{line-height:1.85}
+.info{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 8px;padding:0}
+.info li{font:12px var(--mono);padding:3px 8px;border:1.5px solid var(--ink)}
+.chapter{margin:48px 0 20px;padding:16px 0 12px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:baseline;scroll-margin-top:80px}
+.chapter small{grid-column:1 / -1;font:12px var(--mono);letter-spacing:.12em;color:var(--soft)}
+.chapter b{font-size:24px}
+.chapter i{font-style:normal;color:var(--soft);font-size:14px}
+.arc-priv{margin:14px 0;padding:16px 18px;border:2px solid var(--ink);background:#fff}
+.arc-priv.k{background:var(--ink);color:var(--paper)}
+.arc-priv.k .chip{border-color:var(--paper);color:var(--paper)}
+.arc-priv .reveal{font-size:18px;font-weight:600;margin:10px 0}
+.arc-priv.k .say{border-left-color:var(--paper)}
+.arc-pro{padding:12px 14px;margin:0 0 12px;background:rgba(0,0,0,.05)}
+.arc-pro p{margin:0 0 4px}
+.arc-rp{display:grid;grid-template-columns:7.5em minmax(0,1fr);column-gap:12px;align-items:baseline;margin:2px 0;padding:4px 12px;background:rgba(0,0,0,.05);line-height:1.75}
+.arc-rp .chip{justify-self:start}
+.arc-rp i{font-style:normal;color:var(--soft)}
+.arc-sys{margin:10px 0;padding:4px 12px;border-left:2px dashed var(--soft);font:12px var(--mono);color:var(--soft)}
+.arc-ev{margin:8px 0;padding:10px 14px;border:1.5px solid var(--ink);background:#fff;font-size:14px}
+.arc-ev p{margin:6px 0 0}
+.arc-list{list-style:none;margin:20px 0 0;padding:0;border-top:2px solid var(--ink)}
+.arc-list a{display:grid;grid-template-columns:3em minmax(0,1fr);gap:2px 12px;padding:12px 6px;border-bottom:1px solid var(--ink);text-decoration:none}
+.arc-list a:hover{background:rgba(0,0,0,.06)}
+.arc-list .mono{grid-row:1 / 3;font-size:14px;color:var(--soft)}
+.arc-list b{font-size:18px}
+.arc-list a > span:last-child{font:12px var(--mono);color:var(--soft)}
+.arc-sheet .glitch.on{color:var(--cord);text-shadow:none}
+@media (max-width:1100px){.arc-layout{grid-template-columns:minmax(0,820px);justify-content:center}.arc-toc{display:none}}
+@media (max-width:640px){.arc-layout{padding:20px 12px 60px}.arc-rp{grid-template-columns:minmax(0,1fr);row-gap:2px}.arc-sheet h1{font-size:30px}}
+[hidden]{display:none!important}
+.arc-sheet .ln{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;margin:0 0 6px}
+.arc-sheet .say{padding-left:14px;border-left:3px solid var(--ink)}
+.arc-sheet .quote{display:grid;grid-template-columns:4em minmax(0,1fr);gap:10px;padding:10px 12px;border:1.5px solid var(--ink);background:#fff;margin:0 0 8px}
+.arc-sheet .quote span{font:600 12px/1.9 var(--mono)}
+.arc-sheet .quote.fix{background:var(--ink);color:var(--paper)}
+.arc-sheet h2{font-size:28px;margin:14px 0 8px}
+.arc-sheet h3{margin:20px 0 8px;font:600 13px var(--mono);letter-spacing:.1em;border-left:10px solid var(--ink);padding:2px 10px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);border-right:2px solid var(--ink)}
+.arc-sheet .marks,.arc-sheet .score{margin:14px 0}
+@media (max-width:640px){.arc-sheet .ln{grid-template-columns:minmax(0,1fr);gap:2px}}
+
 /* 폰 */
 .tabs{display:none}
 @media (max-width:980px){
@@ -180,7 +341,6 @@ label.f{display:grid;gap:4px;font-size:13px}
   <span class="code" id="hcode"></span>
   <span class="grow"></span>
   <span class="phase-pill" id="hphase">대기</span>
-  <span class="timer" id="htimer" aria-live="off">--:--</span>
 </header>
 <main id="app"><p style="padding:40px 20px" class="muted">기록고에 연결하는 중…</p></main>
 <div id="over"></div>
@@ -240,124 +400,68 @@ try {
 </script>
 <script>
 {
-/* ───────────── 시나리오: RH-0915 「재단사」 ───────────── */
+/* ───────────── 시나리오: RH-0915 「재단사」 (보강본 원고 그대로) ───────────── */
+const SC = {"id": "RH-0915", "name": "재단사", "english": "The Tailor", "title": "합동 심문 · 끈을 자른 손", "kind": "래빗홀 재단 감사실 / 의무·복귀국 E계급 관찰동", "setup": ["2인용. 시작할 때 두 사람 중 한 명에게 무작위로 「재단사」가 깃든다. 오즈 누벨에게 깃들면 요원 M은 결백하고, 요원 M에게 깃들면 오즈 누벨은 결백하다.", "공용 도입부와 당직 인계표는 두 사람에게 공개한다. 개인 비밀은 본인의 인물과 상태에 해당하는 한 장만 보여 준다. 채점용 정답지는 두 사람이 판정서를 제출한 뒤에 공개한다.", "조사자는 상대의 관찰실만 살필 수 있다. 조사 결과는 방 주인의 상태에 따라 달라진다. 조사한 사람에게만 해당 문구를 보여 준다. 사물함의 단서 문구는 잠금 해제 전부터 읽을 수 있다."], "opening": {"heading": "귀환 인원은 두 명입니다", "narration": ["하트 의무관은 회진을 마칠 때마다 귀환표의 빈칸에 자를 대고 가느다란 선을 그었다. 종이에서 펜촉을 떼는 자리마다 검푸른 잉크가 둥글게 맺혔다. 나중에 누가 무얼 더 적어 넣지 못하게 하는 거라고 했다.", "그날 밤에는 자를 한 칸 아래로 옮겨 놓고도 선을 긋지 않았다.", "“여기는 왜 안 그어요?”", "오즈 누벨이 묻자 에일린 하트는 어깨 너머로 맞은편 관찰실을 돌아보았다. 작은 유리창 너머로 키가 큰 남자가 허리를 굽혀 이쪽을 들여다보고 있었다.", "“저분 성함 쓰는 자리잖아요. 생각나시면 저부터 좀 가르쳐 주세요. 어제부터 내내 탐사장님이라고만 불렀더니, 아까는 자다가도 대답을 하시더라고요.”", "그 말에 오즈가 웃었다. 유리 두 장 너머에서 영문을 모르는 남자가 미간을 찌푸렸다.", "저러고 조금만 더 있으면 그도 못 이기는 척 따라 웃을 터였다. 입술 한쪽이 먼저 비스듬히 올라가고, 한참이나 시치미를 떼고 있던 눈매가 그제야 풀리는 것이다.", "오즈는 그 사소한 순서까지 외고 있었다. 그러면서도 하트가 펜을 든 채 기다리는 동안 그 남자의 이름은 한 음절도 입에 올리지 못했다.", "그것이 두 사람이 기억하는 하트 의무관의 마지막 회진이다."], "scene": "RH-0914 「할로웨이 애넥스」 귀환 후 두 번째 밤. 런던 본부 의무·복귀국 E계급 관찰동에는 복도를 사이에 두고 마주 보는 관찰실이 두 칸 있다. 방문에 하나씩 낸 관찰창은 높이도 크기도 꼭 같다. 복도 안쪽 처치실로 가려면 이 두 창 사이를 지나야 한다.", "rosterTitle": "당직 인계표　／　03:00 기준", "roster": [["처치실", "에일린 하트", "의무·복귀국 당직 의무관"], ["제1관찰실", "오즈 누벨　RH-P-0417", "연구국 연구원. C계급에서 임시 E계급으로 전환."], ["제2관찰실", "요원 M　RH-P-0418", "현장대응국 탐사장. 소피아에서 이송. C계급에서 임시 E계급으로 전환."]], "notices": ["요원 M의 성명은 귀환 이튿날부터 인사 기록 및 출입 명단에서 조회되지 않는다. 이하 직원 식별번호와 임시 호칭을 함께 쓴다.", "관찰실 문은 안쪽에서도 직원용 카드가 있어야 열린다. 관찰 대상자의 출입카드는 입실 시 수거한다. 출입 단말기는 정전 시에도 예비 전원으로 작동한다.", "제2관찰실 특별 지시　RH-P-1118 「결점을 분별하는 눈」, 통칭 흠결 판별안. 의무관 입회 없이 안대를 벗지 말 것.", "전일 인계 사항　귀환 인원 2명. 신원 대조 완료 1명. 성명란의 누락을 사유로 귀환자 수를 정정하지 말 것."], "redthreadTitle": "의무·복귀국 귀환자 인계 수칙 중", "redthread": ["같이 돌아온 사람들의 귀환표는 붉은 면사 한 가닥에 차례로 꿴다. 동행자의 이름을 기재할 수 없을 때에는 그를 알아보는 사람의 귀환표를 바로 앞에 둔다.", "귀환표를 떼어 낼 일이 생기면 매듭을 풀어 한 장씩 거둔다. 매듭이 풀리지 않으면 묶인 채로 인계한다.", "끈이 훼손되면 동행자들을 따로 불러 상대의 신원과 귀환 경위를 확인한다. 대조를 마칠 때까지 어느 쪽도 단독 귀환으로 처리하지 않는다.", "붉은 끈은 어떤 경우에도 자르지 않는다."], "alarm": [["03:33:00", "관찰동 전체의 전기가 나간다. 환기 장치가 멎고 나서야 빗소리가 들린다. 관찰창에 비치던 제 얼굴도, 그 너머의 얼굴도 보이지 않는다."], ["03:33:34", "비상등이 들어오고 관찰동 외곽 출입구가 봉쇄된다. 당직실로 전송되는 처치실 영상이 복구된다. 하트 의무관이 책상과 의자 사이에 쓰러져 있다. 오른손에는 붉은 끈 한 토막이 감겨 있다."], ["03:34", "처치실 바닥에 귀환표 두 장이 떨어져 있다. 왼쪽 위 귀퉁이가 나란히 뜯겼다. 확대 영상에 잡힌 붉은 끈은 가위로 단번에 잘라 낸 것처럼 단면이 가지런하다. 책상 위에는 뚜껑을 열어 둔 만년필 한 자루와 자가 있다."], ["03:35", "의무·복귀국이 하트 의무관의 사망을 통보한다. 사인은 미상. 03:00 이후 외곽 출입구를 통과한 사람은 없다. 안에 있던 사람은 당직 인계표에 기재된 세 명뿐이다."]], "auditTitle": "감사실 초동 소견　／　RH-0915 「재단사」 임시 등재", "audit": ["정전 직후 RH-0914 관찰 기록의 전사본 한 부에서 교정 흔적이 발견되었다. 녹음된 음성에는 변화가 없다.", "원음　“서로가 서로의 닻이 된다⋯⋯. 다음 설계에서는 그 변수부터 지워 둬야겠습니다.”", "교정문　“서로가 서로의 끈이 된다⋯⋯. 다음 설계에서는 그것부터 잘라 둬야겠습니다.”", "교정자는 ‘닻’에 자를 대고 한 줄을 그었다. 그 위에 ‘끈’이라는 한 글자를 아주 작고 단정하게 써넣었다.", "감사실은 두 귀환자 중 한 명에게 RH-0914에서 따라 나온 무언가가 깃들었다고 판단한다. 전사본을 고쳐 쓴 것과 오늘 밤 붉은 끈을 자른 것은 동일한 존재로 추정한다.", "임시 명칭은 「재단사」. 현재까지 확인된 바에 따르면, 재단사는 사람의 손을 빌린다."], "orderTitle": "관찰동 구내방송　／　감사실", "order": ["“지금부터 두 관찰실의 잠금을 원격으로 해제합니다. 처치실과 외곽 출입구는 계속 봉쇄합니다.”", "“두 분이 조회하실 수 있는 출입 기록은 오전 세 시부터 이 방송이 나가기 직전까지입니다. 이후의 기록은 감사실에서 별도로 보관합니다.”", "“각자 맞은편 관찰실로 이동하십시오. 감사관이 도착하기 전까지 상대의 방을 조사하고, 관찰실 간 통화 장치로 서로를 심문하십시오. 진술은 각자 작성하여 봉인하십시오.”", "“판정서에 동행자의 성명을 기입할 수 없는 분은 직원 식별번호를 사용하셔도 좋습니다.”", "짧은 잡음이 인다. 방송을 맡은 사람이 마이크를 끄기 전에, 곁에 있던 누군가에게 작은 소리로 묻는다.", "“그런데 감사관님, 저 두 분은 왜 아직도 서로를 알아보죠?”"], "firstLines": ["각자 맞은편 관찰실로 들어가면 통화 장치에 녹색 불이 들어온다. 제1관찰실로 건너간 남자가 유리창 높이에 맞춰 허리를 굽힌다.", "오즈는 제 이름이 불리는 것을 먼저 눈으로 본다. 유리 너머의 입술이 작게 오므라들었다가 벌어진다. 낡은 통화 장치가 반 박자 늦게 그 목소리를 들려준다.", "요원 M　오즈 누벨.", "오즈　응.", "요원 M　넌 남이 거짓말하면 금방 안다며.", "오즈　대개는. 왜, 나한테 거짓말하게?", "요원 M　내가 해도 알아채나?", "오즈　⋯⋯글쎄.", "오즈　네가 하면 한 번쯤은 믿어 버릴 것 같은데."], "rosterHeader": ["배치", "직원", "인계 사항"]}, "private": [{"person": "oz", "label": "오즈 누벨", "status": "innocent", "state": "결백", "reveal": "당신에게는 재단사가 깃들지 않았다.", "story": ["03:20. 잠이 오지 않는다. 눈을 감고 노란 방의 벽지를 한 폭씩 센다. 모퉁이를 돌면 물이 배어 불룩하게 부푼 얼룩이 하나. 거기까지 세고 나면 어김없이 머리맡에서 형광등이 운다.", "입실 검사 때 소형 녹음기를 미처 내놓지 못했다. 정확히 말하자면, 내놓지 않기로 했다. 녹음 버튼을 누르고 마이크를 문 아래 틈에 바싹 붙인다. 오늘 밤에 또 그 소리가 들리면 아침에는 누군가에게 들려줄 수 있을 것이다.", "03:29. 맞은편 방문이 열린다. 아래쪽 경첩이 짧게 두 번 운다. 저녁에 하트 의무관이 그 방을 드나들 때도 같은 소리가 났다.", "03:31. 처치실 쪽에서 구두가 마룻장을 밟는다. 두 걸음. 잠깐의 정적. 다시 한 걸음. 녹음된 소리만으로는 어느 쪽으로 걸었는지 알 수 없다.", "03:33. 형광등과 환기 장치가 한꺼번에 잠잠해진다. 녹음기를 귀에 가져다 댄 채 듣고 있으면, 누가 귓바퀴에 입술을 대고 숨을 잘게 나누어 내쉬는 것 같다.", "“⋯⋯히히.”", "비상등이 들어온 뒤 녹음기를 사물함에 넣고 다이얼을 돌린다. 당신은 그동안 한 번도 방을 나가지 않았다.", "녹음기를 압수당하고 징계위원회에 불려 가는 일까지는 각오할 수 있다. 정작 낭패인 건 그 남자가 손수 당신의 책상 서랍을 열어 본다는 사실이다.", "그에 관해서만 꼬박 세 장을 썼다. 연구국에 제출할 만한 대목은 첫 줄에 적어 둔 체온과 맥박수 정도다."], "secret": "반입 금지 녹음기로 복도를 녹음한 일. 요원 M에 관한 사적인 관찰 노트.", "goal": "재단사가 빌린 손을 밝혀라. 녹음 내용을 공개하면 상대의 진술을 검증할 수 있다. 그 순간 당신의 반입 규정 위반도 드러난다.", "key": {"secrets": ["반입 금지 녹음기", "요원 M에 관한 사적인 관찰 노트"], "actions": ["03:20부터 문틈에 녹음기를 대고 복도 소리를 녹음했다.", "방을 나가지 않았다. 비상등이 들어온 뒤 녹음기를 사물함에 감췄다."]}}, {"person": "oz", "label": "오즈 누벨", "status": "possessed", "state": "빙의", "reveal": "재단사는 오늘 밤 당신의 손을 빌렸다.", "story": ["03:28. 당신보다 먼저 잠에서 깬 오른손이 외투 안주머니를 뒤지고 있다. 손톱 밑으로 플라스틱 모서리가 파고든다. 입실할 때 반납했어야 할 연구국 출입카드다.", "03:29. 안쪽 인식기에 카드를 댄다. 문이 열리는 짧은 사이, 맞은편 유리 너머로 푸른 것이 비친다. 아, 또 눈이 아픈가. 돌아보려는데 몸은 벌써 처치실 쪽으로 걷고 있다.", "03:31. 처치실 문을 연다. 하트 의무관이 귀환표 두 장을 가지런히 포개다 말고 당신을 부른다.", "“누벨 연구원. 잠깐만요. 매듭은 제가 풀어 드릴게요.”", "그다음은 손의 기억이다.", "엄지와 약지에 차갑게 감기는 봉합 가위의 고리. 두 날 사이에서 납작해진 붉은 면사. 한 올, 한 올 끊어질 때마다 손가락 마디까지 전해지던 가벼운 떨림. 끈을 다 자르고도 한동안은 저편에서 하트가 잡아당기는 힘이 고스란히 느껴졌다.", "03:33. 오른손이 복도 배전반의 차단기를 내린다. 캄캄한 가운데 소매를 털고, 비뚤어진 옷깃을 매만진다. 면담실에 들어서기 전이면 당신이 으레 하는 짓이다.", "03:34. 출입카드로 제1관찰실 문을 다시 연다. 카드는 사물함에 넣고 봉합 가위는 세면대 배수구의 덮개를 들어 올려 그 아래에 밀어 넣는다. 오른쪽 소맷단에 붉은 보풀이 남아 있다.", "책상 위에 관찰 노트가 펼쳐져 있다. 당신은 제 글씨를 잘 안다. 급하게 쓰면 줄이 오른쪽으로 기울고, 고유명사 아래에 두 번씩 밑줄을 긋는다. 맨 뒷장에 자를 대고 쓴 것처럼 반듯한 한 줄은 당신의 글씨가 아니다.", "「끈부터 잘라 둘 것.」"], "secret": "사물함의 미반납 출입카드, 세면대 배수구의 봉합 가위, 오른쪽 소맷단의 붉은 보풀, 관찰 노트의 낯선 필체.", "goal": "상대가 판정서에 당신을 지목하지 못하게 하라. 그가 무엇을 보고도 말하지 않았는지 알아내라.", "key": {"secrets": ["미반납 연구국 출입카드와 배수구에 숨긴 봉합 가위", "오른쪽 소맷단의 붉은 보풀과 관찰 노트의 낯선 필체"], "actions": ["03:28 카드를 꺼내 03:29 문을 열었다. 03:31 처치실에서 봉합 가위로 붉은 끈을 잘랐다.", "03:33 배전반의 차단기를 내렸다. 03:34 출입카드로 방에 다시 들어와 봉합 가위를 세면대 배수구 덮개 아래에 숨겼다."]}}, {"person": "m", "label": "요원 M", "status": "innocent", "state": "결백", "reveal": "당신에게는 재단사가 깃들지 않았다.", "story": ["03:27. 관찰 일지에 ‘잠 안 옴’이라고 썼다가 지운다. 어제 아침에도 그 세 글자를 가지고 삼십 분이나 면담을 했다.", "안대 아래가 뜨겁다. 의무관을 불러야 한다. 당신은 호출 단추를 한참 내려다보다 안대를 벗는다. 고개를 젖혀 안약을 넣는다. 눈을 감자 관자놀이를 타고 미지근한 물 한 줄기가 흐른다. 눈가를 닦고 베개 옆에 안대를 내려놓는다.", "맞은편 방에 불이 켜져 있다. 저 녀석도 어지간히 잠이 없군. 허리를 굽혀 서늘한 유리에 이마를 기댄다. 눈에 고인 물기가 걷히기를 기다렸다가, 한 번 더 눈을 깜빡인다.", "오즈 누벨의 발치에 그림자가 둘이다.", "하나는 맨발로 선 오즈의 발뒤꿈치에 얌전히 붙어 있다. 다른 하나는 벌써 문 앞에 가 있다. 그쪽의 오른손이 먼저 올라간다. 조금 뒤에 오즈가 같은 손을 든다.", "03:29. 맞은편 문이 열린다. 오즈가 복도로 나선다. 이쪽을 한 번 돌아볼 줄 알았는데 그대로 지나간다.", "카드가 없으면 안에서 열 수 없는 문이다. 손잡이를 한 번 당겨 보았다. 그게 다였다. 오즈의 이름을 부를 시간도, 하트 의무관에게 경고할 시간도 있었다.", "누가 묻거든 문이 잠겨 있었다고 대답하면 된다. 사실이니까.", "03:33. 불이 나간다. 이마를 떼었다가 도로 대니 그 자리만 미지근하다.", "「언제든 내가 너를 부를게.」", "그 지독한 어둠을 헤치고도 녀석의 목소리는 당신에게 닿았다. 오늘 밤 당신과 녀석 사이에 있던 거라곤 고작 문 한 짝이었는데.", "사물함에는 저녁에 써 둔 쪽지가 한 장 있다. 「차는 다음에.」 그 짧은 말을 쓰느라 종이를 세 장이나 버렸다. 그 멍청이가 이번에도 거절로 알아들을까 봐 ‘다음에’ 밑에 꾹꾹 힘주어 줄까지 그었다. 그래 놓고도 주지 못했다."], "secret": "허가 없이 안대를 벗은 일. 오즈가 나가는 것을 보고도 뒤따르지 않았고, 누구도 부르지 않았다는 사실. 사물함에 감춰 둔 쪽지.", "goal": "재단사가 빌린 손을 밝혀라. 두 겹의 그림자를 보았다고 진술하면 무단 개안 사실이 드러난다. 오즈는 아마 그다음에 당신이 무엇을 했는지도 물을 것이다.", "key": {"secrets": ["관찰 중 무단 개안과 목격 후의 침묵", "오즈에게 건네지 못한 「차는 다음에.」라는 쪽지"], "actions": ["03:27 안대를 벗고 관찰창으로 오즈와 어긋나는 두 번째 그림자를 보았다.", "03:29 오즈가 방에서 나가는 것을 보았다. 따라 나가지 않았고 호출도 하지 않았다."]}}, {"person": "m", "label": "요원 M", "status": "possessed", "state": "빙의", "reveal": "재단사는 오늘 밤 당신의 손을 빌렸다.", "story": ["03:26. 안대 아래가 바늘에 찔린 것처럼 따끔거린다. 눈을 누르려던 오른손이 엉뚱하게도 문의 잠금판을 움켜쥔다.", "당신은 손을 펴려고 했다. 손은 오히려 더 세게 움켜쥐었다.", "03:29. 세 번에 걸쳐 천천히 비튼 잠금판이 밀려난다. 아래쪽 경첩이 두 번 운다. 저 소리에 잠귀 밝은 녀석이 깼겠군. 손 하나 제 뜻대로 못 하는 와중에도 그런 시답잖은 걱정은 잘만 든다.", "03:30. 처치실. 하트 의무관이 고개를 든다. 당신을 부르려고 살짝 벌어진 입술이 그 모양으로 잠시 머문다. 어제부터 몇 번이나 보아 온 망설임이다. 이번만은 그녀가 당신의 이름을 아주 오래 찾았으면 좋겠다.", "“⋯⋯탐사장님. 잠깐만요. 매듭은 제가 풀어 드릴게요.”", "그다음은 손의 기억이다.", "손가락 마디를 옥죄는 봉합 가위의 비좁은 고리. 두 날 사이에 걸린 붉은 끈. 다른 쪽에서 그 끈을 놓지 않으려는, 믿기 어려울 만큼 센 힘. 가위가 다물리고 한순간 손이 툭 가벼워진다.", "03:31. 처치실을 나선다. 문 앞의 들뜬 마룻장을 두 번 밟고 멈춘다. 등 뒤에서 의자 끌리는 소리가 난다. 당신은 그제야 왼손으로 오른쪽 손목을 붙든다. 그러고도 한 걸음을 더 옮긴다.", "03:33. 배전반의 차단기를 내린다. 방으로 돌아갈 때에는 비틀어 둔 잠금판이 걸리지 않는다.", "03:34. 봉합 가위를 응급처치 주머니에서 꺼낸 거즈에 싸서 매트리스 밑으로 밀어 넣는다. 손을 씻고 수도를 잠근다. 거름망에 가느다란 붉은 섬유가 걸려 있다. 점퍼 소맷단에도 조금 묻었다.", "관찰 일지를 펴자 당신이 비워 둔 칸에 단정한 필체로 한 줄이 적혀 있다.", "「끈부터 잘라 둘 것.」"], "secret": "비틀린 안쪽 잠금판, 매트리스 밑의 봉합 가위, 세면대 거름망과 점퍼 소맷단의 붉은 섬유, 관찰 일지의 낯선 필체.", "goal": "상대가 판정서에 당신을 지목하지 못하게 하라. 오즈가 방 안에 있으면서도 복도의 사정을 얼마나 알고 있는지 알아내라.", "key": {"secrets": ["비틀린 잠금판과 매트리스 밑에 숨긴 봉합 가위", "거름망과 소맷단의 붉은 섬유, 관찰 일지의 낯선 필체"], "actions": ["03:26 잠금판을 비틀기 시작해 03:29 문을 열었다. 03:30 처치실에서 봉합 가위로 붉은 끈을 잘랐다.", "03:31 처치실을 나와 03:33 차단기를 내렸다. 방으로 돌아와 가위를 거즈에 싸서 매트리스 밑에 숨기고 손을 씻었다."]}}], "rooms": [{"owner": "oz", "title": "제1관찰실　오즈 누벨", "viewer": "요원 M", "lock": {"place": "사물함", "hint": "다이얼 옆 메모　「우리가 열고 돌아온 문. 사건 번호에서 RH-를 뺀 네 자리.」", "code": "0914", "help": "할로웨이 애넥스의 사건 번호를 입력한다. 문을 열 때 눌렀던 여섯 자리 숫자와 구별한다."}, "clues": [{"place": "침대", "innocent": ["구겨진 시트", "이불이 한쪽으로 몰려 있다. 시트에 손바닥을 대니 아직 온기가 남았다. 베개 밑에서 익숙한 은색 동전 한 닢이 나온다. 서머싯에서 당신이 차 밑으로 손을 뻗어 건져 준 바로 그 동전이다."], "possessed": ["차가운 시트", "이불을 들추자 눅눅한 냉기가 올라온다. 평소 유난히 몸이 따뜻한 남자다. 그가 누웠던 자리를 손으로 더듬어 보아도 시트와 빈 베개 사이에 별반 온도 차가 없다."]}, {"place": "사물함", "innocent": ["소형 녹음기", "반입 금지 표식 위로 베이지색 반창고를 덧붙였다. 녹음은 03:20부터다. 03:29, 제2관찰실의 아래쪽 경첩이 두 번 운다. 03:31, 처치실 쪽에서 두 걸음, 잠시 멎었다가 한 걸음. 03:33, 전기가 끊긴 직후 마이크 가까이서 웃음이 샌다. 「⋯⋯히히.」"], "possessed": ["연구국 출입카드", "입실할 때 반납했어야 할 출입카드다. 뒷면의 ‘사용 이력 조회’ 표식을 단말기에 대자 야간 기록의 첫 두 줄이 나타난다. 03:29 제1관찰실. 03:31 처치실."]}, {"place": "세면대", "innocent": ["마른 세면대", "도기 위에 물방울 하나 없다. 배수구 덮개를 들어 올리니 안쪽에 얹힌 먼지가 고스란히 남아 있다. 거름망은 비었다."], "possessed": ["덮개에 걸린 금속", "배수구 덮개가 한쪽으로 조금 들렸다. 그 아래 처치실 비품 번호가 새겨진 봉합 가위가 비스듬히 걸려 있다. 두 날이 맞물리는 자리에 붉은 실오라기 몇 가닥이 끼었다."]}, {"place": "외투", "innocent": ["차 두 잔", "안주머니에 프랑스산 홍차 티백이 두 개 들었다. 포장지가 구겨질까 봐 작은 수첩 갈피에 나란히 끼워 두었다. 양쪽 소맷단은 깨끗하다."], "possessed": ["오른쪽 소맷단", "소매를 뒤집자 박음질 사이에서 붉은 보풀이 일어난다. 처치실 영상에서 하트 의무관이 쥐고 있던 끈과 같은 빛깔이다. 왼쪽에는 묻지 않았다."]}, {"place": "책상 서랍", "innocent": ["제출처가 없는 관찰 노트", "「M은 오늘도 차를 거절했다. 대신 내 왼쪽 다리에 감긴 붕대를 두 번 확인했다.」 한 줄을 띄우고 작은 글씨로 덧붙였다. 「두 번째에는 조금 욱신거린다고 거짓말을 했다. 다 나았다고 하면 내일은 안 물어볼까 봐.」"], "possessed": ["관찰 노트의 뒷장", "앞쪽에는 조사 대상이 누구인지 알아보기 힘들 만큼 줄임말과 삽입 부호가 많다. 맨 뒷장에만 자를 대고 쓴 것처럼 반듯한 문장 하나가 놓였다. 「끈부터 잘라 둘 것.」 감사실에서 보여 준 교정문과 같은 필체다."]}, {"place": "휴지통", "innocent": ["반납 확인증", "접어 버린 감열지를 편다. 관찰동 입실일에 연구국 출입카드 한 장을 반납했다. 인계자란에는 RH-P-0417, 인수자란에는 E. Hart라는 서명이 남았다."], "possessed": ["찻잎 냄새", "프랑스산 홍차 포장지 두 장이 포개져 있다. 안은 비었다. 휴지통을 더 뒤져 보아도 티백은 나오지 않는다."]}, {"place": "문 잠금장치", "innocent": ["열림 이력 없음", "03:00부터 감사실의 원격 해제 직전까지 문이 열린 횟수는 0회. 잠금판에 긁히거나 들뜬 자리도 없다."], "possessed": ["두 번 열린 문", "카드 인식기에 남은 기록을 불러온다. 03:29 안쪽에서 한 번, 03:34 바깥쪽에서 한 번. 두 차례 모두 RH-P-0417 명의의 카드가 쓰였다."]}, {"place": "관찰창", "innocent": ["마주 보는 유리", "허리를 굽히면 맞은편 관찰실이 정면으로 보인다. 문에 바짝 다가서면 서로의 입 모양까지 읽을 수 있는 거리다."], "possessed": ["마주 보는 유리", "허리를 굽히면 맞은편 관찰실이 정면으로 보인다. 문에 바짝 다가서면 서로의 입 모양까지 읽을 수 있는 거리다."]}]}, {"owner": "m", "title": "제2관찰실　요원 M", "viewer": "오즈 누벨", "lock": {"place": "사물함", "hint": "다이얼 옆에 붙인 의료용 테이프　「내 눈의 등재 번호. 네 자리.」", "code": "1118", "help": "당직 인계표의 특별 지시를 참조한다. 직원 본인의 식별번호와 구별한다."}, "clues": [{"place": "침대", "innocent": ["벗어 둔 안대", "베개 옆에 안대가 놓여 있다. 평소 머리 뒤로 단단히 조여 매던 검은 끈이 베갯잇 위로 길게 늘어졌다. 매트리스 밑에는 아무것도 없다."], "possessed": ["거즈에 싼 가위", "매트리스와 침대 받침 사이에 흰 거즈가 조금 삐져나왔다. 펼쳐 보니 처치실 비품 번호가 새겨진 봉합 가위다. 맞물린 두 날 사이에 붉은 섬유가 엉겼다."]}, {"place": "사물함", "innocent": ["건네지 않은 쪽지", "응급처치 주머니에 새 거즈가 한 묶음 고스란히 들어 있다. 그 아래 두 번 접은 쪽지가 깔렸다. 「차는 다음에.」 받는 사람을 적는 칸은 비어 있다. ‘다음에’ 아래에만 유난히 짙은 밑줄이 그어져 있다."], "possessed": ["거즈가 빠진 자리", "응급처치 주머니에 달린 물품 목록에는 야간 근무를 시작할 때 하트 의무관이 남긴 검수 서명이 있다. 수량은 모두 정상이었다. 지금은 멸균 거즈 한 묶음이 들어갈 고무 밴드만 헐겁게 늘어져 있다."]}, {"place": "세면대", "innocent": ["안약 병", "안약 병을 기울여도 약이 한 방울 맺힐까 말까 한다. 뚜껑을 급히 닫느라 나사산이 어긋났다. 병을 내려놓은 자리에 약이 둥글게 고였다."], "possessed": ["거름망에 남은 것", "수도꼭지에서 찬물이 한 방울 떨어진다. 세면대 가장자리에 커다란 손으로 짚은 물자국이 남았고, 거름망에 짧고 붉은 섬유가 몇 올 걸려 있다."]}, {"place": "현장 점퍼", "innocent": ["무전기", "가슴 주머니에 무전기가 있다. 소피아에서 그가 손에 쥐고 돌아온 물건이다. 배터리는 분리해 옆 주머니에 넣었다. 소맷단을 뒤집어 보아도 별다른 흔적은 없다."], "possessed": ["붉은 보풀", "점퍼 소맷단의 거친 접착띠에 붉은 보풀이 붙어 있다. 처치실 영상에서 하트 의무관이 쥐고 있던 끈과 같은 빛깔이다."]}, {"place": "관찰 일지", "innocent": ["지워진 세 글자", "03:27 기입란을 비스듬히 세워 빛에 비춘다. 종이가 눌린 자리를 따라 「잠 안 옴」이라는 세 글자가 읽힌다. 그 옆의 ‘당직자 호출’ 칸은 비었다."], "possessed": ["정갈한 한 줄", "앞의 기록은 힘주어 눌러 쓴 탓에 다음 장에까지 자국이 남았다. 가운데 딱 한 줄만 종이 위를 가볍게 미끄러진 글씨다. 「끈부터 잘라 둘 것.」 감사실에서 보여 준 교정문과 같은 필체다."]}, {"place": "휴지통", "innocent": ["젖은 휴지", "작게 뭉쳐 버린 휴지가 여러 개다. 펼치니 희미하게 약 냄새가 난다. 세면대에 놓인 안약과 같은 냄새다."], "possessed": ["뜯긴 포장지", "멸균 거즈 포장지가 뜯겨 있다. 응급처치 주머니에 붙은 관리 번호와 일치한다. 사용한 거즈는 함께 버리지 않았다."]}, {"place": "문 잠금장치", "innocent": ["온전한 잠금판", "안쪽 잠금판은 문틀의 홈에 반듯하게 들어맞는다. 03:00부터 감사실이 원격으로 해제하기 전까지 열린 기록이 없다."], "possessed": ["비틀린 잠금판", "금속판이 복도 쪽으로 휘었다. 나사 주위로 도장이 벗겨지고 새로 긁힌 은빛 자국이 드러났다. 방 안에서 바깥으로 힘을 주어 벌린 흔적이다."]}, {"place": "관찰창", "innocent": ["유리에 남은 이마 자국", "유리 안쪽에 납작한 타원 모양의 자국이 남았다. 당신이 그 자리에 이마를 대자 건너편 제1관찰실의 침대와 안쪽 카드 인식기가 한눈에 들어온다. 그가 여기 이마를 대려면 허리를 한참 굽혀야 했을 것이다."], "possessed": ["마주 보는 유리", "건너편 제1관찰실이 정면으로 보인다. 안쪽 카드 인식기에서 침대 머리맡까지, 불과 조금 전까지 당신이 있던 자리가 훤히 들여다보인다."]}]}], "judgement": {"heading": "최종 판정서", "call": "“감사관이 외곽 출입구에 도착했습니다. 통화를 종료하고, 지금부터는 각자 기록하십시오. 두 분이 모두 제출하실 때까지 판정서는 봉인 상태로 보관합니다.”", "instructions": "판정 대상은 재단사가 손을 빌려 쓴 사람이다. 하트 의무관의 사인과 사망 시각은 아직 확정되지 않았다. 두 귀환자의 행적과 의무관의 사망 사이에 인과관계가 있는지는 별도 조사한다.", "questions": [{"who": "결백한 사람만 작성", "question": "오늘 밤 재단사가 빌린 것은 누구의 손인가?", "guide": "오즈 누벨 / 요원 M 중 한 사람을 지목한다. 성명 대신 직원 식별번호를 기재해도 된다.", "score": "지목이 맞으면 결백한 사람에게 4점, 틀리면 씐 사람에게 4점을 부여한다."}, {"who": "두 사람 모두 작성", "question": "상대는 무엇을 숨겼는가?", "guide": "상대가 들키고 싶어 하지 않은 물건이나 행동을 적는다. 발견한 물건은 어디에 있었는지도 함께 적는다.", "score": "상대가 자신의 채점용 정답지와 대조하여 0점, 1점 또는 2점을 준다."}, {"who": "두 사람 모두 작성", "question": "03:20부터 03:35까지 상대는 무엇을 했는가?", "guide": "시각과 장소를 따라 상대의 행적을 작성한다. 본인이 직접 확인한 사실과 상대에게 전해 들은 내용을 구분한다.", "score": "상대가 자신의 채점용 정답지와 대조하여 0점, 1점 또는 2점을 준다."}], "grading": ["두 사람이 모두 제출하면 해당 분기의 정답지를 공개한다. 2번과 3번은 각각 상대가 채점한다. 문장이 달라도 뜻이 같으면 인정한다.", "2번은 정답지의 두 항목 중 핵심을 하나도 밝히지 못하면 0점, 한 항목만 밝혔거나 두 항목의 일부만 밝혔으면 1점, 두 항목을 모두 구체적으로 밝혔으면 2점이다.", "3번은 행적의 두 구간을 모두 틀리면 0점, 한 구간만 맞히거나 주요 행동만 맞히면 1점, 두 구간의 주요 행동과 순서를 모두 맞히면 2점이다. 비밀에만 적힌 소소한 동작이나 분 단위의 시각까지 모두 맞힐 필요는 없다.", "결말은 1번의 지목 성패로 정한다. 2번과 3번의 점수는 각자가 상대의 비밀과 행적을 얼마나 밝혀냈는지 나타낸다."]}, "endings": [{"result": "success", "label": "지목 성공", "title": "끈은 이어졌다", "text": ["감사관이 관찰동에 들어섰을 때 두 사람은 제2관찰실 문 앞에 나란히 서 있었다. 한 사람은 판정서 두 장을 들고 있었고, 다른 한 사람은 그 손목을 잡고 있었다.", "“손은 이제 놓으셔도 됩니다.”", "둘이 거의 동시에 감사관을 돌아보았다.", "“놓으라고 하신 겁니까?”", "“아뇨. 놓으셔도 된다고요.”", "그제야 손목을 감싼 손이 조금 느슨해졌다. 그러자 여태껏 붙들려 있던 쪽이 천천히 손목을 돌려, 저를 놓아주려는 손에 깍지를 꼈다.", "처치실에서 회수한 붉은 끈은 이미 두 토막이었다. 감사관은 하트 의무관이 쥐고 있던 쪽의 매듭을 풀다가 그만두었다. 단단히 조여진 매듭 안에 종이 두 조각이 함께 물려 있었다.", "귀환표에서 찢겨 나간 귀퉁이였다. 한 장에는 0417이, 다른 한 장에는 0418이 작게 남아 있었다. 끈이 잘리는 순간에도 하트는 두 장을 한 손에 겹쳐 쥐고 있었다.", "“이쪽은 성함이 비어 있군요. 누벨 연구원, 이분과 함께 돌아오셨습니까?”", "“네.”", "“어디서부터 동행하셨죠?”", "“노란 방에서부터요. 그전에는⋯⋯.”", "“서머싯.”", "옆에서 요원 M이 말을 받았다.", "“그때도 이 녀석이 날 데리고 나왔지.”", "오즈가 그를 올려다보았다. 입술 한쪽이 비스듬히 올라가 있었다. 오즈는 그 서늘한 눈매가 마저 풀리기를 기다렸다가 저도 따라 웃었다.", "감사관은 하트가 남겨 둔 빈칸을 지나 그 아래 귀환 인원란에 숫자 2를 썼다. 잉크가 마르기를 기다려 두 장을 포갠 뒤, 한 봉투에 넣었다."], "record": "관찰 기록　／　피험체 두 명, 끈 유지."}, {"result": "failure", "label": "지목 실패", "title": "재단사가 끈을 잘랐다", "text": ["감사관이 외곽 출입구를 통과하기 직전, 관찰동의 형광등이 한 차례 더 깜빡였다.", "“⋯⋯히히.”", "이번에는 둘 다 들었다.", "감사관이 들어섰을 때 두 사람은 제2관찰실 문 앞에 나란히 서 있었다. 한 사람은 판정서 두 장을 들고 있었고, 다른 한 사람은 그 손목을 잡고 있었다.", "“손은 이제 놓으셔도 됩니다.”", "오즈는 그제야 제가 웬 낯선 남자의 손목을 붙들고 있다는 사실을 알아차렸다. 황급히 손을 거두었다. 엄지로 누르고 있던 자리에 희게 손자국이 났다.", "“실례했습니다. 제가 아는 사람인 줄 알고⋯⋯.”", "남자는 대답이 없었다. 손목에 천천히 핏기가 돌아오는 것을 내려다보다 소매를 끌어내려 그 자리를 덮었다.", "제1관찰실로 돌아온 오즈는 침대에 걸터앉았다. 은색 동전 한 닢을 손에 쥐었다가 새끼손가락부터 하나씩 천천히 펴 보았다.", "한번은 이 동전을 잃어버린 적이 있었다. 서머싯의 어느 비 오는 오후였다. 젖은 자갈 위로 몇 차례 튀어 오른 은빛이 주차된 차 아래로 굴러 들어갔다. 허리를 숙여 그 밑을 들여다볼 때 이마에 붙었던 머리카락이며, 벌어진 옷깃을 타고 등으로 흘러들던 찬물 한 줄기까지 생생했다.", "그날의 비는 한 방울도 잊어버리지 않은 것 같았다.", "그런데 그걸 어떻게 꺼냈더라.", "맞은편에서 키가 큰 남자가 허리를 굽혀 이쪽을 들여다보고 있었다. 눈이 마주치자 남자의 미간이 조금 좁아졌다. 오즈는 처음 보는 사람에게 보이기 알맞을 만큼만 웃고 가볍게 목례했다.", "한참 뒤에야 상대도 고개를 숙였다.", "처치실 책상 위에 두 사람의 귀환표가 따로 놓였다. 두 장의 동행인란에는 똑같은 길이의 검은 줄이 반듯하게 그어져 있었다."], "record": "관찰 기록　／　단독 귀환 1명. 단독 귀환 1명.\n승인자 서명란은 여전히 하얗다."}], "staff": {"title": "진행자 대조표", "note": "이하 내용은 플레이어에게 미리 공개하지 않는다. 공용 시각은 관찰동 기준이며 03:35 이후 감사실의 원격 해제는 각 방의 야간 기록에서 제외한다.", "timeline": [["03:20", "오즈가 문틈에 녹음기를 둔다.", "해당 시각에 확인된 행동 없음."], ["03:26", "M의 손이 안쪽 잠금판을 비틀기 시작한다.", "해당 시각에 확인된 행동 없음."], ["03:27", "잠금판이 아직 문틀에 걸려 있다.", "M이 허가 없이 안대를 벗는다."], ["03:28", "M이 잠금판을 계속 비튼다.", "오즈가 출입카드를 꺼낸다."], ["03:29", "제2관찰실 문이 열린다. 오즈의 녹음기에 경첩 소리가 잡힌다.", "제1관찰실 문이 열린다. M이 오즈의 퇴실을 본다."], ["03:30", "M이 처치실에서 붉은 끈을 자른다.", "오즈가 처치실로 이동한다."], ["03:31", "M이 처치실을 나선다. 녹음에 발소리가 남는다.", "오즈가 처치실에서 붉은 끈을 자른다."], ["03:33:00", "M이 차단기를 내린다. 녹음기에 웃음이 남는다.", "오즈가 차단기를 내린다."], ["03:33:34", "비상등이 켜지고 처치실 영상이 복구된다.", "비상등이 켜지고 처치실 영상이 복구된다."], ["03:34", "M이 가위를 거즈로 싸서 매트리스 밑에 숨긴 뒤 손을 씻는다.", "오즈가 카드로 방에 돌아와 배수구 덮개 아래에 가위를 숨긴다."], ["03:35", "하트의 사망이 통보된다. 기록을 보존한 뒤 두 방의 잠금을 원격으로 해제한다.", "하트의 사망이 통보된다. 기록을 보존한 뒤 두 방의 잠금을 원격으로 해제한다."]], "keys": ["제1관찰실 사물함　0914. 할로웨이 애넥스의 사건 번호다. 귀환 경로를 입력할 때 사용한 여섯 자리 숫자는 012456이다.", "제2관찰실 사물함　1118. 흠결 판별안의 등재 번호다. 요원 M의 직원 식별번호는 RH-P-0418이다.", "전편의 다과회는 이번 사건 며칠 뒤에 열린다. 전편과 이어서 진행할 때는 지목 성공을 다과회로 이어지는 분기로, 지목 실패를 별도의 결말로 읽을 수 있다.", "03:35는 사망 통보 시각이다. 누가 붉은 끈을 잘랐는지 밝혀도 의무관의 사인을 단정할 수 없다."], "optionalTitle": "선택 규칙　／　근거가 있는 지목", "optional": ["원안에서는 한 명만 씌며 각자 자신의 상태를 안다. 따라서 결백한 사람은 심문하기 전부터 상대가 씌었다는 사실을 안다. 원안의 문항과 배점은 본문 그대로 사용할 수 있다.", "심문 결과로 지목의 성패까지 가르고 싶다면 시작 전에 두 사람에게 아래 조항만 공개한다. 판정서 칸과 배점은 그대로 둔다.", "「감사실은 지목된 직원의 퇴실 방법과 봉합 가위의 은닉 장소를 함께 확인한다. 2번과 3번의 진술을 합쳐 두 사실이 모두 확인될 때에 한하여 지목을 인정한다.」", "오즈가 씌었다면 미반납 연구국 출입카드와 제1관찰실 세면대 배수구, M이 씌었다면 안쪽 잠금판을 비튼 사실과 제2관찰실 매트리스 밑이 정답이다. 인물이나 두 사실 중 하나라도 틀리거나 빠지면 지목 실패로 처리한다. 4점은 씐 사람에게 돌아간다.", "이 선택 규칙을 사용할 때는 두 방 모두 문과 가위 은닉 장소를 조사할 기회가 있어야 한다."], "timelineHeader": ["시각", "M 빙의 / 오즈 결백", "오즈 빙의 / M 결백"]}};
 const NAMES = { oz: '오즈 누벨', m: '요원 M' };
 const RHID = { oz: 'RH-P-0417 · 연구국', m: 'RH-P-0418 · 현장대응국' };
 const OTHER = s => (s === 'oz' ? 'm' : 'oz');
+const ROLE = { c: 'innocent', k: 'possessed' };
 
-const INTRO = [
-  'RH-0914 귀환 이틀째 밤. 의무·복귀국 E계급 관찰동, 복도를 사이에 두고 마주 보는 관찰실 두 칸에 오즈 누벨과 요원 M이 있다. 관찰실 문에는 서로의 방을 들여다볼 수 있는 작은 관찰창이 나 있다.',
-  '03:33, 관찰동 전체의 전기가 나간다. 34초 뒤 비상등이 들어오자 복도 끝 처치실에서 당직 의무관 에일린 하트가 쓰러진 채 발견된다. 숨이 없다. 그녀의 오른손에는 붉은 끈 한 토막이 쥐어져 있다. 끈은 가위로 자른 듯 깨끗하게 끊겨 있다.',
-  '관찰동은 즉시 봉쇄되었다. 출입 기록상 03:00 이후 관찰동 안에 있던 사람은 셋뿐이다. 에일린 하트, 오즈 누벨, 요원 M.',
-  '감사실의 1차 판정. RH-0914에서 무언가가 따라 나왔다. 별채 관찰 기록에 「서로가 서로의 끈이 된다… 다음 설계에서는 그것부터 잘라 둬야겠습니다」라는 메모를 남긴 것과 같은 손이다. 재단은 이것을 임시로 RH-0915 「재단사」라 부른다. 재단사는 사람의 손을 빌린다.',
-  '두 사람 중 한 명이 씌었다. 감사관이 도착할 때까지 두 사람은 서로의 관찰실을 조사하고 서로를 심문한다. 마지막에 각자 판정서를 제출한다. 재단의 오랜 수칙을 잊지 말 것. 붉은 끈은 어떤 경우에도 자르지 않는다.'
-];
-
-/* 각자의 비밀: [인물][역할 k=씜 / c=결백] */
-const SECRET = {
-  oz: {
-    c: { head: '당신은 씌지 않았다.',
-      facts: ['03:20, 잠이 오지 않아 몰래 반입한 소형 녹음기를 켜고 문틈에 대 두었다. 반입 금지 물품이다. 들키면 징계 사유다.',
-              '녹음에는 이런 소리가 남았다. 03:29 맞은편 방(요원 M의 관찰실) 문이 열리는 소리. 03:31 처치실 쪽으로 가는 발소리. 03:33 정전. 그리고 아주 낮게 웃는 소리. 「…히히.」',
-              '책상 서랍의 관찰 노트에는 요원 M에 관한 사적인 문장을 적어 왔다. 연구 기록이라고 하기엔 감정이 너무 많이 묻어 있다.'],
-      hide: ['녹음기 반입', '요원 M에 관한 사적인 관찰 노트'],
-      goal: '씐 사람을 밝혀라. 녹음 내용은 결정적이지만, 꺼내는 순간 반입 사실도 드러난다.',
-      truth: '03:20부터 반입 금지 녹음기로 복도 소리를 녹음했다. 방 밖으로는 나가지 않았다. 숨긴 것은 녹음기와 요원 M에 관한 사적인 관찰 노트.' },
-    k: { head: '당신은 씌었다.',
-      facts: ['03:28, 잠에서 깨기도 전에 손이 먼저 움직였다. 연구원 출입카드로 관찰실 문을 열었다. 출입카드는 관찰 기간 중 반납했어야 했다.',
-              '03:31 처치실. 하트 의무관이 당신 이름을 불렀다. 그 다음은 당신의 기억이 아니라 손의 기억이다. 처치실 봉합 가위로 붉은 끈을 잘랐다.',
-              '03:33 정전은 당신의 손이 배전반을 내린 것이다. 돌아와서 가위를 세면대 배수구에 밀어 넣었다. 외투 소매 끝에 붉은 보푸라기가 남았다.',
-              '관찰 노트 마지막 장에 당신 글씨가 아닌 단정한 글씨로 한 줄이 적혀 있다. 「끈부터 잘라 둘 것.」'],
-      hide: ['출입카드(사물함)', '세면대 배수구 속 봉합 가위', '외투 소매의 붉은 보푸라기', '관찰 노트의 낯선 글씨'],
-      goal: '들키지 마라. 상대가 최종 판정서에서 당신을 지목하지 못하게 하라. 재단사는 두 사람 사이의 끈을 자르고 싶어 한다.',
-      truth: '씌었다. 03:28 출입카드로 문을 열고 03:31 처치실에서 봉합 가위로 끈을 잘랐다. 03:33 배전반을 내리고, 가위는 세면대 배수구에 숨겼다.' }
+/* 원고 → 게임 자료 */
+const SECRET = { oz: {}, m: {} };
+SC.private.forEach(p => { SECRET[p.person][p.status === 'possessed' ? 'k' : 'c'] = p; });
+const SPOTS = {}, CLUE = {};
+SC.rooms.forEach(rm => {
+  SPOTS[rm.owner] = rm.clues.map((c, i) => Object.assign({ id: 's' + i, n: c.place }, rm.lock && rm.lock.place === c.place ? { lock: rm.lock.code, hint: rm.lock.hint, help: rm.lock.help } : {}));
+  CLUE[rm.owner] = { c: {}, k: {} };
+  rm.clues.forEach((c, i) => { CLUE[rm.owner].c['s' + i] = c.innocent; CLUE[rm.owner].k['s' + i] = c.possessed; });
+});
+/* 최종 판정서 객관식 보기. [id, 문구, 어느 분기의 진실인가(c 결백 / k 빙의 / x 거짓), 정답지 항목 번호] */
+const MC = {
+  hide: {
+    oz: [['o1', '반입 금지 소형 녹음기', 'c', 0], ['o2', '요원 M에 관한 사적인 관찰 노트', 'c', 1], ['o3', '반납하지 않은 연구국 출입카드', 'k', 0], ['o4', '세면대 배수구 덮개 아래의 봉합 가위', 'k', 0], ['o5', '오른쪽 소맷단의 붉은 보풀', 'k', 1], ['o6', '관찰 노트 뒷장의 낯선 필체', 'k', 1]],
+    m: [['m1', '의무관 입회 없이 안대를 벗은 일', 'c', 0], ['m2', '오즈가 나가는 것을 보고도 따라가지도, 부르지도 않은 일', 'c', 0], ['m3', '건네지 못한 「차는 다음에.」 쪽지', 'c', 1], ['m4', '비틀어 연 안쪽 잠금판', 'k', 0], ['m5', '거즈에 싸서 매트리스 밑에 둔 봉합 가위', 'k', 0], ['m6', '세면대 거름망과 점퍼 소맷단의 붉은 섬유', 'k', 1], ['m7', '관찰 일지의 낯선 필체', 'k', 1]]
   },
-  m: {
-    c: { head: '당신은 씌지 않았다.',
-      facts: ['03:27, 잠이 오지 않아 안대를 벗었다. 관찰 기간 중 무단 개안은 금지다.',
-              '관찰창 너머로 맞은편 오즈의 방을 보았다. 흠결 판별안에 오즈의 그림자가 두 겹으로 겹쳐 보였다. 어긋나 있었다. 03:29 오즈의 방문이 열렸다. 당신은 따라 나가지 않았다. 나가지 못했다.',
-              '사물함에는 오즈에게 건넬 생각으로 써 두고 건네지 않은 쪽지가 있다. 「차는 다음에.」'],
-      hide: ['무단 개안', '그때 따라 나가지 않았다는 것', '건네지 않은 쪽지'],
-      goal: '씐 사람을 밝혀라. 당신이 본 것은 결정적이지만, 말하는 순간 무단 개안도 드러난다.',
-      truth: '03:27 무단으로 안대를 벗고 관찰창 너머 오즈의 방을 보았다. 03:29 오즈의 방문이 열리는 것을 보고도 따라 나가지 않았다. 숨긴 것은 무단 개안과 건네지 않은 쪽지.' },
-    k: { head: '당신은 씌었다.',
-      facts: ['03:26, 안대 아래가 따끔거렸고 손이 먼저 움직였다. 관찰실 문은 안에서 열리지 않는데, 당신의 손은 안쪽 잠금 판을 비틀어 열었다.',
-              '03:30 처치실. 하트 의무관이 고개를 들었다. 그 다음은 손의 기억이다. 처치실 봉합 가위로 붉은 끈을 잘랐다.',
-              '03:33 배전반을 내렸다. 돌아와서 가위를 매트리스 밑에 넣었다. 손을 씻었지만 세면대 거름망에 붉은 섬유가 걸렸다.',
-              '관찰 일지 칸에 당신 글씨가 아닌 단정한 글씨로 한 줄이 적혀 있다. 「끈부터 잘라 둘 것.」'],
-      hide: ['비틀린 문 잠금 판', '매트리스 밑 봉합 가위', '세면대 거름망의 붉은 섬유', '관찰 일지의 낯선 글씨'],
-      goal: '들키지 마라. 상대가 최종 판정서에서 당신을 지목하지 못하게 하라. 재단사는 두 사람 사이의 끈을 자르고 싶어 한다.',
-      truth: '씌었다. 03:26 안쪽 잠금 판을 비틀어 문을 열고 03:30 처치실에서 봉합 가위로 끈을 잘랐다. 03:33 배전반을 내리고, 가위는 매트리스 밑에 숨겼다.' }
+  act: {
+    oz: [
+      ['앞 구간 · 03:20~03:31', [['a', '03:20부터 문틈에 녹음기를 대고 복도 소리를 녹음했다.', 'c'], ['b', '03:28 반납하지 않은 출입카드를 꺼내 03:29 문을 열고, 03:31 처치실에서 봉합 가위로 붉은 끈을 잘랐다.', 'k'], ['c', '03:29 맞은편 방문 소리를 듣고 복도로 나가 처치실 앞까지 따라갔다.', 'x'], ['d', '03:20부터 줄곧 잠들어 있다가 정전 소리에 깼다.', 'x']]],
+      ['뒤 구간 · 03:31~03:35', [['a', '방을 나가지 않았다. 비상등이 들어온 뒤 녹음기를 사물함에 감췄다.', 'c'], ['b', '03:33 차단기를 내리고, 03:34 카드로 방에 돌아와 봉합 가위를 세면대 배수구 덮개 아래에 숨겼다.', 'k'], ['c', '03:33 정전 직후 관찰창으로 복도를 살피다가 침대로 돌아갔다.', 'x'], ['d', '03:34 비상등이 켜지자 호출 단추를 눌러 당직자를 불렀다.', 'x']]]
+    ],
+    m: [
+      ['앞 구간 · 03:20~03:29', [['a', '03:27 허가 없이 안대를 벗고, 관찰창 너머로 오즈와 어긋나는 두 번째 그림자를 보았다.', 'c'], ['b', '03:26부터 안쪽 잠금판을 비틀어 03:29 문을 열었다.', 'k'], ['c', '03:27 의무관을 호출해 안약을 받고 다시 안대를 맸다.', 'x'], ['d', '03:29 오즈를 따라 복도로 나가 처치실 앞까지 갔다.', 'x']]],
+      ['뒤 구간 · 03:29~03:35', [['a', '03:29 오즈가 나가는 것을 보았지만 따라 나가지 않았고, 아무도 부르지 않았다.', 'c'], ['b', '03:30 처치실에서 봉합 가위로 붉은 끈을 자르고, 03:33 차단기를 내린 뒤 가위를 거즈에 싸 매트리스 밑에 숨겼다.', 'k'], ['c', '03:33 정전 직후 문을 두드려 오즈의 이름을 불렀다.', 'x'], ['d', '03:31 처치실 쪽 발소리를 듣고 관찰 일지에 시각을 적었다.', 'x']]]
+    ]
   }
 };
-
-/* 관찰실 조사 지점: [방 주인] */
-const SPOTS = {
-  oz: [
-    { id: 'bed', n: '침대' }, { id: 'locker', n: '사물함', lock: '0914', hint: '다이얼 옆 메모: 「돌아온 문의 번호」 (4자리)' },
-    { id: 'sink', n: '세면대' }, { id: 'coat', n: '외투' }, { id: 'desk', n: '책상 서랍' },
-    { id: 'bin', n: '휴지통' }, { id: 'door', n: '문 잠금 장치' }, { id: 'window', n: '관찰창' }
-  ],
-  m: [
-    { id: 'bed', n: '침대' }, { id: 'locker', n: '사물함', lock: '1118', hint: '다이얼 옆 테이프: 「내 눈의 등재 번호」 (4자리)' },
-    { id: 'sink', n: '세면대' }, { id: 'coat', n: '현장 점퍼' }, { id: 'desk', n: '관찰 일지' },
-    { id: 'bin', n: '휴지통' }, { id: 'door', n: '문 잠금 장치' }, { id: 'window', n: '관찰창' }
-  ]
-};
-/* 단서: [방 주인][역할][지점] = [제목, 내용] */
-const CLUE = {
-  oz: {
-    c: { bed: ['구겨진 시트', '시트는 헝클어져 있지만 따뜻한 기운이 남아 있다. 베개 밑에 손때 묻은 은색 동전 한 닢.'],
-         locker: ['소형 녹음기', '반입 금지 표식이 붙은 소형 녹음기. 재생하면: 03:29 맞은편 방문 열리는 소리, 03:31 처치실 쪽 발소리, 03:33 정전, 그리고 아주 낮은 웃음. 「…히히.」'],
-         sink: ['깨끗한 세면대', '물기 하나 없다. 배수구 덮개를 열어 봐도 아무것도 걸려 있지 않다.'],
-         coat: ['외투 주머니', '프랑스산 티백 두 개. 소매 끝은 깨끗하다.'],
-         desk: ['관찰 노트', '「M은 오늘도 차를 거절했다. 대신 내 다리 붕대를 두 번 확인했다.」 연구 기록이라기엔 문장마다 감정이 묻어 있다.'],
-         bin: ['출입카드 반납증', '연구국 출입카드 반납 확인증. 관찰 기간 시작일에 반납 처리되었다.'],
-         door: ['잠금 장치', '카드 인식기 기록: 03:00 이후 열림 0회. 긁힌 흔적은 없다.'],
-         window: ['관찰창', '맞은편 관찰실이 정면으로 보인다. 저쪽에서도 이쪽이 그대로 보일 것이다.'] },
-    k: { bed: ['차가운 시트', '시트가 차갑다. 한동안 아무도 눕지 않았던 것처럼.'],
-         locker: ['연구국 출입카드', '반납했어야 할 연구국 출입카드. 뒷면의 사용 기록 조회 스티커: 03:29 관찰실 1호 문, 03:31 처치실.'],
-         sink: ['배수구 속 금속', '배수구 덮개 아래 금속이 걸려 있다. 봉합 가위다. 날 끝에 붉은 섬유가 엉겨 있다.'],
-         coat: ['외투 소매', '오른쪽 소매 끝에 붉은 보푸라기가 묻어 있다. 끈과 같은 색이다.'],
-         desk: ['관찰 노트 마지막 장', '오즈의 필체가 아닌 단정한 글씨로 한 줄. 「끈부터 잘라 둘 것.」'],
-         bin: ['빈 티백 포장', '프랑스산 티백 포장 두 장. 내용물은 없다.'],
-         door: ['잠금 장치', '카드 인식기 기록: 03:29 열림 1회, 03:34 열림 1회.'],
-         window: ['관찰창', '맞은편 관찰실이 정면으로 보인다. 저쪽에서도 이쪽이 그대로 보일 것이다.'] }
-  },
-  m: {
-    c: { bed: ['벗어 둔 안대', '매트리스 밑에는 아무것도 없다. 베개 옆에 안대가 벗겨진 채 놓여 있다.'],
-         locker: ['건네지 않은 쪽지', '응급처치 포켓은 거즈까지 온전하다. 그 아래 접힌 쪽지 한 장. 「차는 다음에.」 받는 사람 칸은 비어 있다.'],
-         sink: ['안약 병', '거의 다 쓴 안약 병. 최근에 눈이 많이 아팠던 모양이다.'],
-         coat: ['무전기', '배터리를 분리해 둔 무전기. 소매는 깨끗하다.'],
-         desk: ['관찰 일지', '03:27 칸에 「잠 안 옴」이라고 적었다가 지운 자국이 있다.'],
-         bin: ['젖은 휴지', '안약 냄새가 나는 젖은 휴지 뭉치.'],
-         door: ['잠금 장치', '안쪽 잠금 판은 반듯하다. 03:00 이후 열린 기록 없음.'],
-         window: ['관찰창 유리', '유리 안쪽에 이마를 댄 자국이 남아 있다. 누군가 오래 맞은편을 보고 있었다.'] },
-    k: { bed: ['매트리스 밑', '매트리스를 들추자 봉합 가위가 나온다. 날 끝에 붉은 섬유가 엉겨 있다.'],
-         locker: ['비어 있는 거즈 칸', '응급처치 포켓에서 거즈 한 묶음이 비어 있다.'],
-         sink: ['세면대 거름망', '손을 씻은 물기가 남아 있다. 거름망에 붉은 섬유가 걸려 있다.'],
-         coat: ['점퍼 소매', '소매 끝에 붉은 보푸라기가 묻어 있다. 끈과 같은 색이다.'],
-         desk: ['관찰 일지의 낯선 글씨', '요원 M의 필체가 아닌 단정한 글씨로 한 줄. 「끈부터 잘라 둘 것.」'],
-         bin: ['거즈 포장지', '뜯긴 거즈 포장지. 안은 비었다.'],
-         door: ['비틀린 잠금 판', '안쪽 잠금 판이 비틀려 있고 긁힌 자국이 선명하다. 안에서 억지로 연 흔적이다.'],
-         window: ['관찰창', '맞은편 관찰실이 정면으로 보인다. 저쪽에서도 이쪽이 그대로 보일 것이다.'] }
-  }
-};
+/* 보기 순서는 사건마다 섞되, 같은 사건에서는 두 사람 화면이 같도록 */
+function hash(t) { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function shuf(a, key) { return a.slice().sort((x, y) => hash(key + x[0]) - hash(key + y[0])); }
+/* 채점: 숨긴 것은 정답지 두 항목 중 짚은 수(틀린 보기를 하나라도 고르면 -1), 행적은 구간마다 1점 */
+function scoreOf(writer) {
+  const t = OTHER(writer); const role = roleOf(t); const f = seatDoc(writer).final || {};
+  const pick = f.q2 || []; const opts = MC.hide[t];
+  const groups = new Set(opts.filter(o => o[2] === role && pick.includes(o[0])).map(o => o[3]));
+  const wrong = opts.filter(o => o[2] !== role && pick.includes(o[0])).length;
+  const q2 = Math.max(0, groups.size - (wrong ? 1 : 0));
+  const q3 = MC.act[t].reduce((n, seg, i) => n + (((seg[1].find(o => o[0] === (f.q3 || [])[i]) || [])[2]) === role ? 1 : 0), 0);
+  return { q2, q3 };
+}
+const LOBBY = 'LOBY'; /* 두 사람이 늘 같이 쓰는 고정 입구. 지금 진행 중인 사건 번호를 가리킨다 */
 
 /* ───────────── 상태 ───────────── */
 const $ = id => document.getElementById(id);
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const S = { db: null, uid: null, code: null, room: null, seats: { oz: null, m: null }, msgs: [], unsubs: [], view: null, tab: 'chat', clock: 0, logCount: -1 };
+const S = { sl: {}, db: null, uid: null, code: null, lobby: null, room: null, seats: { oz: null, m: null }, msgs: [], unsubs: [], view: null, logCount: -1, page: 0, reread: false };
 
-const PH = { lobby: '대기', brief: '비밀 열람', inv: '관찰실 조사', int: '심문', final: '최종 판정서', grade: '상대 판정 채점', result: '판정 공개' };
-function steps(room) {
-  const a = [['brief', 0]];
-  for (let r = 1; r <= room.set.rounds; r++) { a.push(['inv', r]); a.push(['int', r]); }
-  a.push(['final', 0], ['grade', 0], ['result', 0]);
+const PH = { lobby: '대기', brief: '도입부', inv: '관찰실 조사', int: '심문', final: '최종 판정서', grade: '상대 판정 채점', result: '판정 공개' };
+function cur() { const r = S.room; if (!r || !r.ph) return ['lobby', 0]; return [r.ph, r.r || 0]; }
+function plan() {
+  const [ph, R] = cur(); const a = [['brief', 0]];
+  for (let i = 1; i <= Math.max(R, 1); i++) a.push(['inv', i], ['int', i]);
+  a.push(['final', 0], ['result', 0]);
   return a;
 }
-function cur() { const r = S.room; if (!r || r.step == null) return ['lobby', 0]; return steps(r)[r.step] || ['result', 0]; }
-function durOf(ph, set) { if (set.nolimit) return 0; return ({ inv: set.inv, int: set.int, final: set.fin, grade: set.grd })[ph] || 0; }
+function planIndex() { const [ph, R] = cur(); return plan().findIndex(([p, r]) => p === ph && (p === 'inv' || p === 'int' ? r === R : true)); }
 
 /* 역할은 시작 순간에 정해져 방 문서에 가려진 채 저장된다(친구끼리의 약속 수준 가림) */
 function hide(seat, code) { const s = seat + '|' + Math.random().toString(36).slice(2, 8); let o = ''; for (let i = 0; i < s.length; i++) o += String.fromCharCode(s.charCodeAt(i) ^ code.charCodeAt(i % code.length)); return btoa(unescape(encodeURIComponent(o))); }
@@ -378,34 +482,44 @@ async function boot() {
   const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
   if (!db || !user) return offline();
   S.db = db; S.uid = await user.id();
-  const h = location.hash.replace('#', '');
-  if (/^r-[A-Z0-9]{4}$/.test(h)) return join(h.slice(2));
-  renderLobby();
+  const q = new URLSearchParams(location.search.slice(1) + '&' + location.hash.slice(1));
+  if (q.get('log')) return renderArchive(q.get('log').toUpperCase().slice(0, 4));
+  if (q.has('logs')) return renderArchiveList();
+  const lobbyRef = S.db.doc('rooms/' + LOBBY);
+  const first = await lobbyRef.get();
+  if (!first.exists) await lobbyRef.set({ code: LOBBY, host: S.uid, cur: null, at: now() });
+  S.db.doc('rooms/' + LOBBY).onSnapshot(snap => {
+    if (!snap.exists) return;
+    S.lobby = snap.data();
+    if (!S.lobby.cur) return newCase();
+    if (S.lobby.cur !== S.code) join(S.lobby.cur);
+  }, () => offline());
 }
 function offline() { $('app').innerHTML = '<div class="lobby"><div><h2>연결할 수 없습니다</h2><p class="lead">기록고 저장소에 연결하지 못했습니다. 잠시 뒤 새로고침해 주세요. 계속되면 사이트 관리자에게 알려 주세요.</p></div></div>'; }
 
-function newCode() { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let c = ''; for (let i = 0; i < 4; i++) c += a[Math.floor(Math.random() * a.length)]; return c; }
+function newCode() { const a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let c = ''; for (let i = 0; i < 4; i++) c += a[Math.floor(Math.random() * a.length)]; return c === LOBBY ? newCode() : c; }
 
-async function createRoom(seat) {
-  const set = { rounds: +$('s-rounds').value || 3, inv: +$('s-inv').value || 5, int: +$('s-int').value || 10, fin: +$('s-fin').value || 3, grd: +$('s-grd').value || 2, nolimit: $('s-free').checked };
-  const code = newCode();
-  await S.db.doc('rooms/' + code).set({ code, host: S.uid, set, step: null, at: now(), k: null, ends: null });
-  await S.db.doc('rooms/' + code + '/seats/' + seat).set({ uid: S.uid, at: now() });
-  join(code);
+let opening = false;
+async function newCase() {
+  if (opening) return; opening = true;
+  try {
+    const fresh = (await S.db.doc('rooms/' + LOBBY).get()).data();
+    if (fresh.cur && fresh.cur !== S.code) return; /* 상대가 먼저 새 사건을 열었다 */
+    const code = newCode();
+    await S.db.doc('rooms/' + code).set({ code, host: S.uid, ph: null, r: 0, step: 0, k: null, at: now() });
+    await S.db.doc('rooms/' + LOBBY).set(Object.assign({}, fresh, { cur: code, at: now() }));
+  } finally { opening = false; }
 }
 
 function join(code) {
   S.unsubs.forEach(u => { try { u(); } catch (e) {} }); S.unsubs = [];
-  S.code = code; S.msgs = []; S.logCount = -1; S.room = null; S.seats = { oz: null, m: null };
-  history.replaceState(null, '', '#r-' + code);
-  try { localStorage.setItem('rh-interrogation-room', code); } catch (e) {}
-  $('hcode').textContent = '방 ' + code;
-  const t = setTimeout(() => { if (!S.room) $('app').innerHTML = '<div class="lobby"><div><h2>방을 찾지 못했습니다</h2><p class="lead">방 번호 ' + esc(code) + '를 확인해 주세요.</p><button class="btn" id="back">처음으로</button></div></div>', $('back') && ($('back').onclick = leave); }, 10000);
-  S.unsubs.push(S.db.doc('rooms/' + code).onSnapshot(snap => { clearTimeout(t); if (!snap.exists) return; S.room = snap.data(); render(); }, () => {}));
+  S.code = code; S.msgs = []; S.logCount = -1; S.room = null; S.seats = { oz: null, m: null }; S.sl = {}; S.reportOpen = false; S.gd = null; builtFor = null; overKey = '';
+  $('hcode').textContent = '사건 기록 ' + code;
+  S.unsubs.push(S.db.doc('rooms/' + code).onSnapshot(snap => { if (!snap.exists) return; S.room = snap.data(); render(); }, () => {}));
   S.unsubs.push(S.db.collection('rooms/' + code + '/seats').onSnapshot(snap => { const n = { oz: null, m: null }; snap.docs.forEach(d => { n[d.id] = d.data(); }); S.seats = n; render(); }, () => {}));
   S.unsubs.push(S.db.collection('rooms/' + code + '/msgs').orderBy('at').onSnapshot(snap => { S.msgs = snap.docs.map(d => d.data()); renderLog(); }, () => {}));
 }
-function leave() { S.unsubs.forEach(u => { try { u(); } catch (e) {} }); S.unsubs = []; S.code = null; S.room = null; history.replaceState(null, '', location.pathname); $('hcode').textContent = ''; renderLobby(); }
+function resetCase() { if (confirm('지금 사건을 덮고 처음부터 새로 시작할까요? 두 사람 화면 모두 새 사건으로 넘어갑니다.')) newCase(); }
 
 async function patchSeat(seat, fn) { const d = Object.assign({}, seatDoc(seat)); const nd = fn(JSON.parse(JSON.stringify(d))); await S.db.doc('rooms/' + S.code + '/seats/' + seat).set(nd); }
 async function say(kind, text, extra) {
@@ -417,8 +531,8 @@ async function say(kind, text, extra) {
 async function startGame() {
   if (!S.seats.oz || !S.seats.m) return;
   const p = Math.random() < 0.5 ? 'oz' : 'm';
-  await S.db.doc('rooms/' + S.code).set(Object.assign({}, S.room, { k: hide(p, S.code), step: 0, ends: null, started: now() }));
-  await say('sys', '관찰동 봉쇄. 합동 심문을 시작합니다. 각자 비밀을 읽어 주세요.');
+  await S.db.doc('rooms/' + S.code).set(Object.assign({}, S.room, { k: hide(p, S.code), ph: 'brief', r: 0, step: 1, started: now() }));
+  await say('sys', '관찰동 봉쇄. 각자 도입부와 자기 기록을 끝까지 읽어 주세요.');
 }
 function flagDone(seat) {
   const [ph, r] = cur(); const d = seatDoc(seat);
@@ -429,78 +543,50 @@ function flagDone(seat) {
   if (ph === 'grade') return !!d.grade;
   return false;
 }
+function wantOf(seat) { const d = seatDoc(seat); const r = cur()[1]; return d.want && d.want[r]; }
+function nextOf() {
+  const [ph, r] = cur();
+  if (ph === 'brief') return ['inv', 1];
+  if (ph === 'inv') return ['int', r];
+  if (ph === 'int') return wantOf('oz') === 'final' && wantOf('m') === 'final' ? ['final', r] : ['inv', r + 1];
+  if (ph === 'final') return ['result', r];
+  return null;
+}
 let advancing = false;
 async function maybeAdvance() {
-  const r = S.room; if (!r || r.step == null || advancing) return;
+  const r = S.room; if (!r || !r.ph || advancing) return;
   const [ph] = cur(); if (ph === 'result') return;
   const both = flagDone('oz') && flagDone('m');
-  const timed = r.ends && now() >= r.ends;
-  if (!both && !timed) return;
-  if (both) { if (S.bothStep !== r.step) { S.bothStep = r.step; S.bothSince = now(); } } else S.bothStep = null;
-  const lateOk = isHost() || (timed ? now() >= r.ends + 5000 : now() - (S.bothSince || now()) > 4000);
-  if (!lateOk) return;
+  if (!both) { S.bothStep = null; return; }
+  if (S.bothStep !== r.step) { S.bothStep = r.step; S.bothSince = now(); }
+  if (!isHost() && now() - S.bothSince < 4000) return;
   advancing = true;
   try {
-    const next = r.step + 1; const [nph, nr] = steps(r)[next] || ['result', 0];
-    const start = timed ? r.ends : now();
-    const d = durOf(nph, r.set);
+    const nx = nextOf(); if (!nx) return;
     const fresh = (await S.db.doc('rooms/' + S.code).get()).data();
     if (fresh.step !== r.step) return;
-    await S.db.doc('rooms/' + S.code).set(Object.assign({}, fresh, { step: next, ends: d ? start + d * 60000 : null }));
-    const label = nph === 'inv' ? nr + '라운드 · 상대 관찰실 조사' : nph === 'int' ? nr + '라운드 · 심문' : PH[nph];
-    if (isHost() || !S.room) await say('sys', '— ' + label + ' —', { big: true });
+    await S.db.doc('rooms/' + S.code).set(Object.assign({}, fresh, { ph: nx[0], r: nx[1], step: r.step + 1 }));
+    let label = nx[0] === 'inv' ? nx[1] + '라운드 · 상대 관찰실 조사' : nx[0] === 'int' ? nx[1] + '라운드 · 심문' : PH[nx[0]];
+    if (ph === 'int' && nx[0] === 'inv') label += ' (한 사람 이상이 더 조사하기를 원함)';
+    await say('sys', '— ' + label + ' —', { big: true });
+    if (nx[0] === 'result') recordDone();
   } finally { advancing = false; }
 }
-/* 시간이 다 되면 판정서·채점은 지금 고른 값으로 자동 제출 */
-function autoSubmit() {
-  const r = S.room; if (!r || !r.ends || now() < r.ends - 600) return;
-  const [ph] = cur(); const s = me(); if (!s) return;
-  if (ph === 'final' && !seatDoc(s).final && $('fin-form')) submitFinal(true);
-  if (ph === 'grade' && !seatDoc(s).grade && $('grd-form')) submitGrade(true);
+
+/* 끝난 사건은 입구 문서(LOBY)의 done 목록에 올려 기록 보관소에서 열람 */
+let recording = false;
+async function recordDone() {
+  if (recording || !S.code) return; recording = true;
+  try {
+    const fresh = (await S.db.doc('rooms/' + LOBBY).get()).data() || {};
+    const done = (fresh.done || []).filter(x => x.code !== S.code);
+    const p = possessed(); const c = OTHER(p);
+    done.push({ code: S.code, started: (S.room && S.room.started) || null, at: now(), p, hit: ((seatDoc(c).final || {}).q1 === p) });
+    await S.db.doc('rooms/' + LOBBY).set(Object.assign({}, fresh, { done }));
+  } catch (e) {} finally { recording = false; }
 }
 
-/* ───────────── 화면: 로비 ───────────── */
-function renderLobby() {
-  $('hphase').textContent = '대기'; $('htimer').textContent = '--:--'; $('over').innerHTML = '';
-  let last = ''; try { last = localStorage.getItem('rh-interrogation-room') || ''; } catch (e) {}
-  $('app').innerHTML = `
-  <div class="lobby">
-    <section>
-      <span class="tag">RH-0915 · THE TAILOR</span>
-      <h2>끈을 자른 손</h2>
-      <p class="lead">RH-0914에서 돌아온 지 이틀째 밤, 관찰동에서 당직 의무관이 잘린 붉은 끈을 쥔 채 숨졌다. 사람의 손을 빌리는 무언가가 오즈 누벨과 요원 M 중 한 명에게 씌었다. 누구인지는 시작하는 순간 정해지고, 각자 자기 비밀만 알게 된다.</p>
-      <ol class="steps">
-        <li><span>01</span><b>비밀 열람</b><p>공용 도입부와 내 비밀을 읽는다. 두 사람 모두 읽기 완료를 누르면 시간이 흐른다.</p></li>
-        <li><span>02</span><b>상대 관찰실 조사</b><p>동시에 상대 방을 조사한다. 라운드마다 5회. 잠긴 곳의 암호 시도와 다시 읽기는 횟수에 들지 않는다.</p></li>
-        <li><span>03</span><b>심문</b><p>채팅으로 자유롭게 묻고 답하며 찾은 증거를 제시한다. 두 사람이 종료에 동의하면 다음 라운드로.</p></li>
-        <li><span>04</span><b>판정과 채점</b><p>라운드가 끝나면 최종 판정서를 쓰고, 상대의 판정서를 내 비밀에 비추어 채점한다.</p></li>
-      </ol>
-      <p class="small muted" style="margin-top:18px">진행 중 일시 정지는 없다. 새로고침하면 남은 시간 그대로 돌아온다.</p>
-    </section>
-    <section class="paper card">
-      <h3>새 심문실 열기</h3>
-      <div class="grid2">
-        <label class="f">라운드<input id="s-rounds" type="number" min="1" max="5" value="3"></label>
-        <label class="f">조사 (분)<input id="s-inv" type="number" min="1" max="20" value="5"></label>
-        <label class="f">심문 (분)<input id="s-int" type="number" min="1" max="30" value="10"></label>
-        <label class="f">최종 판정서 (분)<input id="s-fin" type="number" min="1" max="10" value="3"></label>
-        <label class="f">채점 (분)<input id="s-grd" type="number" min="1" max="10" value="2"></label>
-      </div>
-      <label class="free"><input id="s-free" type="checkbox"> 시간 제한 없음 · 두 사람이 모두 마치거나 동의해야 다음 단계로</label>
-      <p class="small" style="margin:14px 0 8px">내가 맡을 인물</p>
-      <div class="row"><button class="btn" id="c-oz">오즈 누벨로 열기</button><button class="btn" id="c-m">요원 M으로 열기</button></div>
-      <div class="cord"></div>
-      <h3>방 번호로 들어가기</h3>
-      <div class="row" style="flex-wrap:nowrap"><input id="j-code" type="text" maxlength="4" placeholder="예: K7QM" value="${esc(last)}" style="text-transform:uppercase"><button class="btn" id="j-go">입장</button></div>
-    </section>
-  </div>`;
-  $('s-free').onchange = () => ['s-inv', 's-int', 's-fin', 's-grd'].forEach(i => { $(i).disabled = $('s-free').checked; });
-  $('c-oz').onclick = () => createRoom('oz');
-  $('c-m').onclick = () => createRoom('m');
-  $('j-go').onclick = () => { const c = $('j-code').value.trim().toUpperCase(); if (/^[A-Z0-9]{4}$/.test(c)) join(c); };
-}
-
-/* ───────────── 화면: 대기실 · 게임 ───────────── */
+/* ───────────── 화면 ───────────── */
 let builtFor = null;
 function render() {
   if (!S.room) return;
@@ -508,23 +594,38 @@ function render() {
   $('hphase').textContent = ph === 'inv' || ph === 'int' ? r + 'R · ' + PH[ph] : PH[ph];
   if (ph === 'lobby') { builtFor = null; return renderWait(); }
   if (builtFor !== S.code) buildGame();
-  renderSide(); renderRight(); renderOver();
+  renderSide(); renderRight(); renderStoryBar(); renderOver(); renderLog();
 }
 function renderWait() {
   $('over').innerHTML = '';
-  const seatCard = s => { const d = S.seats[s]; const mine = d && d.uid === S.uid; return `<div class="seat"><span class="chip ${s}">${s === 'oz' ? '■' : '□'} ${NAMES[s]}</span><span class="rh">${RHID[s]}</span><span>${d ? (mine ? '내 자리' : '상대가 앉았습니다') : '비어 있음'}</span>${!d ? `<button class="btn ghost" data-sit="${s}">이 자리에 앉기</button>` : ''}</div>`; };
-  const ready = S.seats.oz && S.seats.m;
-  $('app').innerHTML = `<div class="lobby"><section>
-    <span class="tag">ROOM ${esc(S.code)}</span><h2>심문실 대기 중</h2>
-    <p class="lead">상대에게 방 번호 <b class="mono">${esc(S.code)}</b>를 알려 주세요. 같은 페이지에서 번호를 넣고 들어오면 됩니다.</p>
-    <div class="seats">${seatCard('oz')}${seatCard('m')}</div>
-    <div class="row">${isHost() ? `<button class="btn" id="go" ${ready ? '' : 'disabled'}>심문 시작 · 씐 사람 정하기</button>` : '<span class="muted">방을 연 사람이 시작합니다.</span>'}<button class="btn ghost" id="out">나가기</button></div>
-    <p class="small muted" style="margin-top:14px">혼자 시험해 보려면 두 자리에 모두 앉으면 됩니다. 화면 위쪽에서 보는 인물을 바꿀 수 있어요.</p>
-    <p class="small muted">설정 · ${S.room.set.rounds}라운드 · ${S.room.set.nolimit ? '시간 제한 없음' : `조사 ${S.room.set.inv}분 · 심문 ${S.room.set.int}분 · 판정서 ${S.room.set.fin}분 · 채점 ${S.room.set.grd}분`}</p>
-  </section></div>`;
+  const seatCard = s => { const d = S.seats[s]; const mine = d && d.uid === S.uid; return `<div class="seat"><span class="chip ${s}">${s === 'oz' ? '■' : '□'} ${NAMES[s]}</span><span class="rh">${RHID[s]}</span><span>${d ? (mine ? '내 자리' : '상대가 앉았습니다') : '비어 있음'}</span>${!d ? `<button class="btn ghost" data-sit="${s}">이 인물로 앉기</button>` : ''}</div>`; };
+  const ready = S.seats.oz && S.seats.m; const seated = mySeats().length > 0;
+  $('app').innerHTML = `
+  <div class="lobby">
+    <section>
+      <span class="tag">${esc(SC.id)} · ${esc(SC.english.toUpperCase())}</span>
+      <h2>${esc(SC.title.split('·').pop().trim())}</h2>
+      <p class="lead">RH-0914에서 돌아온 지 두 번째 밤, 관찰동의 당직 의무관이 잘린 붉은 끈을 쥔 채 숨졌다. 사람의 손을 빌리는 무언가가 오즈 누벨과 요원 M 중 한 명에게 깃들었다. 누구인지는 시작 버튼을 누르는 순간 정해지고, 각자 자기 기록만 받는다.</p>
+      <ol class="steps">
+        <li><span>01</span><b>도입부</b><p>스토리를 한 장씩 넘겨 읽고, 마지막 장에서 내 기록을 받는다.</p></li>
+        <li><span>02</span><b>상대 관찰실 조사</b><p>라운드마다 5곳. 잠긴 사물함의 암호 시도는 횟수에 들지 않는다.</p></li>
+        <li><span>03</span><b>심문</b><p>채팅으로 묻고 답하며 찾은 증거를 제시한다. 끝나면 더 조사할지, 판정서로 갈지 고른다. 라운드 수에는 제한이 없다.</p></li>
+        <li><span>04</span><b>최종 판정서</b><p>두 사람이 모두 판정서로 가겠다고 하면 객관식 판정서를 낸다. 제출하면 바로 채점되어 결말이 공개된다.</p></li>
+      </ol>
+    </section>
+    <section class="paper card">
+      <h3>인물 고르기</h3>
+      <div class="seats">${seatCard('oz')}${seatCard('m')}</div>
+      <div class="row">${seated ? `<button class="btn" id="go" ${ready ? '' : 'disabled'}>${ready ? '사건 시작 · 씐 사람 정하기' : '상대가 앉기를 기다리는 중'}</button>` : '<span class="small">맡을 인물을 골라 앉아 주세요.</span>'}</div>
+      <p class="small" style="margin-top:14px">시간 제한도 라운드 제한도 없다. 모든 단계는 두 사람이 마치거나 동의해야 넘어간다.</p>
+      <p class="small" style="margin:0">혼자 시험해 보려면 두 자리에 모두 앉으면 된다. 게임 화면 왼쪽에서 보는 인물을 바꿀 수 있다.</p>
+      <div class="cord"></div>
+      <button class="btn ghost" id="reset">자리 비우고 새 사건으로</button>
+    </section>
+  </div>`;
   document.querySelectorAll('[data-sit]').forEach(b => b.onclick = () => S.db.doc('rooms/' + S.code + '/seats/' + b.dataset.sit).set({ uid: S.uid, at: now() }));
   if ($('go')) $('go').onclick = startGame;
-  $('out').onclick = leave;
+  $('reset').onclick = resetCase;
 }
 
 function buildGame() {
@@ -536,6 +637,7 @@ function buildGame() {
     <section class="chat on" id="chat" aria-label="심문 채팅">
       <div class="log" id="log" aria-live="polite"></div>
       <div>
+        <div class="storybar" id="storybar" hidden></div>
         <form class="composer" id="cform"><textarea id="ctext" placeholder="대사를 입력하세요. *행동*은 별표로 감쌉니다." aria-label="대사"></textarea><button class="btn" type="submit">보내기</button></form>
         <div class="hint">Enter로 보내기 · Shift+Enter 줄바꿈</div>
       </div>
@@ -545,43 +647,121 @@ function buildGame() {
   $('cform').onsubmit = e => { e.preventDefault(); const t = $('ctext').value.trim(); if (!t || !me()) return; $('ctext').value = ''; say('chat', t.slice(0, 1200)); };
   $('ctext').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('cform').requestSubmit(); } };
   document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b)); ['side', 'chat', 'right'].forEach(id => $(id).classList.toggle('on', id === b.dataset.t)); });
-  S.logCount = -1; renderLog();
+  S.logKey = null;
 }
 
+/* 대사 한 줄: 「이름　말」 꼴이면 화자 줄로 */
+function scriptLine(t) {
+  const m = /^(요원 M|오즈)　(.*)$/.exec(t);
+  if (m) return `<p class="ln"><span class="sp">${esc(m[1])}</span><span>${esc(m[2])}</span></p>`;
+  return `<p class="${/^[“「]/.test(t) ? 'say' : ''}">${esc(t)}</p>`;
+}
+
+/* 오즈가 「매그」라고 부르면 5초 뒤 글자가 무너진다 */
+const GL = '#$%&@*!?§¶†‡※◆◇▒░▓■□¤¿¡~^±÷×';
+function noise(n) { let o = ''; for (let i = 0; i < n; i++) o += GL[Math.floor(Math.random() * GL.length)]; return o; }
+function glitchWrap(html, at) { const gone = now() >= (+at || 0) + 5000; return html.replace(/매그/g, () => gone ? `<span class="glitch on" data-at="${+at || 0}" data-t="매그" aria-label="알아볼 수 없는 글자">${noise(2)}</span>` : `<span class="glitch" data-at="${+at || 0}" data-t="매그">매그</span>`); }
+setInterval(() => {
+  const t = now();
+  document.querySelectorAll('.glitch').forEach(el => {
+    if (t < +el.dataset.at + 5000) return;
+    if (!el.classList.contains('on')) { el.classList.add('on'); el.setAttribute('aria-label', '알아볼 수 없는 글자'); }
+    el.textContent = noise(el.dataset.t.length);
+  });
+}, 90);
+
 function fmtChat(t) { return esc(t).replace(/\*([^*\n]+)\*/g, '<i>*$1*</i>').replace(/\(([^()\n]+)\)/g, '<i>($1)</i>'); }
-function renderLog() {
-  const log = $('log'); if (!log) return;
-  if (S.logCount === S.msgs.length) return;
+/* 도입부 원고를 채팅창용 줄로 쪼갠다 (문단·목록 한 줄·표 한 줄·경보 한 칸) */
+function storyFeed() {
+  const out = [];
+  storyPages().forEach(([title, html], pi) => {
+    out.push(`<div class="nar chap"><span>${String(pi + 1).padStart(2, '0')}</span>${esc(title)}</div>`);
+    const box = document.createElement('div'); box.innerHTML = html;
+    const sec = box.querySelector('.secret'); const k = sec && sec.classList.contains('k');
+    box.querySelectorAll('h2, h3, p, li, tbody tr, .alarm > div').forEach(e => {
+      if (e.parentElement.closest('.alarm > div')) return;
+      const priv = e.closest('.secret') ? ' priv' + (k ? ' k' : '') : '';
+      let tag = e.tagName.toLowerCase(), inner = e.innerHTML;
+      if (tag === 'tr') inner = [...e.children].map(td => `<span>${td.innerHTML}</span>`).join('');
+      if (e.matches('.alarm > div')) tag = 'alarm';
+      out.push(`<div class="nar ${tag} ${e.className || ''}${priv}">${inner}</div>`);
+    });
+  });
+  return out;
+}
+function slKey(s) { return 'rh-sl-' + S.code + '-' + s; }
+function storyAt(s) { if (S.sl[s] == null) { let v = 2; try { v = +localStorage.getItem(slKey(s)) || 2; } catch (e) {} S.sl[s] = v; } return S.sl[s]; }
+function setStoryAt(s, v) { S.sl[s] = v; try { localStorage.setItem(slKey(s), v); } catch (e) {} }
+function storyAdvance(to) {
+  const s = me(); if (!s) return;
+  if (S.typing) { S.typing.finish(); if (to == null) return; }
+  const feed = storyFeed(); const n = storyAt(s);
+  let v = to === 'chap' ? (() => { let i = n + 1; while (i < feed.length && !feed[i].startsWith('<div class="nar chap"')) i++; return i; })() : n + 1;
+  setStoryAt(s, Math.min(feed.length, v)); S.typeNext = to == null; renderStoryBar(); renderLog(true);
+}
+function renderStoryBar() {
+  const el = $('storybar'); if (!el) return;
+  const [ph] = cur(); const s = me(); const brief = ph === 'brief' && s;
+  el.hidden = !brief; if ($('cform')) $('cform').hidden = !!brief;
+  if (!brief) { el.innerHTML = ''; return; }
+  const n = storyAt(s); const total = storyFeed().length; const d = seatDoc(s);
+  const rep = '<button class="btn ghost" id="sb-rep">보고서로 보기</button>';
+  const wait = `<span class="wait">${['oz', 'm'].map(x => NAMES[x] + (seatDoc(x).read ? ' 다 읽음' : ' 읽는 중')).join(' · ')}</span>`;
+  el.innerHTML = d.read ? `<span class="small">다 읽었다. 상대를 기다리는 중…</span>${rep}${wait}`
+    : n < total ? `<button class="btn primary" id="sb-next">다음 줄 ▸</button><button class="btn ghost" id="sb-chap">이 장 끝까지</button>${rep}<span class="wait">${n} / ${total}</span>`
+    : `<button class="btn primary" id="sb-read">다 읽었다 · 관찰실로</button>${rep}${wait}`;
+  if ($('sb-next')) $('sb-next').onclick = () => storyAdvance();
+  if ($('sb-chap')) $('sb-chap').onclick = () => storyAdvance('chap');
+  if ($('sb-read')) $('sb-read').onclick = () => patchSeat(s, x => { x.read = true; return x; });
+  $('sb-rep').onclick = showReport;
+}
+function msgHTML(m, my) {
+  if (m.kind === 'sys') return `<div class="sys${m.big ? ' big' : ''}">${esc(m.text)}</div>`;
+  const s = m.seat === 'oz' ? 'oz' : 'm';
+  const cls = 'msg' + (m.seat === my ? ' mine' : '') + (m.kind === 'ev' ? ' ev' : '');
+  let body = m.kind === 'ev' ? `<span class="evh">증거 제시 · ${esc(m.title)}</span>${esc(m.text)}` : fmtChat(m.text);
+  if (m.kind === 'chat' && s === 'oz') body = glitchWrap(body, m.at);
+  return `<div class="${cls}"><span class="who"><span class="chip ${s}">${s === 'oz' ? '■' : '□'} ${NAMES[s]}</span></span><div class="bub">${body}</div></div>`;
+}
+function renderLog(force) {
+  const log = $('log'); if (!log || !S.room) return;
+  const [ph] = cur(); const my = me(); const brief = ph === 'brief';
+  const n = my ? storyAt(my) : 0; const key = [S.msgs.length, ph, my, brief ? n : '-'].join(':');
+  if (!force && key === S.logKey) return; S.logKey = key;
   const stick = log.scrollTop + log.clientHeight > log.scrollHeight - 80;
-  const my = me();
-  log.innerHTML = S.msgs.map(m => {
-    if (m.kind === 'sys') return `<div class="sys${m.big ? ' big' : ''}">${esc(m.text)}</div>`;
-    const s = m.seat === 'oz' ? 'oz' : 'm';
-    const cls = 'msg' + (m.seat === my ? ' mine' : '') + (m.kind === 'ev' ? ' ev' : '');
-    const body = m.kind === 'ev' ? `<span class="evh">증거 제시 · ${esc(m.title)}</span>${esc(m.text)}` : fmtChat(m.text);
-    return `<div class="${cls}"><span class="who"><span class="chip ${s}">${s === 'oz' ? '■' : '□'} ${NAMES[s]}</span></span><div class="bub">${body}</div></div>`;
-  }).join('') || '<div class="sys">아직 아무도 말하지 않았다.</div>';
-  S.logCount = S.msgs.length;
-  if (stick || S.logCount < 3) log.scrollTop = log.scrollHeight;
+  const feed = my ? storyFeed() : [];
+  const msgs = S.msgs.map(m => msgHTML(m, my)).join('');
+  const pro = `<div class="prologue paper"><span class="evh">관찰실 간 통화 장치 · 연결됨</span>${SC.opening.firstLines.map(scriptLine).join('')}</div>`;
+  log.innerHTML = brief
+    ? msgs + `<div class="feed">${feed.slice(0, n).join('')}</div>`
+    : `<details class="storyfold"><summary>도입부 다시 보기 · ${feed.length}줄</summary><div class="feed">${feed.join('')}</div></details>` + pro + msgs;
+  if (brief && S.typeNext) { S.typeNext = false; const last = log.querySelector('.feed > .nar:last-child'); if (last && !last.classList.contains('chap')) typeIn(last); }
+  if (brief || stick || S.msgs.length < 3) log.scrollTop = log.scrollHeight;
+  if (brief) log.onclick = e => { if (!e.target.closest('a, button, summary') && !seatDoc(my).read && storyAt(my) < feed.length) storyAdvance(); }; else log.onclick = null;
 }
 
 function renderSide() {
   const el = $('side'); if (!el) return;
-  const [ph, r] = cur(); const s = me(); const st = steps(S.room);
+  const [ph, r] = cur(); const s = me(); const pl = plan(); const at = planIndex();
   const role = s ? roleOf(s) : null; const sec = s && role ? SECRET[s][role] : null;
   const both = mySeats().length === 2;
+  const w = s && wantOf(s);
   el.innerHTML = `
     ${both ? `<h4>보는 인물 (혼자 시험 중)</h4><div class="row" style="margin-bottom:16px"><button class="btn ${s === 'oz' ? '' : 'ghost'}" data-view="oz">오즈</button><button class="btn ${s === 'm' ? '' : 'ghost'}" data-view="m">요원 M</button></div>` : ''}
     <h4>진행</h4>
-    <ol class="plist">${st.map(([p, rr], i) => `<li class="${i === S.room.step ? 'on' : i < S.room.step ? 'done' : ''}"><span class="mono">${String(i + 1).padStart(2, '0')}</span>${rr ? rr + 'R · ' : ''}${PH[p]}</li>`).join('')}</ol>
+    <ol class="plist">${pl.map(([p, rr], i) => `<li class="${i === at ? 'on' : i < at ? 'done' : ''}"><span class="mono">${i >= pl.length - 2 ? '··' : String(i + 1).padStart(2, '0')}</span>${rr ? rr + 'R · ' : ''}${PH[p]}</li>`).join('')}</ol>
     <h4>상태</h4>
-    <div class="status">${['oz', 'm'].map(x => `<div><span class="chip ${x}">${x === 'oz' ? '■' : '□'} ${NAMES[x]}${x === s ? ' · 나' : ''}</span><span class="mono small">${flagDone(x) ? '완료' : '진행 중'}</span></div>`).join('')}</div>
-    ${ph === 'inv' || ph === 'int' ? `<button class="btn" id="donebtn" style="width:100%;margin-bottom:18px" ${flagDone(s) ? 'disabled' : ''}>${ph === 'inv' ? '조사 마치기' : '심문 종료에 동의'}</button>` : ''}
-    ${sec ? `<div class="paper sheet"><h5>내 비밀 · ${NAMES[s]}</h5><p><b>${esc(sec.head)}</b></p><ul>${sec.facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul><p style="margin-top:8px"><b>목표</b> ${esc(sec.goal)}</p></div>` : ''}
-    <button class="btn ghost" id="rebrief" style="width:100%">도입부 다시 읽기</button>`;
-  el.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { S.view = b.dataset.view; S.logCount = -1; renderLog(); render(); });
-  if ($('donebtn')) $('donebtn').onclick = () => patchSeat(s, d => { if (ph === 'inv') d.invDone = r; else d.intDone = r; return d; });
-  $('rebrief').onclick = () => showBrief(true);
+    <div class="status">${['oz', 'm'].map(x => `<div><span class="chip ${x}">${x === 'oz' ? '■' : '□'} ${NAMES[x]}${x === s ? ' · 나' : ''}</span><span class="mono small">${ph === 'int' && flagDone(x) ? (wantOf(x) === 'final' ? '판정서로' : '더 조사') : flagDone(x) ? '완료' : '진행 중'}</span></div>`).join('')}</div>
+    ${ph === 'inv' && s ? `<button class="btn" id="donebtn" style="width:100%;margin-bottom:18px" ${flagDone(s) ? 'disabled' : ''}>조사 마치기</button>` : ''}
+    ${ph === 'int' && s ? `<p class="small muted" style="margin:0 0 8px">심문이 끝나면 고른다. 한 사람이라도 더 조사를 원하면 다음 라운드로 간다.</p><div class="row" style="margin-bottom:18px"><button class="btn ${w === 'more' ? '' : 'ghost'}" data-want="more">한 라운드 더 조사</button><button class="btn ${w === 'final' ? '' : 'ghost'}" data-want="final">판정서로</button></div>` : ''}
+    ${sec ? `<div class="paper sheet ${role === 'k' ? 'k' : ''}"><h5>내 기록 · ${NAMES[s]} · ${esc(sec.state)}</h5><p><b>${esc(sec.reveal)}</b></p><p><b>숨긴 것</b> ${esc(sec.secret)}</p><p><b>목표</b> ${esc(sec.goal)}</p></div>` : ''}
+    <button class="btn ghost" id="rebrief" style="width:100%">도입부·내 기록 보고서로 보기</button>
+    <button class="btn ghost" id="reset" style="width:100%;margin-top:10px;font-size:13px">사건 덮고 새로 시작</button>`;
+  el.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { S.view = b.dataset.view; overKey = ''; S.typeNext = false; renderLog(); render(); });
+  if ($('donebtn')) $('donebtn').onclick = () => patchSeat(s, d => { d.invDone = r; return d; });
+  el.querySelectorAll('[data-want]').forEach(b => b.onclick = () => patchSeat(s, d => { d.intDone = r; d.want = d.want || {}; d.want[r] = b.dataset.want; return d; }));
+  $('rebrief').onclick = showReport;
+  $('reset').onclick = resetCase;
 }
 
 function renderRight() {
@@ -591,13 +771,15 @@ function renderRight() {
   const used = (d.used && d.used[r]) || 0; const found = d.found || {}; const open = d.open || {};
   const canInv = ph === 'inv' && used < 5;
   const spots = SPOTS[o];
-  let h = `<h4>${NAMES[o]}의 관찰실</h4>`;
+  let h = `<h4>${esc(SC.rooms.find(x => x.owner === o).title)}</h4>`;
   if (ph === 'inv') h += `<div class="uses" aria-label="남은 조사 ${5 - used}회">${[0, 1, 2, 3, 4].map(i => `<i class="${i < used ? 'off' : ''}"></i>`).join('')}</div><p class="small muted" style="margin:0 0 10px">이번 라운드 남은 조사 ${5 - used} / 5</p>`;
   else h += `<p class="small muted" style="margin:0 0 10px">조사 단계에서만 새로 살필 수 있다. 찾은 증거는 언제든 다시 읽고 제시할 수 있다.</p>`;
   h += '<div class="room-map">' + spots.map(sp => {
     const got = found[sp.id]; const locked = sp.lock && !open[sp.id];
     const tag = got ? '조사함' : locked ? '잠김' : '';
-    return `<button class="spot ${got ? 'seen' : ''}" data-spot="${sp.id}" ${(!got && (!canInv && !locked)) || (!got && locked && ph !== 'inv') ? 'disabled' : ''}><span>${esc(sp.n)}</span><span class="st">${tag}</span></button>` + (locked && !got && ph === 'inv' && S.lockOpen === sp.id ? `<div class="lock"><input type="text" id="lock-in" inputmode="numeric" maxlength="6" placeholder="${esc(sp.hint)}" aria-label="${esc(sp.hint)}"><button class="btn" id="lock-go">열기</button></div><p class="small muted" style="margin:0">${esc(sp.hint)}</p>` : '');
+    return `<button class="spot ${got ? 'seen' : ''}" data-spot="${sp.id}" ${(!got && (!canInv && !locked)) || (!got && locked && ph !== 'inv') ? 'disabled' : ''}><span>${esc(sp.n)}</span><span class="st">${tag}</span></button>`
+      + (locked && !got ? `<p class="lockhint">${esc(sp.hint)}</p>` : '')
+      + (locked && !got && ph === 'inv' && S.lockOpen === sp.id ? `<div class="lock"><input type="text" id="lock-in" inputmode="numeric" maxlength="6" placeholder="네 자리" aria-label="사물함 암호"><button class="btn" id="lock-go">열기</button></div><p class="small muted" style="margin:0">${esc(sp.help)}</p>` : '');
   }).join('') + '</div>';
   const evs = spots.filter(sp => found[sp.id]).map(sp => ({ sp, c: CLUE[o][oRole][sp.id] }));
   h += `<h4 style="margin-top:22px">찾은 증거 ${evs.length}</h4><div class="ev-list">` + (evs.length ? evs.map(({ sp, c }) => `<div class="paper ev"><b>${esc(sp.n)} · ${esc(c[0])}</b>${esc(c[1])}<div class="act"><button data-present="${sp.id}">심문에 제시</button></div></div>`).join('') : '<p class="small muted">아직 없다.</p>') + '</div>';
@@ -627,87 +809,182 @@ function tryLock() {
 /* ───────────── 덮개 서류 ───────────── */
 let overKey = '';
 function renderOver() {
-  const [ph] = cur(); const s = me(); const key = ph + ':' + S.room.step + ':' + s + ':' + JSON.stringify([seatDoc('oz').read, seatDoc('m').read, !!seatDoc('oz').final, !!seatDoc('m').final, !!seatDoc('oz').grade, !!seatDoc('m').grade]);
-  if (key === overKey && ph !== 'result') return; overKey = key;
-  if (ph === 'brief') return showBrief(false);
-  if (ph === 'final') return showFinal();
-  if (ph === 'grade') return showGrade();
-  if (ph === 'result') return showResult();
-  if (!S.reread) $('over').innerHTML = '';
+  const [ph] = cur(); const s = me(); const key = ph + ':' + S.room.step + ':' + s + ':' + JSON.stringify([!!seatDoc('oz').final, !!seatDoc('m').final]);
+  if (key === overKey) return; overKey = key;
+  if (ph === 'final') { S.reportOpen = false; return showFinal(); }
+  if (ph === 'result') { S.reportOpen = false; return showResult(); }
+  if (!S.reportOpen) $('over').innerHTML = '';
 }
 function docShell(top, body) { return `<div class="over"><article class="doc paper"><div class="band"></div><div class="top">${top}</div>${body}</article></div>`; }
-function showBrief(reread) {
-  const s = me(); const role = s && roleOf(s); const sec = s && role ? SECRET[s][role] : null; const d = seatDoc(s);
-  S.reread = reread;
-  $('over').innerHTML = docShell(`<span>래빗홀 재단 · 감사실 · 합동 심문 개시 통지</span><span>RH-0915</span>`,
-    `<h2>끈을 자른 손</h2><h3>공용 도입부</h3>${INTRO.map(p => `<p>${esc(p)}</p>`).join('')}
-     ${sec ? `<div class="secret ${role === 'k' ? 'k' : ''}"><h3>내 비밀 · ${NAMES[s]} — 상대에게 보이지 않음</h3><p><b>${esc(sec.head)}</b></p><ul>${sec.facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul><p><b>목표</b> ${esc(sec.goal)}</p></div>` : ''}
-     <div class="row" style="margin-top:18px">${reread || d.read ? `<button class="btn" id="bclose">${reread ? '닫기' : '상대를 기다리는 중 · 닫기'}</button>` : `<button class="btn" id="bread">읽기 완료</button>`}<span class="wait">${['oz', 'm'].map(x => NAMES[x] + (seatDoc(x).read ? ' 완료' : ' 읽는 중')).join(' · ')}</span></div>`);
-  if ($('bread')) $('bread').onclick = () => patchSeat(s, x => { x.read = true; return x; });
-  if ($('bclose')) $('bclose').onclick = () => { S.reread = false; $('over').innerHTML = ''; };
+
+/* 도입부: 한 장씩 넘기는 스토리 */
+function storyPages() {
+  const O = SC.opening; const s = me(); const role = s && roleOf(s); const sec = s && role ? SECRET[s][role] : null;
+  const pages = [
+    ['귀환 기록', `<h2>${esc(O.heading)}</h2>${O.narration.map(scriptLine).join('')}`],
+    ['관찰동', `<h3>관찰동</h3><p>${esc(O.scene)}</p><h3>${esc(O.rosterTitle)}</h3>
+      <table class="tbl"><thead><tr>${O.rosterHeader.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${O.roster.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+      <ul class="notes">${O.notices.map(n => `<li>${esc(n)}</li>`).join('')}</ul>`],
+    ['붉은 끈', `<h3>${esc(O.redthreadTitle)}</h3><ol class="rules">${O.redthread.map((x, i, a) => `<li class="${i === a.length - 1 ? 'red' : ''}">${esc(x)}</li>`).join('')}</ol>`],
+    ['03:33', `<h3>관찰동 경보 기록</h3><div class="alarm">${O.alarm.map(([t, x]) => `<div><span class="t">${esc(t)}</span><p>${esc(x)}</p></div>`).join('')}</div>`],
+    ['감사실', `<h3>${esc(O.auditTitle)}</h3>${O.audit.map(x => { const m = /^(원음|교정문)　(.*)$/.exec(x); return m ? `<p class="quote ${m[1] === '교정문' ? 'fix' : ''}"><span>${m[1]}</span>${esc(m[2])}</p>` : `<p>${esc(x)}</p>`; }).join('')}`],
+    ['구내방송', `<h3>${esc(O.orderTitle)}</h3>${O.order.map(scriptLine).join('')}`]
+  ];
+  if (sec) pages.push(['내 기록', `<div class="secret ${role === 'k' ? 'k' : ''}"><h3>개인 기록 · ${NAMES[s]} — 상대에게 보이지 않음</h3><p class="reveal">${esc(sec.reveal)}</p>${sec.story.map(scriptLine).join('')}
+      <p style="margin-top:14px"><b>숨기고 싶은 것</b> ${esc(sec.secret)}</p><p><b>목표</b> ${esc(sec.goal)}</p></div>`]);
+  return pages;
 }
+/* 타자기처럼 한 글자씩 */
+function typeIn(el) {
+  if (S.typing) S.typing.finish();
+  const nodes = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); while (w.nextNode()) nodes.push(w.currentNode);
+  const full = nodes.map(n => n.data); const total = full.reduce((a, t) => a + t.length, 0);
+  if (!total || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  nodes.forEach(n => { n.data = ''; }); el.classList.add('typing');
+  const step = Math.max(1, Math.ceil(total / 70)); let shown = 0;
+  const finish = () => { clearInterval(t); nodes.forEach((n, i) => { n.data = full[i]; }); el.classList.remove('typing'); if (S.typing && S.typing.el === el) S.typing = null; };
+  const t = setInterval(() => {
+    shown = Math.min(total, shown + step); let left = shown;
+    nodes.forEach((n, i) => { const k = Math.min(full[i].length, Math.max(0, left)); n.data = full[i].slice(0, k); left -= full[i].length; });
+    const log = $('log'); if (log) log.scrollTop = log.scrollHeight;
+    if (shown >= total) finish();
+  }, 22);
+  S.typing = { el, finish };
+}
+/* 보고서 창: 도입부 전체와 내 기록을 한 문서로 (언제든 따로 열람) */
+function showReport() {
+  const pages = storyPages(); S.reportOpen = true;
+  $('over').innerHTML = docShell(`<span>${esc(SC.kind)}</span><span>${esc(SC.id)} · 도입부 보고서</span>`,
+    `<div class="pnav">${pages.map((p, i) => `<button data-jump="${i}">${esc(p[0])}</button>`).join('')}</div>
+     <div class="report">${pages.map((p, i) => `<section class="rsec" id="rsec-${i}"><div class="rlabel">${String(i + 1).padStart(2, '0')} · ${esc(p[0])}</div>${p[1]}</section>`).join('')}</div>
+     <div class="row" style="margin-top:20px"><button class="btn primary" id="rep-close">닫고 채팅창으로</button></div>`);
+  document.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => { const t = $('rsec-' + b.dataset.jump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('rep-close').onclick = () => { S.reportOpen = false; $('over').innerHTML = ''; };
+}
+/* 스페이스·엔터: 열린 서류의 주 버튼, 아니면 이야기 진행 막대의 주 버튼 */
+document.addEventListener('keydown', e => {
+  if (e.key !== ' ' && e.key !== 'Enter') return;
+  if (e.target.closest && e.target.closest('input, textarea, select, button, summary')) return;
+  const b = document.querySelector('#over .primary') || document.querySelector('#storybar:not([hidden]) .primary'); if (!b) return;
+  e.preventDefault(); b.click();
+});
+
 function showFinal() {
-  const s = me(); const role = roleOf(s); const d = seatDoc(s); const o = OTHER(s);
-  if (d.final) { $('over').innerHTML = docShell('<span>최종 판정서 · 제출됨</span><span>RH-0915</span>', `<h2>제출했습니다</h2><p class="wait">${NAMES[o]}의 제출을 기다리는 중…</p>`); return; }
-  let draft = {}; try { draft = JSON.parse(localStorage.getItem('rh-fin-' + S.code + '-' + s) || '{}'); } catch (e) {}
-  $('over').innerHTML = docShell(`<span>최종 판정서 · ${NAMES[s]}</span><span>제한 시간 안에 제출</span>`,
-    `<h2>최종 판정서</h2><form id="fin-form">
-      ${role === 'c' ? `<div class="q"><span>1. RH-0915 「재단사」에 씐 사람은 누구인가?</span><div class="opt"><label><input type="radio" name="q1" value="oz" ${draft.q1 === 'oz' ? 'checked' : ''}> 오즈 누벨</label><label><input type="radio" name="q1" value="m" ${draft.q1 === 'm' ? 'checked' : ''}> 요원 M</label></div></div>` : `<div class="q"><span>1. 씐 사람</span><p class="small">당신은 이미 답을 안다. 이 문항은 상대만 답한다.</p></div>`}
-      <div class="q"><span>2. ${NAMES[o]}이(가) 숨기고 있던 것은 무엇인가?</span><textarea id="q2" rows="3">${esc(draft.q2 || '')}</textarea></div>
-      <div class="q"><span>3. 03:20~03:35 사이 ${NAMES[o]}은(는) 무엇을 했는가?</span><textarea id="q3" rows="4">${esc(draft.q3 || '')}</textarea></div>
-      <button class="btn" type="submit">판정서 제출</button></form>`);
+  const s = me(); const role = roleOf(s); const d = seatDoc(s); const o = OTHER(s); const J = SC.judgement;
+  if (d.final) { $('over').innerHTML = docShell(`<span>${esc(J.heading)} · 봉인됨</span><span>${esc(SC.id)}</span>`, `<h2>제출했습니다</h2><p class="wait">${NAMES[o]}의 제출을 기다리는 중…</p>`); return; }
+  let dr = {}; try { dr = JSON.parse(localStorage.getItem('rh-fin-' + S.code + '-' + s) || '{}'); } catch (e) {}
+  const q = J.questions; const key = S.code + o;
+  const q3 = MC.act[o].map((seg, i) => `<div class="q"><span>3-${i + 1}. ${esc(seg[0])}</span><div class="opt col">${shuf(seg[1], key + i).map(x => `<label><input type="radio" name="q3-${i}" value="${x[0]}" ${(dr.q3 || [])[i] === x[0] ? 'checked' : ''}> ${esc(x[1])}</label>`).join('')}</div></div>`).join('');
+  $('over').innerHTML = docShell(`<span>${esc(J.heading)} · ${NAMES[s]}</span><span>${esc(SC.id)}</span>`,
+    `<h2>${esc(J.heading)}</h2><p class="say">${esc(J.call)}</p><p class="small">${esc(J.instructions)}</p><form id="fin-form">
+      ${role === 'c' ? `<div class="q"><span>1. ${esc(q[0].question)}</span><small>${esc(q[0].score)}</small><div class="opt"><label><input type="radio" name="q1" value="oz" ${dr.q1 === 'oz' ? 'checked' : ''}> 오즈 누벨 · RH-P-0417</label><label><input type="radio" name="q1" value="m" ${dr.q1 === 'm' ? 'checked' : ''}> 요원 M · RH-P-0418</label></div></div>` : `<div class="q"><span>1. ${esc(q[0].question)}</span><p class="small">${esc(q[0].who)}. 당신은 답을 이미 안다.</p></div>`}
+      <div class="q"><span>2. ${esc(q[1].question)} <small>(해당하는 것을 모두 고른다)</small></span><small>정답지의 두 항목을 하나 짚을 때마다 1점. 틀린 보기를 하나라도 고르면 1점을 뺀다.</small><div class="opt col">${shuf(MC.hide[o], key).map(x => `<label><input type="checkbox" name="q2" value="${x[0]}" ${(dr.q2 || []).includes(x[0]) ? 'checked' : ''}> ${esc(x[1])}</label>`).join('')}</div></div>
+      <p style="margin:18px 0 0"><b>3. ${esc(q[2].question)}</b> <small>구간마다 하나씩 고른다. 맞힌 구간마다 1점.</small></p>${q3}
+      <p class="small" id="fin-msg" style="color:var(--cord)"></p>
+      <button class="btn" type="submit">판정서 봉인·제출</button></form>`);
   const save = () => { try { localStorage.setItem('rh-fin-' + S.code + '-' + s, JSON.stringify(readFinal())); } catch (e) {} };
-  $('fin-form').oninput = save;
-  $('fin-form').onsubmit = e => { e.preventDefault(); submitFinal(false); };
+  $('fin-form').onchange = save;
+  $('fin-form').onsubmit = e => {
+    e.preventDefault(); const v = readFinal();
+    if (role === 'c' && !v.q1) return $('fin-msg').textContent = '1번에서 한 사람을 지목해 주세요.';
+    if (v.q3.some(x => !x)) return $('fin-msg').textContent = '3번의 두 구간을 모두 골라 주세요.';
+    patchSeat(s, x => { x.final = Object.assign(v, { at: now() }); return x; });
+  };
 }
-function readFinal() { const f = $('fin-form'); const q1 = f && f.querySelector('input[name=q1]:checked'); return { q1: q1 ? q1.value : null, q2: ($('q2') || {}).value || '', q3: ($('q3') || {}).value || '' }; }
-function submitFinal(auto) { const s = me(); const v = readFinal(); patchSeat(s, x => { x.final = Object.assign(v, { at: now(), auto }); return x; }); }
-
-function showGrade() {
-  const s = me(); const o = OTHER(s); const d = seatDoc(s); const of = seatDoc(o).final || {}; const myRole = roleOf(s); const mine = SECRET[s][myRole];
-  if (d.grade) { $('over').innerHTML = docShell('<span>채점 · 제출됨</span><span>RH-0915</span>', `<h2>채점을 마쳤습니다</h2><p class="wait">${NAMES[o]}의 채점을 기다리는 중…</p>`); return; }
-  S.gd = S.gd || {};
-  const g = (q, label) => `<div class="q"><span>${label}</span><div class="ans">${esc(of[q] || '(빈칸)')}</div><div class="opt">${[[2, '맞음'], [1, '일부 맞음'], [0, '틀림']].map(([v, t]) => `<label><input type="radio" name="${q}" value="${v}" ${(S.gd[q] ?? 0) === v ? 'checked' : ''}> ${t}</label>`).join('')}</div></div>`;
-  $('over').innerHTML = docShell(`<span>상대 판정서 채점 · ${NAMES[s]}</span><span>내 비밀에 비추어</span>`,
-    `<h2>${NAMES[o]}의 판정서</h2><div class="secret ${myRole === 'k' ? 'k' : ''}"><h3>정답지 · 나의 진실</h3><p>${esc(mine.truth)}</p></div>
-     <form id="grd-form">${g('q2', '2. 내가 숨기고 있던 것')}${g('q3', '3. 03:20~03:35 나의 행적')}<button class="btn" type="submit">채점 제출</button></form>`);
-  $('grd-form').onchange = e => { if (e.target.name) S.gd[e.target.name] = +e.target.value; };
-  $('grd-form').onsubmit = e => { e.preventDefault(); submitGrade(false); };
+function readFinal() {
+  const f = $('fin-form'); const one = n => { const el = f && f.querySelector(`input[name="${n}"]:checked`); return el ? el.value : null; };
+  const o = OTHER(me());
+  return { q1: one('q1'), q2: f ? [...f.querySelectorAll('input[name=q2]:checked')].map(x => x.value) : [], q3: MC.act[o].map((_, i) => one('q3-' + i)) };
 }
-function submitGrade(auto) { const s = me(); const f = $('grd-form'); const val = q => +((f.querySelector(`input[name=${q}]:checked`) || {}).value || 0); patchSeat(s, x => { x.grade = { q2: val('q2'), q3: val('q3'), at: now(), auto }; return x; }); }
 
+function resultBody() {
+  const p = possessed(); const c = OTHER(p); const fc = seatDoc(c).final || {};
+  const hit = fc.q1 === p; const sc = scoreOf(c), sp = scoreOf(p);
+  const scoreC = (hit ? 4 : 0) + sc.q2 + sc.q3;
+  const scoreP = (hit ? 0 : 4) + sp.q2 + sp.q3;
+  const E = SC.endings.find(e => e.result === (hit ? 'success' : 'failure'));
+  const T = SC.staff; const col = p === 'm' ? 1 : 2;
+  const truth = x => { const k = SECRET[x][roleOf(x)].key; return `<h3>${NAMES[x]} · ${esc(SECRET[x][roleOf(x)].state)}</h3><ul>${k.secrets.concat(k.actions).map(t => `<li>${esc(t)}</li>`).join('')}</ul>`; };
+  const sheet = w => {
+    const t = OTHER(w); const role = roleOf(t); const f = seatDoc(w).final || {}; const pick = f.q2 || [];
+    const hideRows = MC.hide[t].filter(o => pick.includes(o[0]) || o[2] === role).map(o => { const on = pick.includes(o[0]); const ok = o[2] === role; return `<li class="${on ? (ok ? 'ok' : 'no') : 'miss'}">${on ? (ok ? '○' : '×') : '·'} ${esc(o[1])}${!on ? ' <small>(고르지 않음)</small>' : ''}</li>`; }).join('');
+    const actRows = MC.act[t].map((seg, i) => { const o = seg[1].find(x => x[0] === (f.q3 || [])[i]) || ['', '(빈칸)', '']; return `<li class="${o[2] === role ? 'ok' : 'no'}">${o[2] === role ? '○' : '×'} <small>${esc(seg[0])}</small> ${esc(o[1])}</li>`; }).join('');
+    const s = scoreOf(w);
+    return `<div class="mark"><b>${NAMES[w]}의 판정서</b>${w === c ? `<p>${hit ? '○' : '×'} 지목 · ${f.q1 ? NAMES[f.q1] : '(빈칸)'}</p>` : ''}<p class="small">숨긴 것 ${s.q2}점</p><ul>${hideRows}</ul><p class="small">행적 ${s.q3}점</p><ul>${actRows}</ul></div>`;
+  };
+  return `<p class="small mono">${esc(E.label)}</p><h2>${esc(E.title)}</h2>
+     <p><span class="stamp">${esc(NAMES[p])} · 빙의</span></p>
+     <div class="score"><div><span class="chip ${c}">${NAMES[c]} · 결백</span><b>${scoreC}</b><span class="small">지목 ${hit ? '+4' : '0'} · 숨긴 것 ${sc.q2} · 행적 ${sc.q3}</span></div>
+       <div><span class="chip ${p}">${NAMES[p]} · 빙의</span><b>${scoreP}</b><span class="small">은폐 ${hit ? '0' : '+4'} · 숨긴 것 ${sp.q2} · 행적 ${sp.q3}</span></div></div>
+     <div class="ending">${E.text.map(scriptLine).join('')}</div>
+     <p class="record">${esc(E.record)}</p>
+     <div class="marks">${sheet(c)}${sheet(p)}</div>
+     ${truth(c)}${truth(p)}
+     <h3>${esc(T.title)} · ${esc(T.timelineHeader[col])}</h3>
+     <table class="tbl"><tbody>${T.timeline.map(r => `<tr><td class="mono">${esc(r[0])}</td><td>${esc(r[col])}</td></tr>`).join('')}</tbody></table>
+     <p class="small">${esc(T.keys[3])}</p>`;
+}
 function showResult() {
-  const p = possessed(); const c = OTHER(p); const fc = seatDoc(c).final || {}; const gp = seatDoc(p).grade || {}; const gc = seatDoc(c).grade || {};
-  const hit = fc.q1 === p;
-  const scoreC = (hit ? 4 : 0) + (gp.q2 || 0) + (gp.q3 || 0);
-  const scoreP = (hit ? 0 : 4) + (gc.q2 || 0) + (gc.q3 || 0);
-  const ep = hit
-    ? `${NAMES[c]}은(는) ${NAMES[p]}을(를) 지목했다. 감사관이 도착했을 때, 두 사람은 같은 방 앞에 서 있었다. 재단사의 손은 이번에도 끈을 다 자르지 못했다. 관찰 기록의 마지막 칸에는 이렇게 적힌다. 「피험체 두 명, 끈 유지.」`
-    : `${NAMES[c]}은(는) ${NAMES[p]}을(를) 끝까지 믿었다. 감사관이 도착하기 전에 관찰동의 형광등이 한 번 더 깜빡였고, 어딘가에서 아주 낮게 웃는 소리가 났다. 「…히히.」 기록지의 승인자 서명란은 여전히 하얗다.`;
-  $('over').innerHTML = docShell('<span>감사실 · 판정 공개</span><span>RH-0915 · 기록 종료</span>',
-    `<h2>${hit ? '끈은 이어졌다' : '재단사가 끈을 잘랐다'}</h2>
-     <p><span class="stamp">${esc(NAMES[p])} · 씜</span></p>
-     <div class="score"><div><span class="chip ${c}">${NAMES[c]} · 결백</span><b>${scoreC}</b><span class="small">지목 ${hit ? '+4' : '0'} · 비밀 ${gp.q2 || 0} · 행적 ${gp.q3 || 0}</span></div>
-       <div><span class="chip ${p}">${NAMES[p]} · 씜</span><b>${scoreP}</b><span class="small">은폐 ${hit ? '0' : '+4'} · 비밀 ${gc.q2 || 0} · 행적 ${gc.q3 || 0}</span></div></div>
-     <p>${esc(ep)}</p>
-     <h3>${NAMES.oz}의 진실</h3><p>${esc(SECRET.oz[roleOf('oz')].truth)}</p>
-     <h3>${NAMES.m}의 진실</h3><p>${esc(SECRET.m[roleOf('m')].truth)}</p>
-     <div class="row" style="margin-top:16px"><button class="btn" id="rclose">기록 닫고 대화 보기</button><button class="btn ghost" id="rnew">새 심문실</button></div>`);
+  if (!(S.lobby && (S.lobby.done || []).some(x => x.code === S.code))) recordDone();
+  $('over').innerHTML = docShell(`<span>감사실 · 판정 공개</span><span>${esc(SC.id)} · 기록 종료</span>`, resultBody() + `
+     <p class="small" style="margin-top:16px">이 사건의 전체 기록은 사이트 기록 보관소에 저장되었다.</p>
+     <div class="row"><button class="btn" id="rclose">기록 닫고 대화 보기</button><a class="btn ghost" href="?log=${S.code}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">기록 보관소에서 보기</a><button class="btn ghost" id="rnew">새 사건 열기</button></div>`);
   $('rclose').onclick = () => { $('over').innerHTML = ''; };
-  $('rnew').onclick = leave;
+  $('rnew').onclick = resetCase;
+}
+
+/* ───────────── 기록 보관소: 끝난 사건의 전체 로그 ───────────── */
+const fmtTime = t => { if (!t) return '-'; const d = new Date(t); const z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}.${z(d.getMonth() + 1)}.${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; };
+function archiveShell(inner, toc) {
+  document.body.classList.add('arc-mode');
+  $('hcode').textContent = '기록 보관소'; $('hphase').textContent = '열람';
+  $('app').innerHTML = `<div class="arc-layout">${toc ? `<nav class="arc-toc" aria-label="목차"><p>목차</p><ol>${toc}</ol></nav>` : '<span></span>'}<main class="arc-sheet paper"><div class="band"></div>${inner}</main><span></span></div>`;
+}
+async function renderArchiveList() {
+  const d = (await S.db.doc('rooms/' + LOBBY).get()).data() || {};
+  const list = (d.done || []).slice().sort((a, b) => b.at - a.at);
+  archiveShell(`<div class="top"><span>래빗홀 재단 · 감사실</span><span>${esc(SC.id)} · 합동 심문 기록</span></div>
+    <h1>합동 심문 기록 보관소</h1><p class="en">${esc(SC.id)} · ${esc(SC.english.toUpperCase())}</p>
+    <p class="small">끝난 사건은 이곳에 자동으로 철해진다. 제목을 누르면 도입부부터 결말까지 전체 녹취를 연다.</p>
+    ${list.length ? `<ol class="arc-list">${list.map((x, i) => `<li><a href="?log=${esc(x.code)}"><span class="mono">${String(list.length - i).padStart(2, '0')}</span><b>${x.hit ? '끈은 이어졌다' : '재단사가 끈을 잘랐다'}</b><span>사건 기록 ${esc(x.code)} · ${fmtTime(x.started || x.at)} · ${NAMES[x.p] || '?'} 빙의</span></a></li>`).join('')}</ol>` : '<p class="muted">아직 끝난 사건이 없다.</p>'}
+    <p style="margin-top:28px"><a href="interrogation.html" class="btn" style="display:inline-flex;align-items:center;text-decoration:none">심문실로</a></p>`);
+}
+function once(ref) { return new Promise(res => { let u = null; u = ref.onSnapshot(snap => { res(snap); setTimeout(() => u && u(), 0); }, () => res({ docs: [] })); }); }
+async function renderArchive(code) {
+  $('app').innerHTML = '<p style="padding:40px 20px" class="muted">기록을 꺼내는 중…</p>';
+  const room = await S.db.doc('rooms/' + code).get();
+  if (!room.exists || !room.data().k) { archiveShell(`<h1>기록을 찾지 못했습니다</h1><p><a href="?logs">기록 보관소로</a></p>`); return; }
+  S.code = code; S.room = room.data();
+  const seats = await once(S.db.collection('rooms/' + code + '/seats'));
+  S.seats = { oz: null, m: null }; seats.docs.forEach(d => { S.seats[d.id] = d.data(); });
+  const msgs = await once(S.db.collection('rooms/' + code + '/msgs').orderBy('at'));
+  const M = msgs.docs.map(d => d.data());
+  const p = possessed(); const c = OTHER(p); const done = S.room.ph === 'result';
+  const hit = (seatDoc(c).final || {}).q1 === p;
+  const pages = storyPages().slice(0, 6);
+  const chap = (id, small, b, i) => `<div class="chapter" id="${id}"><small>${small}</small><b>${b}</b>${i ? `<i>${i}</i>` : ''}</div>`;
+  const priv = x => { const r = SECRET[x][roleOf(x)]; return `<div class="arc-priv ${roleOf(x) === 'k' ? 'k' : ''}"><span class="chip ${x}">${x === 'oz' ? '■' : '□'} ${NAMES[x]} · ${esc(r.state)}</span><p class="reveal">${esc(r.reveal)}</p>${r.story.map(scriptLine).join('')}</div>`; };
+  const line = m => {
+    if (m.kind === 'sys') return `<p class="arc-sys">${esc(m.text)}</p>`;
+    const s = m.seat === 'oz' ? 'oz' : 'm';
+    if (m.kind === 'ev') return `<div class="arc-ev"><span class="chip ${s}">${NAMES[s]}</span> 증거 제시 · <b>${esc(m.title)}</b><p>${esc(m.text)}</p></div>`;
+    let body = fmtChat(m.text); if (s === 'oz') body = glitchWrap(body, m.at);
+    return `<p class="arc-rp"><span class="chip ${s}">${s === 'oz' ? '■' : '□'} ${NAMES[s]}</span><span>${body}</span></p>`;
+  };
+  const toc = [['a-open', 'OPENING', '도입부'], ['a-priv', 'PRIVATE', '개인 기록'], ['a-log', 'TRANSCRIPT', '심문 녹취'], ['a-end', 'VERDICT', '판정과 결말']].map(([id, sm, t]) => `<li><a href="#${id}"><small>${sm}</small><span>${t}</span></a></li>`).join('');
+  archiveShell(`<div class="top"><span>래빗홀 재단 · 감사실 · 합동 심문 녹취</span><span>${esc(SC.id)} · 사건 기록 ${esc(code)}</span></div>
+    <h1>${esc(SC.title.split('·').pop().trim())}</h1><p class="en">${esc(SC.id)} · ${esc(SC.english.toUpperCase())}</p>
+    <ul class="info"><li>플레이 · 2인</li><li>${fmtTime(S.room.started)} ~ ${fmtTime(M.length ? M[M.length - 1].at : S.room.at)}</li><li>빙의 · ${NAMES[p]}</li><li>결말 · ${done ? (hit ? '지목 성공 「끈은 이어졌다」' : '지목 실패 「재단사가 끈을 잘랐다」') : '진행 중'}</li><li>심문 ${S.room.r || 0}라운드</li></ul>
+    <p class="small"><a href="?logs">← 기록 보관소</a></p>
+    ${chap('a-open', 'RH-0915 · OPENING', '도입부', SC.opening.heading)}<div class="arc-open">${pages.map(pg => `<section class="rsec"><div class="rlabel">${esc(pg[0])}</div>${pg[1]}</section>`).join('')}</div>
+    ${chap('a-priv', 'PRIVATE RECORDS', '개인 기록', '판정 뒤 공개')}${priv('oz')}${priv('m')}
+    ${chap('a-log', 'TRANSCRIPT', '심문 녹취', '관찰실 간 통화 장치')}<div class="arc-pro">${SC.opening.firstLines.map(scriptLine).join('')}</div>${M.map(line).join('')}
+    ${chap('a-end', 'VERDICT', '판정과 결말', '')}${done ? resultBody() : '<p class="muted">아직 판정 전이다.</p>'}`, toc);
+  document.title = '합동 심문 녹취 · ' + code;
 }
 
 /* ───────────── 시계 ───────────── */
-setInterval(() => {
-  const r = S.room; if (!r || r.step == null) return;
-  const left = r.ends ? Math.max(0, r.ends - now()) : null;
-  const t = $('htimer');
-  t.classList.toggle('word', !!(r.set && r.set.nolimit));
-  if (left == null) { t.textContent = r.set && r.set.nolimit ? '제한 없음' : '--:--'; t.classList.remove('low'); }
-  else { const sec = Math.ceil(left / 1000); t.textContent = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0'); t.classList.toggle('low', sec <= 30); }
-  autoSubmit(); maybeAdvance();
-}, 500);
-window.addEventListener('hashchange', () => { const h = location.hash.replace('#', ''); if (/^r-[A-Z0-9]{4}$/.test(h) && h.slice(2) !== S.code && S.db) join(h.slice(2)); });
+setInterval(() => { if (S.room && S.room.ph) maybeAdvance(); }, 500);
 
 boot();
 }
