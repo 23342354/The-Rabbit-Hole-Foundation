@@ -316,6 +316,10 @@ label.f{display:grid;gap:4px;font-size:13px}
 .arc-sheet h3{margin:20px 0 8px;font:600 13px var(--mono);letter-spacing:.1em;border-left:10px solid var(--ink);padding:2px 10px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);border-right:2px solid var(--ink)}
 .arc-sheet .marks,.arc-sheet .score{margin:14px 0}
 @media (max-width:640px){.arc-sheet .ln{grid-template-columns:minmax(0,1fr);gap:2px}}
+/* 연결 복구 안내 */
+.netbar{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;max-width:calc(100% - 32px);padding:12px 18px;background:var(--paper);color:var(--ink);box-shadow:0 0 0 2px var(--ink),6px 6px 0 rgba(0,0,0,.6);font-weight:600}
+.netbar small{font-weight:400;color:var(--soft)}
+.netbar .btn{box-shadow:none;background:var(--ink);color:var(--paper)}
 
 /* 폰 */
 .tabs{display:none}
@@ -475,6 +479,32 @@ function isHost() { return S.room && S.room.host === S.uid; }
 function seatDoc(s) { return S.seats[s] || {}; }
 function now() { return Date.now(); }
 
+/* ───────────── 연결 복구 ─────────────
+   실시간 구독이 오류로 끊기면 화면이 굳는다. 상태는 서버와 이 기기에 저장되어 있으므로
+   안내를 띄우고 페이지를 다시 불러 하던 자리로 돌아간다. 30초 안에 세 번 넘게 끊기면 자동 대신 버튼으로. */
+let reconnecting = false;
+function reconnect(why) {
+  if (reconnecting) return; reconnecting = true;
+  let hist = []; try { hist = JSON.parse(sessionStorage.getItem('rh-reconnect') || '[]').filter(t => Date.now() - t < 30000); } catch (e) {}
+  const auto = hist.length < 3;
+  try { hist.push(Date.now()); sessionStorage.setItem('rh-reconnect', JSON.stringify(hist)); } catch (e) {}
+  let bar = $('netbar'); if (!bar) { bar = document.createElement('div'); bar.id = 'netbar'; bar.className = 'netbar'; bar.setAttribute('role', 'status'); document.body.appendChild(bar); }
+  bar.innerHTML = auto ? '연결이 잠깐 끊겼어요. 다시 잇는 중… <small>진행 상태는 그대로 남아 있어요</small>'
+    : '연결이 자꾸 끊겨요. 인터넷 연결을 확인한 뒤 눌러 주세요. <button class="btn" id="netretry">다시 연결</button>';
+  if (auto) setTimeout(() => location.reload(), 1500);
+  else $('netretry').onclick = () => location.reload();
+  try { console.warn('reconnect:', why); } catch (e) {}
+}
+const fbBroken = r => /FIRESTORE|INTERNAL ASSERTION|firestore|unavailable|Failed to get document/i.test(String((r && (r.message || r.code)) || r || ''));
+window.addEventListener('unhandledrejection', e => { if (fbBroken(e.reason)) reconnect(e.reason); });
+window.addEventListener('error', e => { if (fbBroken(e.error || e.message)) reconnect(e.message); });
+/* 탭을 오래 숨겼다 돌아왔는데 연결이 죽어 있으면 다시 잇기 */
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || !S.db || !S.code) return;
+  const t = setTimeout(() => reconnect('stale after resume'), 12000);
+  S.db.doc('rooms/' + S.code).get().then(() => clearTimeout(t), () => { clearTimeout(t); reconnect('resume check failed'); });
+});
+
 /* ───────────── 데이터 ───────────── */
 async function boot() {
   const claude = window.claude;
@@ -482,6 +512,7 @@ async function boot() {
   const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
   if (!db || !user) return offline();
   S.db = db; S.uid = await user.id();
+  setTimeout(() => { try { sessionStorage.removeItem('rh-reconnect'); } catch (e) {} }, 30000);
   const q = new URLSearchParams(location.search.slice(1) + '&' + location.hash.slice(1));
   if (q.get('log')) return renderArchive(q.get('log').toUpperCase().slice(0, 4));
   if (q.has('logs')) return renderArchiveList();
@@ -493,7 +524,7 @@ async function boot() {
     S.lobby = snap.data();
     if (!S.lobby.cur) return newCase();
     if (S.lobby.cur !== S.code) join(S.lobby.cur);
-  }, () => offline());
+  }, err => reconnect(err));
 }
 function offline() { $('app').innerHTML = '<div class="lobby"><div><h2>연결할 수 없습니다</h2><p class="lead">기록고 저장소에 연결하지 못했습니다. 잠시 뒤 새로고침해 주세요. 계속되면 사이트 관리자에게 알려 주세요.</p></div></div>'; }
 
@@ -515,9 +546,9 @@ function join(code) {
   S.unsubs.forEach(u => { try { u(); } catch (e) {} }); S.unsubs = [];
   S.code = code; S.msgs = []; S.logCount = -1; S.room = null; S.seats = { oz: null, m: null }; S.sl = {}; S.reportOpen = false; S.gd = null; builtFor = null; overKey = '';
   $('hcode').textContent = '사건 기록 ' + code;
-  S.unsubs.push(S.db.doc('rooms/' + code).onSnapshot(snap => { if (!snap.exists) return; S.room = snap.data(); render(); }, () => {}));
-  S.unsubs.push(S.db.collection('rooms/' + code + '/seats').onSnapshot(snap => { const n = { oz: null, m: null }; snap.docs.forEach(d => { n[d.id] = d.data(); }); S.seats = n; render(); }, () => {}));
-  S.unsubs.push(S.db.collection('rooms/' + code + '/msgs').orderBy('at').onSnapshot(snap => { S.msgs = snap.docs.map(d => d.data()); renderLog(); }, () => {}));
+  S.unsubs.push(S.db.doc('rooms/' + code).onSnapshot(snap => { if (!snap.exists) return; S.room = snap.data(); render(); }, err => reconnect(err)));
+  S.unsubs.push(S.db.collection('rooms/' + code + '/seats').onSnapshot(snap => { const n = { oz: null, m: null }; snap.docs.forEach(d => { n[d.id] = d.data(); }); S.seats = n; render(); }, err => reconnect(err)));
+  S.unsubs.push(S.db.collection('rooms/' + code + '/msgs').orderBy('at').onSnapshot(snap => { S.msgs = snap.docs.map(d => d.data()); renderLog(); }, err => reconnect(err)));
 }
 function resetCase() { if (confirm('지금 사건을 덮고 처음부터 새로 시작할까요? 두 사람 화면 모두 새 사건으로 넘어갑니다.')) newCase(); }
 
