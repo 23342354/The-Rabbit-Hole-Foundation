@@ -321,6 +321,12 @@ label.f{display:grid;gap:4px;font-size:13px}
 .netbar small{font-weight:400;color:var(--soft)}
 .netbar .btn{box-shadow:none;background:var(--ink);color:var(--paper)}
 
+/* 채팅 지문: *…* 와 (…) */
+i.stage{font-style:italic;color:#8a8a8a;font-weight:400}
+.paper i.stage,.arc-sheet i.stage{color:#6b6b6b}
+.msg .bub i.stage,.arc-rp i.stage,.chapter i.stage{font-style:italic;font-synthesis:style;color:#8a8a8a}
+.arc-sheet .arc-rp i.stage{color:#6b6b6b}
+
 /* 폰 */
 .tabs{display:none}
 @media (max-width:980px){
@@ -701,7 +707,8 @@ setInterval(() => {
   });
 }, 90);
 
-function fmtChat(t) { return esc(t).replace(/\*([^*\n]+)\*/g, '<i>*$1*</i>').replace(/\(([^()\n]+)\)/g, '<i>($1)</i>'); }
+/* *행동* 과 (지문)은 기호를 숨기고 회색 이탤릭으로 */
+function fmtChat(t) { return esc(t).replace(/\*([^*\n]+)\*/g, '<i class="stage">$1</i>').replace(/\(([^()\n]+)\)/g, '<i class="stage">$1</i>'); }
 /* 도입부 원고를 채팅창용 줄로 쪼갠다 (문단·목록 한 줄·표 한 줄·경보 한 칸) */
 function storyFeed() {
   const out = [];
