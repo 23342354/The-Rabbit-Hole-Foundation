@@ -326,6 +326,21 @@ i.stage{font-style:italic;color:#8a8a8a;font-weight:400}
 .paper i.stage,.arc-sheet i.stage{color:#6b6b6b}
 .msg .bub i.stage,.arc-rp i.stage,.chapter i.stage{font-style:italic;font-synthesis:style;color:#8a8a8a}
 .arc-sheet .arc-rp i.stage{color:#6b6b6b}
+/* 배경음악: 유튜브 규정상 플레이어는 200×200 이상으로 보이게 둔다 */
+.bgm-btn{font:12px var(--mono);letter-spacing:.06em;padding:4px 10px;border:1px solid var(--line);background:none;color:var(--dim);cursor:pointer}
+.bgm-btn[aria-pressed="true"]{color:var(--paper);border-color:var(--paper)}
+.bgm{position:fixed;right:16px;top:64px;z-index:55;width:224px;padding:10px 12px 12px;background:var(--desk);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.bgm[hidden]{display:none}
+.bgm .bh{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:12px var(--mono);color:var(--dim)}
+.bgm .bh b{flex:1;color:var(--paper);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bgm .bh button{background:none;border:0;color:var(--dim);cursor:pointer;font-size:16px;line-height:1;padding:2px 4px}
+.bgm .frame{width:200px;height:200px;background:#000}
+.bgm .frame iframe{width:200px;height:200px;border:0;display:block}
+.bgm label{display:flex;align-items:center;gap:8px;margin-top:8px;font:12px var(--mono);color:var(--dim)}
+.bgm input[type=range]{flex:1;accent-color:var(--paper)}
+.bgm .hint{margin:8px 0 0;font-size:12px;color:var(--dim)}
+@media (max-width:640px){.bgm{right:8px;top:56px}}
+@media (min-width:1100px){.bgm{right:auto;top:auto;left:16px;bottom:16px;width:268px}.bgm .frame,.bgm .frame iframe{width:244px;height:200px}}
 
 /* 폰 */
 .tabs{display:none}
@@ -1026,6 +1041,61 @@ setInterval(() => { if (S.room && S.room.ph) maybeAdvance(); }, 500);
 
 boot();
 }
+</script>
+<script>
+/* 배경음악 · Trentemøller「Miss You」(유튜브 공식 채널 영상을 그대로 재생) */
+(() => {
+  const VID = 'hE_8C33gm7A', KEY = 'rh-bgm';
+  let pref = { on: false, vol: 35 }; try { Object.assign(pref, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(pref)); } catch (e) {} };
+  const head = document.querySelector('header'), pill = document.getElementById('hphase');
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'bgm-btn'; btn.textContent = '♪ 배경음악';
+  head.insertBefore(btn, pill);
+  const box = document.createElement('div'); box.className = 'bgm'; box.hidden = true; box.setAttribute('aria-label', '배경음악');
+  box.innerHTML = `<div class="bh"><b>Trentemøller · Miss You</b><button type="button" id="bgm-x" aria-label="배경음악 끄기">×</button></div>
+    <div class="frame"><div id="bgm-yt"></div></div>
+    <label>음량 <input type="range" id="bgm-vol" min="0" max="100" step="5" aria-label="음량"></label>
+    <p class="hint" id="bgm-hint" hidden>화면을 한 번 누르면 재생돼요.</p>`;
+  document.body.appendChild(box);
+  const vol = box.querySelector('#bgm-vol'); vol.value = pref.vol;
+  let player = null, ready = false, apiLoading = false;
+  function loadApi(cb) {
+    if (window.YT && YT.Player) return cb();
+    const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { prev && prev(); cb(); };
+    if (apiLoading) return; apiLoading = true;
+    const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+  }
+  function make(play) {
+    loadApi(() => {
+      if (player) { if (play) start(); return; }
+      player = new YT.Player('bgm-yt', {
+        width: 200, height: 200, videoId: VID,
+        playerVars: { autoplay: 0, loop: 1, playlist: VID, controls: 1, playsinline: 1, rel: 0 },
+        events: {
+          onReady: () => { ready = true; player.setVolume(pref.vol); if (play) start(); },
+          onStateChange: e => { if (e.data === 1) box.querySelector('#bgm-hint').hidden = true; }
+        }
+      });
+    });
+  }
+  function start() {
+    if (!ready) return; player.setVolume(pref.vol); player.playVideo();
+    // 소리 있는 자동재생이 막히면 다음 클릭 때 재생
+    setTimeout(() => { if (pref.on && player.getPlayerState && player.getPlayerState() !== 1) {
+      box.querySelector('#bgm-hint').hidden = false;
+      document.addEventListener('pointerdown', () => { if (pref.on && ready) player.playVideo(); }, { once: true, capture: true });
+    } }, 1200);
+  }
+  function setOn(on) {
+    pref.on = on; save(); box.hidden = !on; btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on) make(true); else if (ready) player.pauseVideo();
+  }
+  btn.onclick = () => setOn(!pref.on);
+  box.querySelector('#bgm-x').onclick = () => setOn(false);
+  vol.oninput = () => { pref.vol = +vol.value; save(); if (ready) player.setVolume(pref.vol); };
+  btn.setAttribute('aria-pressed', 'false');
+  if (pref.on) setOn(true);
+})();
 </script>
 </body>
 </html>
